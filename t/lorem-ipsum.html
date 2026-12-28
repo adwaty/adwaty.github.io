@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوريم إيبسوم — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="فقرات أو جمل أو كلمات بديلة للتجربة — لوريم إيبسوم تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/lorem-ipsum.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="لوريم إيبسوم — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="فقرات أو جمل أو كلمات بديلة للتجربة — لوريم إيبسوم تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/lorem-ipsum.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "لوريم إيبسوم", "url": "https://adwaty.github.io/t/lorem-ipsum.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>لوريم إيبسوم</h1><p>فقرات أو جمل أو كلمات بديلة للتجربة</p></div>
+<section class="panel">
+<label>نوع المولّد</label>
+<div class="seg" id="m"><button type="button" class="on" data-k="paras">فقرات</button><button type="button" data-k="sents">جمل</button><button type="button" data-k="words">كلمات</button></div>
+<label for="n">العدد</label>
+<input type="number" id="n" value="3" min="1" max="50" inputmode="numeric">
+<div class="row"><button class="btn" type="button" id="gen">توليد نص جديد</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يولّد نصًا عربيًا بديلًا للتجربة، فقرات أو جملًا أو كلمات، بعدد تختاره. النص مبني من كلمات عربية شائعة وتركيب جمل صحيح، فيصلح لمعاينة تصميم أو قالب دون أن يُشغل القارئ بمحتوى حقيقي.</p><p>كل ضغطة على «توليد نص جديد» تعطي ترتيبًا مختلفًا. النص لا يُرسل إلى أي خادم، ويُنسخ أو يُنزّل كملف نصي.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+const W='الوقت الصباح المدينة الكتاب الفكرة الطريق البحر الصوت الضوء العمل البيت الرحلة القصة اللون الصورة الفريق الخطة الرقم السؤال الجواب اليد الباب الشارع النافذة الشجرة السماء المطر الشمس القمر الليل النهار الطعام الماء الهواء الرمل الجبل الوادي الحقل السوق المدرسة الجامعة المكتب الحاسوب الرسالة الخبر الأمل الصبر الحكمة العلم الفن الموسيقى'.split(' ');
+const C='من في على إلى مع عن بين حول خلال بعد قبل عند'.split(' ');
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function sent(){
+  var n=6+Math.floor(Math.random()*8),w=[];
+  for(var i=0;i<n;i++)w.push(i&&Math.random()<.3?rnd(C):rnd(W));
+  return w.join(' ')+'.';
+}
+function para(){
+  var n=3+Math.floor(Math.random()*3),s=[];
+  for(var i=0;i<n;i++)s.push(sent());
+  return s.join(' ');
+}
+var mode='paras';
+document.querySelectorAll('#m button').forEach(function(b){b.onclick=function(){mode=b.dataset.k;document.querySelectorAll('#m button').forEach(function(x){x.classList.toggle('on',x===b)});go();};});
+$('gen').onclick=go;
+function go(){
+  var n=Math.max(1,Math.min(50,+V('n')||1)),res=[];
+  if(mode==='paras'){for(var i=0;i<n;i++)res.push(para());outTxt(res.join('\n\n'));}
+  else if(mode==='sents'){for(var i=0;i<n;i++)res.push(sent());outTxt(res.join(' '));}
+  else{var w=[];for(var i=0;i<n;i++)w.push(rnd(W));outTxt(w.join(' '));}
+}
+on(['n'],go);go();
+</script>
+</body>
+</html>

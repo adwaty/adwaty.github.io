@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محرر Markdown — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="كتابة Markdown مع معاينة حية ومنقّاة — محرر Markdown تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/markdown-editor.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="محرر Markdown — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="كتابة Markdown مع معاينة حية ومنقّاة — محرر Markdown تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/markdown-editor.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "محرر Markdown", "url": "https://adwaty.github.io/t/markdown-editor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>محرر Markdown</h1><p>كتابة Markdown مع معاينة حية ومنقّاة</p></div>
+<section class="panel">
+<label for="in">اكتب Markdown</label>
+<textarea id="in" placeholder="# عنوان&#10;&#10;نص **عريض** و*مائل* و&#96;كود&#96;." spellcheck="false"># عنوان تجريبي
+
+هذا نص **عريض** وهذا *مائل* وهذا &#96;كود&#96;.
+
+- بند أول
+- بند ثاني
+
+> اقتباس قصير
+
+[رابط](https://example.com)</textarea>
+<label for="pv">المعاينة</label>
+<div id="pv" class="out md" style="min-height:180px"></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>اكتب Markdown في المربع العلوي فيظهر الناتج فورًا في المعاينة أسفله. كل ما تكتبه يبقى في جهازك؛ لا يُرسل إلى أي خادم.</p><p>الترميز المدعوم: العناوين <span class="kbd">#</span> إلى <span class="kbd">######</span>، العريض <span class="kbd">**نص**</span>، المائل <span class="kbd">*نص*</span>، الكود المضمّن والسياق البرمجي بثلاث علامات، القوائم النقطية والمرقمة، الاقتباس <span class="kbd">&gt;</span>، الروابط والصور، والخط الفاصل.</p><h2>لماذا معاينة منقّاة</h2><p>المحرّر يهرّب وسوم HTML قبل العرض، فلا يمكن لملف Markdown أن يُدخل وسومًا خفية أو سكربتات. هذا ما يجعل لصق Markdown من مصدر خارجي آمنًا للعرض.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+function mdEscape(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mdInline(s){
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,'<img alt="$1" src="$2">');
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g,'<a href="$2" rel="nofollow noopener">$1</a>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  s=s.replace(/~~([^~]+)~~/g,'<del>$1</del>');
+  return s;
+}
+function mdRender(src){
+  var lines=mdEscape(src).replace(/\r\n?/g,'\n').split('\n');
+  var out=[],i=0,list=null,inCode=false,code=[],para=[];
+  function flushPara(){if(para.length){out.push('<p>'+mdInline(para.join(' '))+'</p>');para=[];}}
+  function closeList(){if(list){out.push('</'+list+'>');list=null;}}
+  for(;i<lines.length;i++){
+    var l=lines[i];
+    if(/^```/.test(l)){
+      if(inCode){out.push('<pre><code>'+code.join('\n')+'</code></pre>');code=[];inCode=false;}
+      else{flushPara();closeList();inCode=true;}
+      continue;
+    }
+    if(inCode){code.push(l);continue;}
+    if(!l.trim()){flushPara();closeList();continue;}
+    var m;
+    if(m=l.match(/^(#{1,6})\s+(.*)$/)){flushPara();closeList();out.push('<h'+m[1].length+'>'+mdInline(m[2])+'</h'+m[1].length+'>');continue;}
+    if(/^(---+|\*\*\*+)$/.test(l.trim())){flushPara();closeList();out.push('<hr>');continue;}
+    if(m=l.match(/^>\s?(.*)$/)){flushPara();closeList();out.push('<blockquote>'+mdInline(m[1])+'</blockquote>');continue;}
+    if(m=l.match(/^\s*[-*+]\s+(.*)$/)){
+      flushPara();
+      if(list!=='ul'){closeList();out.push('<ul>');list='ul';}
+      out.push('<li>'+mdInline(m[1])+'</li>');continue;
+    }
+    if(m=l.match(/^\s*\d+[.)]\s+(.*)$/)){
+      flushPara();
+      if(list!=='ol'){closeList();out.push('<ol>');list='ol';}
+      out.push('<li>'+mdInline(m[1])+'</li>');continue;
+    }
+    closeList();para.push(l.trim());
+  }
+  if(inCode&&code.length)out.push('<pre><code>'+code.join('\n')+'</code></pre>');
+  flushPara();closeList();
+  return out.join('\n');
+}
+
+const src=$('in'),pv=$('pv');
+function draw(){pv.innerHTML=mdRender(src.value);}
+src.addEventListener('input',draw);draw();
+</script>
+</body>
+</html>

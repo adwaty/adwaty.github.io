@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نص مشطوب — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="شطب النص بعلامات دمج — نص مشطوب تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/strikethrough-text.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="نص مشطوب — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="شطب النص بعلامات دمج — نص مشطوب تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/strikethrough-text.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "نص مشطوب", "url": "https://adwaty.github.io/t/strikethrough-text.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>نص مشطوب</h1><p>شطب النص بعلامات دمج</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<input type="text" id="in" value="Adwaty أدواتي" placeholder="اكتب نصًا…">
+<div class="out" id="out" style="font-size:1.1rem"></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يشطب النص بوضع علامة الشطب المدمجة (U+0336) تحت كل حرف، فيظهر مشطوبًا في أي تطبيق لا يدعم تنسيق الشطب.</p><p>الناتج حروف يونيكود حقيقية تُلصق في أي تطبيق، ويمكن نسخه بزر واحد. الحروف العربية تبقى كما هي لأن يونيكود لا يوفّر لها أشكالًا بديلة.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',az='abcdefghijklmnopqrstuvwxyz',DG='0123456789';
+function build(u,l,d,ex){
+  var m={};
+  for(var i=0;i<26;i++){
+    m[AZ[i]]=(ex&&ex[AZ[i]])||String.fromCodePoint(u+i);
+    m[az[i]]=(ex&&ex[az[i]])||String.fromCodePoint(l+i);
+  }
+  if(d)for(var j=0;j<10;j++)m[DG[j]]=String.fromCodePoint(d+j);
+  return m;
+}
+const STYLES={
+ bold:{n:'عريض',m:build(0x1D400,0x1D41A,0x1D7CE)},
+ italic:{n:'مائل',m:build(0x1D434,0x1D44E,null,{h:'ℎ'})},
+ boldItalic:{n:'عريض مائل',m:build(0x1D468,0x1D482)},
+ script:{n:'مخطوط',m:build(0x1D49C,0x1D4B6,null,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'})},
+ boldScript:{n:'مخطوط عريض',m:build(0x1D4D0,0x1D4EA)},
+ fraktur:{n:'قوطي',m:build(0x1D504,0x1D51E,null,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'})},
+ double:{n:'مزدوج',m:build(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'})},
+ mono:{n:'آلة كاتبة',m:build(0x1D670,0x1D68A,0x1D7F6)},
+ sansBold:{n:'عريض بسيط',m:build(0x1D5D4,0x1D5EE,0x1D7EC)},
+ circle:{n:'دوائر',m:build(0x24B6,0x24D0)},
+ square:{n:'مربعات',m:build(0x1F130,0x1F130)},
+ fullwidth:{n:'عريض شرقي',m:build(0xFF21,0xFF41,0xFF10)}
+};
+const SMALLCAPS={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};
+const UPSIDE={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z',
+A:'∀',B:'ꓭ',C:'Ɔ',D:'ᗡ',E:'Ǝ',F:'Ⅎ',G:'⅁',H:'H',I:'I',J:'ſ',K:'ꓘ',L:'˥',M:'W',N:'N',O:'O',P:'Ԁ',Q:'Ό',R:'ᴚ',S:'S',T:'⊥',U:'∩',V:'Λ',W:'M',X:'X',Y:'⅄',Z:'Z',
+'0':'0','1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'ϛ','6':'9','7':'ㄥ','8':'8','9':'6','.':'˙',',':"'",'?':'¿','!':'¡','(' :')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','&':'⅋','_':'‾','"':'„',"'":',',';':'؛'};
+function applyMap(map,txt){return Array.from(txt).map(function(c){return map[c]||c;}).join('');}
+function strike(txt){return Array.from(txt).map(function(c){return /\s/.test(c)?c:c+'\u0336';}).join('');}
+function upside(txt){return Array.from(txt).reverse().map(function(c){return UPSIDE[c]||c;}).join('');}
+
+function go(){var t=V('in');$('out').textContent=strike(t);}
+on(['in'],go);go();
+</script>
+</body>
+</html>

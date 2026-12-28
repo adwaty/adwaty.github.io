@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كشف العبارات المتكررة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="عبارات تكررت أكثر من مرة — كشف العبارات المتكررة تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/repeated-phrase-finder.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="كشف العبارات المتكررة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="عبارات تكررت أكثر من مرة — كشف العبارات المتكررة تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/repeated-phrase-finder.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كشف العبارات المتكررة", "url": "https://adwaty.github.io/t/repeated-phrase-finder.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>كشف العبارات المتكررة</h1><p>عبارات تكررت أكثر من مرة</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<textarea id="in" placeholder="الصق النص…" spellcheck="false" min-height="130"></textarea>
+<div class="row"><div><label for="n">عدد كلمات العبارة</label><select id="n"><option value="2">كلمتان</option><option value="3" selected>3 كلمات</option><option value="4">4 كلمات</option></select></div><div><label for="min">أقل تكرار</label><input type="number" id="min" value="2" min="2" max="20" inputmode="numeric"></div></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يبحث عن عبارات من كلمتين إلى أربع تكررت أكثر من مرة، ويحسب عدد مرات ظهور كل عبارة. يساعد في كشف التكرار في المقالات والترجمات، وفي قياس الإيقاع في الشعر والنصوص الإعلانية.</p><p>البحث يتجاهل علامات الترقيم وحالة الأحرف، فتُعدّ العبارة نفسها متكررة ولو اختلفت الهمزات في الشكل.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+function go(){
+  var t=V('in');
+  var words=(t.toLowerCase().match(/[^\s\u060C\u061B\u061F.,!?;:()«»"']+/g)||[]);
+  var n=+V('n')||3,min=Math.max(2,+V('min')||2);
+  var freq={},order=[];
+  for(var i=0;i+n<=words.length;i++){
+    var k=words.slice(i,i+n).join(' ');
+    if(!freq[k]){freq[k]=0;order.push(k);}
+    freq[k]++;
+  }
+  var top=order.filter(function(k){return freq[k]>=min;}).sort(function(a,b){return freq[b]-freq[a];}).slice(0,25);
+  outTxt(top.length?top.map(function(k){return freq[k]+'×  '+k;}).join('\n'):'لا عبارة تكررت '+min+' مرات أو أكثر.');
+}
+on(['in','n','min'],go);go();
+</script>
+</body>
+</html>

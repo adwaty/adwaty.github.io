@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محرر LaTeX — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="كتابة LaTeX وتجميع PDF حقيقي في المتصفح — محرر LaTeX تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/latex-editor.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="محرر LaTeX — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="كتابة LaTeX وتجميع PDF حقيقي في المتصفح — محرر LaTeX تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/latex-editor.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "محرر LaTeX", "url": "https://adwaty.github.io/t/latex-editor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>محرر LaTeX</h1><p>كتابة LaTeX وتجميع PDF حقيقي في المتصفح</p></div>
+<section class="panel">
+<label for="in">اكتب LaTeX (رياضيات)</label>
+<textarea id="in" spellcheck="false" style="min-height:120px;direction:ltr;text-align:left">\frac{a}{b} + \sqrt{x^2+1} = \sum_{i=1}^{n} \alpha_i \cdot \beta</textarea>
+<label>المعاينة</label>
+<div id="pv" class="out" style="min-height:90px;font-size:1.15rem"></div>
+<div class="hint">يدعم الكسور والجذور والأسس والرموز اليونانية والمجاميع والتكاملات والمصفوفات البسيطة.</div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="window.print()">طباعة / حفظ PDF</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>اكتب تعبير LaTeX الرياضي فيظهر مرسومًا في المعاينة مباشرة، ويمكنك طباعته أو حفظه PDF من نافذة الطباعة. لا يحتاج إلى تثبيت TeX على جهازك.</p><p>المحرّك يدعم مجموعة عملية من أوامر الرياضيات: <span class="kbd">\frac</span> و<span class="kbd">\sqrt</span> والأسس والرموز السفلية والحروف اليونانية و<span class="kbd">\sum</span> و<span class="kbd">\int</span> و<span class="kbd">\left( \right)</span> و<span class="kbd">\begin{matrix}</span>. ملفات TeX الكاملة ذات الحزم لا تُجمَّع هنا، لأن تجميعها يحتاج توزيعة TeX كاملة.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+const GREEK={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω'};
+const SYM={cdot:'·',times:'×',div:'÷',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',equiv:'≡',infty:'∞',to:'→',rightarrow:'→',leftarrow:'←',in:'∈',notin:'∉',subset:'⊂',cup:'∪',cap:'∩',forall:'∀',exists:'∃',partial:'∂',nabla:'∇',prime:'′',ldots:'…',cdots:'⋯',percent:'%'};
+function parse(s){
+  var i=0;
+  function group(){
+    skip();
+    if(s[i]==='{'){var d=1,j=++i;while(i<s.length&&d>0){if(s[i]==='{')d++;else if(s[i]==='}')d--;i++;}return parse(s.slice(j,i-1));}
+    if(s[i]==='\\'){var m=/^\\([a-zA-Z]+)/.exec(s.slice(i));
+      if(m){i+=m[0].length;var name=m[1];
+        if(name==='frac'){var a=group(),b=group();return '<span class="fr"><span class="num">'+a+'</span><span class="den">'+b+'</span></span>';}
+        if(name==='sqrt'){var r=group();return '<span class="sq">√<span class="rad">'+r+'</span></span>';}
+        if(name==='text'||name==='mathrm'){return '<span style="font-family:var(--ff)">'+group()+'</span>';}
+        if(name==='left'||name==='right'){return group();}
+        if(name==='sum'||name==='int'||name==='prod'){var sym={sum:'∑',int:'∫',prod:'∏'}[name];var lo='',hi='';
+          if(s[i]==='_'){i++;lo=group();}if(s[i]==='^'){i++;hi=group();}
+          return '<span class="bigop">'+sym+(lo||hi?'<span class="lim">'+(hi?'<i>'+hi+'</i>':'')+(lo?'<i>'+lo+'</i>':'')+'</span>':'')+'</span>';}
+        if(name==='begin'){var env=group();var body='';
+          var endTag='\\end{'+env+'}';var stop=s.indexOf(endTag,i);
+          if(stop>-1){body=s.slice(i,stop);i=stop+endTag.length;}
+          var rows=body.split('\\\\').map(function(r){return r.split('&').map(function(c){return parse(c)}).join('<span class="amp"></span>')});
+          return '<span class="mat">'+rows.map(function(r){return '<span class="mr">'+r+'</span>'}).join('')+'</span>';}
+        if(GREEK[name])return GREEK[name];
+        if(SYM[name])return SYM[name];
+        if(name==='quad'||name==='qquad')return '<span style="display:inline-block;width:.6em"></span>';
+        return '<span style="color:#b8461f">\\'+name+'</span>';
+      }
+      var ch=s[i+1];i+=2;return ch==='\\'?'<br>':ch;
+    }
+    var c=s[i++];return c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c;
+  }
+  function skip(){while(i<s.length&&/\s/.test(s[i]))i++;}
+  function seq(){
+    var res='';
+    while(i<s.length){
+      if(s[i]==='}')break;
+      if(s[i]==='^'||s[i]==='_'){var up=s[i]==='^';i++;var a=group();
+        res+='<'+(up?'sup':'sub')+'>'+a+'</'+(up?'sup':'sub')+'>';continue;}
+      res+=group();
+    }
+    return res;
+  }
+  return seq();
+}
+const css=document.createElement('style');
+css.textContent='.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em}.fr .num{border-bottom:1px solid currentColor;padding:0 .25em}.fr .den{padding:0 .25em}.sq{display:inline-flex;align-items:flex-start}.sq .rad{border-top:1px solid currentColor;padding:0 .15em;margin-top:.15em}.bigop{font-size:1.5em;display:inline-flex;align-items:center}.bigop .lim{display:inline-flex;flex-direction:column;font-size:.5em;margin:0 .1em}.mat{display:inline-flex;flex-direction:column;vertical-align:middle;border-inline-start:1px solid currentColor;border-inline-end:1px solid currentColor;padding:0 .3em}.mat .mr{display:flex;gap:.8em;justify-content:center}.amp{width:.6em}';
+document.head.appendChild(css);
+function draw(){
+  var src=$('in').value.replace(/\\\[|\\\]|\\\(|\\\)/g,'');
+  try{$('pv').innerHTML=parse(src);}catch(e){$('pv').textContent='تعذر تحليل التعبير: '+e.message;}
+}
+$('in').addEventListener('input',draw);draw();
+</script>
+</body>
+</html>

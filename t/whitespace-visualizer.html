@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كاشف المسافات — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="إظهار التابات والمسافات غير المرئية — كاشف المسافات تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/whitespace-visualizer.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="كاشف المسافات — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="إظهار التابات والمسافات غير المرئية — كاشف المسافات تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/whitespace-visualizer.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كاشف المسافات", "url": "https://adwaty.github.io/t/whitespace-visualizer.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>كاشف المسافات</h1><p>إظهار التابات والمسافات غير المرئية</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<textarea id="in" placeholder="الصق النص…" spellcheck="false">مسافة عادية   ومسافات متعددة	تاب هنا</textarea>
+<label>العرض</label>
+<div class="seg" id="m"><button type="button" class="on" data-k="sym">رموز مرئية</button><button type="button" data-k="sp">إبراز المسافات</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يكشف الأحرف غير المرئية التي تسبب مشاكل في النص: المسافات المتعددة، والتاب، والمسافة غير الفاصلة (NBSP) التي تظهر عند النسخ من صفحات الويب، والمسافة العربية الممدودة.</p><p>يعرض المسافة كرمز <span class="kbd">·</span> والتاب كسهم، ويمكنك تمييز المسافات بخلفية ملونة لترى مكانها بدقة.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+var mode='sym';
+document.querySelectorAll('#m button').forEach(function(b){b.onclick=function(){mode=b.dataset.k;document.querySelectorAll('#m button').forEach(function(x){x.classList.toggle('on',x===b)});go();};});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function go(){
+  var t=V('in');
+  if(mode==='sym'){
+    outTxt(t.replace(/ /g,'·').replace(/\t/g,'→').replace(/\u00a0/g,'⍽').replace(/\u200b/g,'␀').replace(/\u200f/g,'␎').replace(/\u200e/g,'␏'));
+  }else{
+    var h=esc(t).replace(/ /g,'<span style="background:#fde68a"> </span>').replace(/\t/g,'<span style="background:#bbf7d0">→</span>').replace(/\u00a0/g,'<span style="background:#fecaca">⍽</span>').replace(/\n/g,'<br>');
+    $('out').className='out';$('out').innerHTML=h;
+  }
+  var counts={sp:(t.match(/ /g)||[]).length,tab:(t.match(/\t/g)||[]).length,nbsp:(t.match(/\u00a0/g)||[]).length};
+  var h2=document.getElementById('hc')||document.createElement('p');
+  h2.className='hint';h2.id='hc';
+  h2.textContent='مسافات: '+fmtN(counts.sp)+' · تابات: '+fmtN(counts.tab)+' · مسافات غير فاصلة: '+fmtN(counts.nbsp);
+  $('out').insertAdjacentElement('afterend',h2);
+}
+on(['in'],go);go();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HTML إلى Markdown — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="تحويل HTML منقّى إلى Markdown — HTML إلى Markdown تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/html-to-markdown.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="HTML إلى Markdown — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="تحويل HTML منقّى إلى Markdown — HTML إلى Markdown تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/html-to-markdown.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTML إلى Markdown", "url": "https://adwaty.github.io/t/html-to-markdown.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>HTML إلى Markdown</h1><p>تحويل HTML منقّى إلى Markdown</p></div>
+<section class="panel">
+<label for="in">HTML</label>
+<textarea id="in" spellcheck="false" style="direction:ltr;text-align:left;min-height:150px">&lt;h1&gt;عنوان&lt;/h1&gt;
+&lt;p&gt;نص &lt;strong&gt;عريض&lt;/strong&gt; و&lt;em&gt;مائل&lt;/em&gt; و&lt;a href="https://example.com"&gt;رابط&lt;/a&gt;.&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;بند أول&lt;/li&gt;&lt;li&gt;بند ثاني&lt;/li&gt;&lt;/ul&gt;</textarea>
+<label>Markdown الناتج</label>
+<textarea id="out2" readonly style="min-height:150px;font-family:var(--mono);font-size:.85rem"></textarea>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يقرأ HTML ويحوّل بنيته إلى Markdown: العناوين والفقارات والقوائم والروابط والصور والعريض والمائل والاقتباس والكود.</p><p>التحويل يجري على نموذج DOM معزول لا يعرض شيئًا ولا يشغّل سكربتات، فلا تُنفَّذ أي أكواد موجودة في المصدر أثناء المعالجة.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+function toMd(html){
+  var d=document.implementation.createHTMLDocument('');
+  d.body.innerHTML=html;
+  d.querySelectorAll('script,style,noscript').forEach(function(n){n.remove();});
+  function walk(node){
+    var out='';
+    node.childNodes.forEach(function(n){
+      if(n.nodeType===3){out+=n.nodeValue.replace(/\s+/g,' ');return;}
+      if(n.nodeType!==1)return;
+      var tag=n.tagName.toLowerCase(),inner=walk(n);
+      if(/^h[1-6]$/.test(tag)){out+='\n\n'+'#'.repeat(+tag[1])+' '+inner.trim()+'\n\n';}
+      else if(tag==='p'){out+='\n\n'+inner.trim()+'\n\n';}
+      else if(tag==='br'){out+='  \n';}
+      else if(tag==='strong'||tag==='b'){out+='**'+inner.trim()+'**';}
+      else if(tag==='em'||tag==='i'){out+='*'+inner.trim()+'*';}
+      else if(tag==='code'){out+='`'+inner+'`';}
+      else if(tag==='pre'){out+='\n\n```\n'+n.textContent.trim()+'\n```\n\n';}
+      else if(tag==='blockquote'){out+='\n\n'+inner.trim().split('\n').map(function(l){return '> '+l;}).join('\n')+'\n\n';}
+      else if(tag==='a'){out+='['+inner.trim()+']('+(n.getAttribute('href')||'')+')';}
+      else if(tag==='img'){out+='!['+(n.getAttribute('alt')||'')+']('+(n.getAttribute('src')||'')+')';}
+      else if(tag==='ul'||tag==='ol'){
+        var i=0;
+        n.querySelectorAll(':scope > li').forEach(function(li){
+          i++;out+='\n'+(tag==='ol'?i+'. ':'- ')+walk(li).trim();
+        });
+        out+='\n\n';
+      }
+      else if(tag==='hr'){out+='\n\n---\n\n';}
+      else if(tag==='li'){out+=inner;}
+      else{out+=inner;}
+    });
+    return out;
+  }
+  return walk(d.body).replace(/\n{3,}/g,'\n\n').trim();
+}
+function go(){var m=toMd(V('in'));$('out2').value=m;outTxt('تم التحويل — '+fmtN(m.split('\n').length)+' سطرًا من Markdown.');}
+$('in').addEventListener('input',go);go();
+</script>
+</body>
+</html>

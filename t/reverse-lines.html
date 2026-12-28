@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عكس الأسطر — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="قلب ترتيب الأسطر — عكس الأسطر تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/reverse-lines.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="عكس الأسطر — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="قلب ترتيب الأسطر — عكس الأسطر تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/reverse-lines.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "عكس الأسطر", "url": "https://adwaty.github.io/t/reverse-lines.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>عكس الأسطر</h1><p>قلب ترتيب الأسطر</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<textarea id="in" placeholder="سطر في كل سطر…" spellcheck="false">السطر الأول
+السطر الثاني
+السطر الثالث</textarea>
+<div class="seg" id="m"><button type="button" class="on" data-k="lines">عكس ترتيب الأسطر</button><button type="button" data-k="chars">عكس حروف كل سطر</button><button type="button" data-k="both">الاثنان معًا</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يقلب ترتيب الأسطر فيصبح الأخير أولًا، أو يقلب حروف كل سطر، أو يفعل الاثنين. عكس الحروف يحافظ على تتابع الحروف العربية المركّبة في يونيكود قدر الإمكان.</p><p>يفيد في عكس ترتيب قائمة نُسخت بالمقلوب، أو في تجهيز نصوص للتجارب.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+var mode='lines';
+document.querySelectorAll('#m button').forEach(function(b){b.onclick=function(){mode=b.dataset.k;document.querySelectorAll('#m button').forEach(function(x){x.classList.toggle('on',x===b)});go();};});
+function go(){
+  var lines=$('in').value.replace(/\r\n?/g,'\n').split('\n');
+  if(mode==='lines'||mode==='both')lines.reverse();
+  if(mode==='chars'||mode==='both')lines=lines.map(function(l){return Array.from(l).reverse().join('');});
+  outTxt(lines.join('\n'));
+}
+on(['in'],go);go();
+</script>
+</body>
+</html>

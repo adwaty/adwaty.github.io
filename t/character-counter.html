@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عدّاد الحروف — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="حروف مع وبدون مسافات وحجم البايتات — عدّاد الحروف تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/character-counter.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="عدّاد الحروف — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="حروف مع وبدون مسافات وحجم البايتات — عدّاد الحروف تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/character-counter.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "عدّاد الحروف", "url": "https://adwaty.github.io/t/character-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>عدّاد الحروف</h1><p>حروف مع وبدون مسافات وحجم البايتات</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<textarea id="in" placeholder="اكتب أو الصق…" spellcheck="false"></textarea>
+<div class="stats" id="st"></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يعرض عدد الحروف مع المسافات وبدونها، وعدد البايتات بترميز UTF-8 وهو الرقم الذي تحدّده المنصات عند حساب طول المنشور، وعدد الأسطر.</p><p>مفيد لأن العربية تأخذ بايتين لكل حرف في UTF-8، فقد يتجاوز النص العربي حدّ 280 حرفًا في المنصات التي تحسب البايتات لا الحروف.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+function go(){
+  var t=$('in').value;
+  var bytes=new TextEncoder().encode(t).length;
+  var words=(t.match(/[^\s\u060C\u061B\u061F.,!?;:()«»"']+/g)||[]).filter(function(x){return /[\p{L}\p{N}]/u.test(x);});
+  $('st').innerHTML=[['حرف مع المسافات',fmtN(t.length)],['حرف بدون مسافات',fmtN(t.replace(/\s/g,'').length)],['بايت UTF-8',fmtN(bytes)],['كلمة',fmtN(words.length)],['سطر',fmtN(t.split('\n').length)]]
+    .map(function(r){return '<div class="stat"><b>'+r[1]+'</b><span>'+r[0]+'</span></div>';}).join('');
+  outTxt(t.length?('المتبقي من 280 حرفًا: '+fmtN(Math.max(0,280-t.length))+' حرفًا'):'ابدأ الكتابة ليظهر العدّ.');
+}
+on(['in'],go);go();
+</script>
+</body>
+</html>

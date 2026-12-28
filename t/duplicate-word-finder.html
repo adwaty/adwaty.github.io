@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كشف الكلمات المكررة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="كلمات مستهلكة وتكرار عرضي مثل the the — كشف الكلمات المكررة تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/duplicate-word-finder.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="كشف الكلمات المكررة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="كلمات مستهلكة وتكرار عرضي مثل the the — كشف الكلمات المكررة تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/duplicate-word-finder.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كشف الكلمات المكررة", "url": "https://adwaty.github.io/t/duplicate-word-finder.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<div class="tool-head"><h1>كشف الكلمات المكررة</h1><p>كلمات مستهلكة وتكرار عرضي مثل the the</p></div>
+<section class="panel">
+<label for="in">النص</label>
+<textarea id="in" placeholder="الصق النص…" spellcheck="false">هذا هذا نص به به كلمات متكررة جدا جدا</textarea>
+<div class="stats" id="st"></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+</section>
+<section class="prose">
+<h2>كيف تعمل</h2><p>يجد الكلمات المتكررة مباشرة (مثل «هذا هذا») وهي أخطاء كتابة شائعة، ويعرض أيضًا أكثر الكلمات تكرارًا في النص كله مع عدد مرات ظهورها.</p><p>يستبعد كلمات الوقف الشائعة جدًا من قائمة التكرار حتى تكون النتيجة مفيدة، ويحفظ ترتيب ظهور الكلمات كما وردت في النص.</p>
+<h2>أدوات ذات صلة</h2>
+<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
+</section>
+<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+
+
+const STOP='من في على إلى عن أن إن مع هذا هذه ذلك التي الذي كل بعد قبل ثم قد لا ما هو هي كان كانت'.split(' ');
+function go(){
+  var t=V('in');
+  var words=(t.match(/[^\s\u060C\u061B\u061F.,!?;:()«»"']+/g)||[]).filter(function(w){return /[\p{L}\p{N}]/u.test(w);});
+  var adj=[],seen={};
+  for(var i=1;i<words.length;i++){
+    if(words[i].toLowerCase()===words[i-1].toLowerCase()&&!seen[i]){
+      var k=words[i];
+      if(seen[k])continue;seen[k]=1;adj.push(k);
+    }
+  }
+  var freq={},order=[];
+  words.forEach(function(w){var k=w.toLowerCase();if(STOP.indexOf(k)>-1)return;if(!freq[k]){freq[k]=0;order.push(k);}freq[k]++;});
+  var top=order.filter(function(k){return freq[k]>1;}).sort(function(a,b){return freq[b]-freq[a];}).slice(0,10);
+  $('st').innerHTML=[['كلمات',fmtN(words.length)],['تكرار مباشر',fmtN(adj.length)],['كلمات مكررة',fmtN(top.length)]]
+    .map(function(r){return '<div class="stat"><b>'+r[1]+'</b><span>'+r[0]+'</span></div>';}).join('');
+  outTxt((adj.length?'تكرار مباشر: '+adj.join(' · ')+'\n\n':'لا تكرار مباشر.\n\n')+
+    (top.length?'الأكثر تكرارًا: '+top.map(function(k){return k+' ('+freq[k]+')';}).join(' · '):'لا كلمات متكررة أخرى.'));
+}
+on(['in'],go);go();
+</script>
+</body>
+</html>
