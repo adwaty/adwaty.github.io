@@ -7,7 +7,8 @@
 <meta name="description" content="كتابة Markdown مع معاينة حية ومنقّاة — محرر Markdown تعمل مباشرة في المتصفح بدون تسجيل.">
 <link rel="canonical" href="https://adwaty.github.io/t/markdown-editor.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f8f5ef">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="أدواتي">
@@ -28,7 +29,7 @@
 <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
 </div></header>
 <div class="wrap">
-<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>محرر Markdown</h1><p>كتابة Markdown مع معاينة حية ومنقّاة</p></div>
 <section class="panel">
 <label for="in">اكتب Markdown</label>
@@ -46,12 +47,9 @@
 <div id="pv" class="out md out--tall"></div>
 
 </section>
-<section class="prose">
-<h2>كيف تعمل</h2><p>اكتب Markdown في المربع العلوي فيظهر الناتج فورًا في المعاينة أسفله. كل ما تكتبه يبقى في جهازك؛ لا يُرسل إلى أي خادم.</p><p>الترميز المدعوم: العناوين <span class="kbd">#</span> إلى <span class="kbd">######</span>، العريض <span class="kbd">**نص**</span>، المائل <span class="kbd">*نص*</span>، الكود المضمّن والسياق البرمجي بثلاث علامات، القوائم النقطية والمرقمة، الاقتباس <span class="kbd">&gt;</span>، الروابط والصور، والخط الفاصل.</p><h2>لماذا معاينة منقّاة</h2><p>المحرّر يهرّب وسوم HTML قبل العرض، فلا يمكن لملف Markdown أن يُدخل وسومًا خفية أو سكربتات. هذا ما يجعل لصق Markdown من مصدر خارجي آمنًا للعرض.</p>
-<h2>أدوات ذات صلة</h2>
 <ul class="rel"></ul>
-</section>
-<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>اكتب Markdown في المربع العلوي فيظهر الناتج فورًا في المعاينة أسفله. كل ما تكتبه يبقى في جهازك؛ لا يُرسل إلى أي خادم.</p><p>الترميز المدعوم: العناوين <span class="kbd">#</span> إلى <span class="kbd">######</span>، العريض <span class="kbd">**نص**</span>، المائل <span class="kbd">*نص*</span>، الكود المضمّن والسياق البرمجي بثلاث علامات، القوائم النقطية والمرقمة، الاقتباس <span class="kbd">&gt;</span>، الروابط والصور، والخط الفاصل.</p><h2>لماذا معاينة منقّاة</h2><p>المحرّر يهرّب وسوم HTML قبل العرض، فلا يمكن لملف Markdown أن يُدخل وسومًا خفية أو سكربتات. هذا ما يجعل لصق Markdown من مصدر خارجي آمنًا للعرض.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js"></script>
 <script>

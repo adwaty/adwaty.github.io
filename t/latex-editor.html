@@ -7,7 +7,8 @@
 <meta name="description" content="كتابة LaTeX وتجميع PDF حقيقي في المتصفح — محرر LaTeX تعمل مباشرة في المتصفح بدون تسجيل.">
 <link rel="canonical" href="https://adwaty.github.io/t/latex-editor.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f8f5ef">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="أدواتي">
@@ -28,7 +29,7 @@
 <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
 </div></header>
 <div class="wrap">
-<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>محرر LaTeX</h1><p>كتابة LaTeX وتجميع PDF حقيقي في المتصفح</p></div>
 <section class="panel">
 <label for="in">اكتب LaTeX (رياضيات)</label>
@@ -39,12 +40,9 @@
 <div class="row"><button class="btn ghost fit" type="button" onclick="window.print()">طباعة / حفظ PDF</button></div>
 
 </section>
-<section class="prose">
-<h2>كيف تعمل</h2><p>اكتب تعبير LaTeX الرياضي فيظهر مرسومًا في المعاينة مباشرة، ويمكنك طباعته أو حفظه PDF من نافذة الطباعة. لا يحتاج إلى تثبيت TeX على جهازك.</p><p>المحرّك يدعم مجموعة عملية من أوامر الرياضيات: <span class="kbd">\frac</span> و<span class="kbd">\sqrt</span> والأسس والرموز السفلية والحروف اليونانية و<span class="kbd">\sum</span> و<span class="kbd">\int</span> و<span class="kbd">\left( \right)</span> و<span class="kbd">\begin{matrix}</span>. ملفات TeX الكاملة ذات الحزم لا تُجمَّع هنا، لأن تجميعها يحتاج توزيعة TeX كاملة.</p>
-<h2>أدوات ذات صلة</h2>
 <ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li></ul>
-</section>
-<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>اكتب تعبير LaTeX الرياضي فيظهر مرسومًا في المعاينة مباشرة، ويمكنك طباعته أو حفظه PDF من نافذة الطباعة. لا يحتاج إلى تثبيت TeX على جهازك.</p><p>المحرّك يدعم مجموعة عملية من أوامر الرياضيات: <span class="kbd">\frac</span> و<span class="kbd">\sqrt</span> والأسس والرموز السفلية والحروف اليونانية و<span class="kbd">\sum</span> و<span class="kbd">\int</span> و<span class="kbd">\left( \right)</span> و<span class="kbd">\begin{matrix}</span>. ملفات TeX الكاملة ذات الحزم لا تُجمَّع هنا، لأن تجميعها يحتاج توزيعة TeX كاملة.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js"></script>
 <script>

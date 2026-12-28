@@ -23,9 +23,11 @@
 </head>
 <body>
 <div class="wrap">
-  <header><p class="site"><a href="index.html">🧮 صندوق الحاسبات</a></p></header>
+  <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
   <h1 class="page-title">حاسبة الضريبة (القيمة المضافة)</h1>
+  <p class="page-sub">إضافة الضريبة أو استخراجها من مبلغ شامل</p>
   <div id="view"><noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript></div>
+  <details class="more"><summary>شرح الحاسبة والأسئلة الشائعة</summary>
   <section class="about">
     <h2>ما تحسبه حاسبة الضريبة</h2>
     <p>حاسبة الضريبة (القيمة المضافة) تحسب ضريبة القيمة المضافة بطريقتين: إضافة الضريبة إلى مبلغ قبل الضريبة، أو استخراج الضريبة من مبلغ شامل لها. استخدم الإضافة عندما تعرف السعر قبل الضريبة وتريد معرفة السعر النهائي الذي ستدفعه. واستخدم الاستخراج عندما يكون معك الإجمالي المدفوع وتريد أن تعرف كم منه ضريبة وكم منه قيمة السلعة.</p>
@@ -50,7 +52,8 @@
     <h2>حاسبات أخرى في الحاسبات المالية</h2>
     <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="loan.html">حاسبة القرض</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li><li><a href="flat-installment.html">التقسيط بفائدة ثابتة</a></li></ul>
   </section>
-  <footer><a href="index.html">← كل الحاسبات</a></footer>
+  </details>
+  <footer><a href="calculators.html">كل الحاسبات</a></footer>
 </div>
 <script src="calc.js"></script>
 <script>openTool(SECTIONS.flatMap(s=>s.tools).find(x=>x.id==='vat'));</script>

@@ -318,7 +318,7 @@ function dateField(){
 
 function openTool(t){
   view.innerHTML='';
-  const back=el('a','back','→ كل الحاسبات');back.href='index.html';
+  const back=el('a','back','→ كل الحاسبات');back.href='calculators.html';
   const p=el('div','panel');p.append(el('h3','',t.name),el('p','',t.desc));
   view.append(back,p);document.title=document.title;
   if(t.render){t.render(p);return;}

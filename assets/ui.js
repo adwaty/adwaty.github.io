@@ -3,8 +3,7 @@
   var root=document.documentElement;
   try{var t=localStorage.getItem('adwaty-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
   window.toggleTheme=function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var cur=root.getAttribute('data-theme')||'dark';
     var next=cur==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
     try{localStorage.setItem('adwaty-theme',next);}catch(e){}
@@ -12,8 +11,7 @@
   };
   document.addEventListener('DOMContentLoaded',function(){
     var b=document.getElementById('themeBtn');
-    if(b){var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-      b.textContent=cur==='dark'?'☀':'☾';}
+    if(b){var cur=root.getAttribute('data-theme')||'dark';b.textContent=cur==='dark'?'☀':'☾';}
   });
   window.copyText=function(txt,btn){
     var done=function(){if(btn){var o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent=o;},1400);}};

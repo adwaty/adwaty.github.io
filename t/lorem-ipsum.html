@@ -7,7 +7,8 @@
 <meta name="description" content="فقرات أو جمل أو كلمات بديلة للتجربة — لوريم إيبسوم تعمل مباشرة في المتصفح بدون تسجيل.">
 <link rel="canonical" href="https://adwaty.github.io/t/lorem-ipsum.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f8f5ef">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="أدواتي">
@@ -28,7 +29,7 @@
 <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
 </div></header>
 <div class="wrap">
-<nav class="crumbs"><a href="/index.html">الرئيسية</a> ← <a href="/index.html#النصوص">النصوص</a></nav>
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>لوريم إيبسوم</h1><p>فقرات أو جمل أو كلمات بديلة للتجربة</p></div>
 <section class="panel">
 <label>نوع المولّد</label>
@@ -38,12 +39,9 @@
 <div class="row"><button class="btn" type="button" id="gen">توليد نص جديد</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
-<section class="prose">
-<h2>كيف تعمل</h2><p>يولّد نصًا عربيًا بديلًا للتجربة، فقرات أو جملًا أو كلمات، بعدد تختاره. النص مبني من كلمات عربية شائعة وتركيب جمل صحيح، فيصلح لمعاينة تصميم أو قالب دون أن يُشغل القارئ بمحتوى حقيقي.</p><p>كل ضغطة على «توليد نص جديد» تعطي ترتيبًا مختلفًا. النص لا يُرسل إلى أي خادم، ويُنسخ أو يُنزّل كملف نصي.</p>
-<h2>أدوات ذات صلة</h2>
 <ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
-</section>
-<footer class="site">أداة مجانية تعمل بالكامل في متصفحك — لا يُرفع أي شيء إلى خادم. <a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يولّد نصًا عربيًا بديلًا للتجربة، فقرات أو جملًا أو كلمات، بعدد تختاره. النص مبني من كلمات عربية شائعة وتركيب جمل صحيح، فيصلح لمعاينة تصميم أو قالب دون أن يُشغل القارئ بمحتوى حقيقي.</p><p>كل ضغطة على «توليد نص جديد» تعطي ترتيبًا مختلفًا. النص لا يُرسل إلى أي خادم، ويُنسخ أو يُنزّل كملف نصي.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js"></script>
 <script>
