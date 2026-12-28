@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيّنة الحركات — أدواتي</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131022">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#131022; --bg-glow:#2a2350; --card:#1c1930; --card-2:#171426; --field:#151228;
+  --ink:#f3f1fb; --muted:#a09bc0; --acc:#8b5cf6; --acc-ink:#fff; --acc-soft:#8b5cf61f; --acc-glow:#8b5cf680;
+  --font:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+  --r:22px; --r-sm:16px; --r-xs:12px; --r-pill:999px;
+  --shadow:0 18px 40px -28px #000, inset 0 1px 0 #ffffff0d;
+  --glow:0 12px 28px -10px var(--acc-glow);
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;
+  background:radial-gradient(120% 70% at 75% -10%,var(--bg-glow) 0%,var(--bg) 55%) no-repeat,var(--bg);
+  background-attachment:fixed;min-height:100vh;padding-bottom:64px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 60px}
+.note{background:var(--acc-soft);border-radius:var(--r-sm);padding:12px 16px;font-size:.85rem;
+  color:var(--ink);margin:0 0 18px;display:flex;gap:10px;align-items:flex-start}
+.note b{color:var(--acc)}
+h1{font-size:1.75rem;line-height:1.25;margin:8px 0 6px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+.back{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);
+  border-radius:var(--r-pill);padding:11px 18px;font-size:.9rem;font-weight:700;text-decoration:none;
+  box-shadow:var(--shadow);transition:transform .18s var(--ease),color .18s var(--ease)}
+.back:hover{color:var(--acc)}
+.card{background:var(--card);border-radius:var(--r);padding:20px;margin:0 0 14px;box-shadow:var(--shadow);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+label{display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;padding:14px 16px;border:0;border-radius:var(--r-sm);background:var(--field);
+  color:var(--ink);font:inherit;font-size:.95rem;transition:box-shadow .18s var(--ease)}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 0 2px var(--acc)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row>*{flex:1 1 140px;min-width:0}
+.btn{border:0;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;font-size:.95rem;
+  padding:14px 20px;border-radius:var(--r-sm);cursor:pointer;box-shadow:var(--glow);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),filter .16s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:hover{filter:brightness(1.07)}
+.btn.pressed,.btn:active{transform:scale(.94)}
+.btn.ghost{background:var(--card-2);color:var(--ink);box-shadow:none}
+.out{margin-top:16px;background:var(--field);border-radius:var(--r-sm);padding:16px;min-height:64px;
+  font-size:.95rem;line-height:1.8}
+.big{display:block;font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.lbl{color:var(--muted);font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--field);border-radius:var(--r-sm);padding:12px 14px;text-align:center}
+.stat b{display:block;font-size:1.45rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.72rem}
+.hint{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+footer{color:var(--muted);font-size:.8rem;margin-top:26px;text-align:center}
+
+/* 1. page-load reveal */
+.reveal{opacity:0;transform:translateY(10px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+/* 3. card lift */
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 26px 46px -26px #000,inset 0 1px 0 #ffffff14}}
+/* 5. result swap */
+.out.swap{animation:swapIn .34s var(--ease)}
+@keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 2. press feedback helper */
+.pressed{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back reveal" href="https://adwaty.github.io/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+  <h1 class="reveal">عيّنة الحركات</h1>
+  <p class="sub reveal">صفحة تجربة فقط — لتجربة الحركة على أدوات حقيقية قبل تطبيقها على الموقع.</p>
+  <div class="note reveal"><span>◐</span><span>هذه صفحة عيّنة لاختبار الحركة فقط. الأدوات هنا تعمل فعلًا، لكنها ليست جزءًا من الموقع بعد.</span></div>
+
+  <section class="card reveal">
+    <h2 style="font-size:1.1rem;margin:0 0 4px">حاسبة الضريبة</h2>
+    <p class="hint" style="margin:0 0 8px">إضافة الضريبة إلى مبلغ</p>
+    <label for="vatAmount">المبلغ</label>
+    <input id="vatAmount" type="number" inputmode="decimal" value="10000">
+    <label for="vatRate">نسبة الضريبة %</label>
+    <input id="vatRate" type="number" inputmode="decimal" value="14">
+    <div class="row"><button class="btn" id="vatBtn" type="button">احسب</button></div>
+    <div class="out" id="vatOut">
+      <span class="lbl">الضريبة</span><span class="big" id="vatTax">0</span>
+      <span class="lbl">الإجمالي</span><span class="big" id="vatTotal">0</span>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h2 style="font-size:1.1rem;margin:0 0 4px">حاسبة النسبة</h2>
+    <p class="hint" style="margin:0 0 8px">كم تساوي نسبة من مبلغ</p>
+    <label for="pctValue">المبلغ</label>
+    <input id="pctValue" type="number" inputmode="decimal" value="200">
+    <label for="pctRate">النسبة %</label>
+    <input id="pctRate" type="number" inputmode="decimal" value="15">
+    <div class="row"><button class="btn" id="pctBtn" type="button">احسب</button></div>
+    <div class="out" id="pctOut">
+      <span class="lbl">الناتج</span><span class="big" id="pctResult">0</span>
+      <span class="lbl">المبلغ بعد الإضافة</span><span class="big" id="pctPlus">0</span>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h2 style="font-size:1.1rem;margin:0 0 4px">عدّاد الكلمات</h2>
+    <p class="hint" style="margin:0 0 8px">اكتب أو الصق نصًا</p>
+    <label for="txt">النص</label>
+    <textarea id="txt" spellcheck="false">هذه عيّنة لتجربة الحركة على عدّاد الكلمات في الموقع الجديد</textarea>
+    <div class="stats">
+      <div class="stat"><b id="sWords">0</b><span>كلمة</span></div>
+      <div class="stat"><b id="sChars">0</b><span>حرف</span></div>
+      <div class="stat"><b id="sLines">0</b><span>سطر</span></div>
+    </div>
+  </section>
+
+  <footer>أدواتي · صفحة عيّنة</footer>
+</div>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. staggered page-load reveal, total under 350ms */
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  requestAnimationFrame(function(){
+    items.forEach(function(el,i){
+      var d=reduce?0:Math.min(i*45,210);
+      setTimeout(function(){el.classList.add('in');},d);
+    });
+  });
+
+  /* 2. press feedback that never sticks on touch */
+  [].forEach.call(document.querySelectorAll('.btn,.back'),function(b){
+    var off=function(){b.classList.remove('pressed');};
+    b.addEventListener('pointerdown',function(){b.classList.add('pressed');});
+    ['pointerup','pointercancel','pointerleave','blur'].forEach(function(e){b.addEventListener(e,off);});
+  });
+
+  /* 4. count-up + 5. result swap */
+  function fmt(n){
+    var d=Math.abs(n%1)>0.004?2:0;
+    return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});
+  }
+  function countTo(el,to){
+    if(reduce){el.textContent=fmt(to);return;}
+    var from=parseFloat((el.textContent||'0').replace(/,/g,''))||0,t0=performance.now(),dur=400;
+    function step(t){
+      var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      el.textContent=fmt(from+(to-from)*e);
+      if(k<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function swap(el){
+    if(reduce)return;
+    el.classList.remove('swap');
+    void el.offsetWidth;
+    el.classList.add('swap');
+  }
+  function num(id){return parseFloat(document.getElementById(id).value)||0;}
+
+  function vat(){
+    var a=num('vatAmount'),r=num('vatRate'),tax=a*r/100;
+    countTo(document.getElementById('vatTax'),tax);
+    countTo(document.getElementById('vatTotal'),a+tax);
+    swap(document.getElementById('vatOut'));
+  }
+  function pct(){
+    var v=num('pctValue'),r=num('pctRate'),res=v*r/100;
+    countTo(document.getElementById('pctResult'),res);
+    countTo(document.getElementById('pctPlus'),v+res);
+    swap(document.getElementById('pctOut'));
+  }
+  function words(){
+    var t=document.getElementById('txt').value;
+    var w=(t.match(/[^\s.,!?;:()«»"'\u060C\u061B\u061F]+/g)||[]).filter(function(x){return /[\p{L}\p{N}]/u.test(x);}).length;
+    countTo(document.getElementById('sWords'),w);
+    countTo(document.getElementById('sChars'),t.length);
+    countTo(document.getElementById('sLines'),t.split('\n').length);
+  }
+
+  document.getElementById('vatBtn').addEventListener('click',vat);
+  document.getElementById('pctBtn').addEventListener('click',pct);
+  document.getElementById('txt').addEventListener('input',words);
+
+  vat();pct();words();
+})();
+</script>
+</body>
+</html>
