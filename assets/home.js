@@ -35,7 +35,7 @@ function render(){
     });
     if(!list.length)return;
     var sec=document.createElement('section');sec.className='cat';sec.id='c'+i;
-    sec.innerHTML='<h2>'+c.n+'<span class="n" style="color:var(--muted);font-size:.8rem;font-weight:600">'+list.length+'</span></h2><p class="sub">'+c.d+'</p>';
+    sec.innerHTML='<h2>'+c.n+'<span class="n">'+list.length+'</span></h2><p class="sub">'+c.d+'</p>';
     var g=document.createElement('div');g.className='grid';
     list.forEach(function(t){g.appendChild(card(t));});
     sec.appendChild(g);frag.appendChild(sec);shown+=list.length;

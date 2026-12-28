@@ -35,8 +35,7 @@
 <textarea id="in" placeholder="الصق النص…" spellcheck="false">أحب القهوة في الصباح، والقهوة تصنع الصباح.</textarea>
 <div class="row"><div><label for="f">ابحث عن</label><input type="text" id="f" value="القهوة"></div><div><label for="r">استبدل بـ</label><input type="text" id="r" value="الشاي"></div></div>
 <div class="seg" id="m"><button type="button" class="on" data-k="all">استبدال الكل</button><button type="button" data-k="case">حساس لحالة الأحرف</button><button type="button" data-k="regex">تعبير نمطي (Regex)</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يستبدل نصًا بنص في كل المواضع، مع ثلاثة خيارات: حساسية حالة الأحرف، ومعالجة البحث كتعبير نمطي، ومجموعات الالتقاط <span class="kbd">$1</span> عند استخدام التعبير النمطي.</p><p>يظهر عدد الاستبدالات أسفل النتيجة، وإن كان التعبير النمطي غير صالح تظهر رسالة خطأ واضحة بدل نتيجة صامتة.</p>

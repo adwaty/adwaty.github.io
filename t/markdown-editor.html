@@ -43,9 +43,8 @@
 
 [رابط](https://example.com)</textarea>
 <label for="pv">المعاينة</label>
-<div id="pv" class="out md" style="min-height:180px"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div id="pv" class="out md out--tall"></div>
+
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>اكتب Markdown في المربع العلوي فيظهر الناتج فورًا في المعاينة أسفله. كل ما تكتبه يبقى في جهازك؛ لا يُرسل إلى أي خادم.</p><p>الترميز المدعوم: العناوين <span class="kbd">#</span> إلى <span class="kbd">######</span>، العريض <span class="kbd">**نص**</span>، المائل <span class="kbd">*نص*</span>، الكود المضمّن والسياق البرمجي بثلاث علامات، القوائم النقطية والمرقمة، الاقتباس <span class="kbd">&gt;</span>، الروابط والصور، والخط الفاصل.</p><h2>لماذا معاينة منقّاة</h2><p>المحرّر يهرّب وسوم HTML قبل العرض، فلا يمكن لملف Markdown أن يُدخل وسومًا خفية أو سكربتات. هذا ما يجعل لصق Markdown من مصدر خارجي آمنًا للعرض.</p>

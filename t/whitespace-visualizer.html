@@ -35,8 +35,7 @@
 <textarea id="in" placeholder="الصق النص…" spellcheck="false">مسافة عادية   ومسافات متعددة	تاب هنا</textarea>
 <label>العرض</label>
 <div class="seg" id="m"><button type="button" class="on" data-k="sym">رموز مرئية</button><button type="button" data-k="sp">إبراز المسافات</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يكشف الأحرف غير المرئية التي تسبب مشاكل في النص: المسافات المتعددة، والتاب، والمسافة غير الفاصلة (NBSP) التي تظهر عند النسخ من صفحات الويب، والمسافة العربية الممدودة.</p><p>يعرض المسافة كرمز <span class="kbd">·</span> والتاب كسهم، ويمكنك تمييز المسافات بخلفية ملونة لترى مكانها بدقة.</p>
@@ -63,7 +62,7 @@ function go(){
   if(mode==='sym'){
     outTxt(t.replace(/ /g,'·').replace(/\t/g,'→').replace(/\u00a0/g,'⍽').replace(/\u200b/g,'␀').replace(/\u200f/g,'␎').replace(/\u200e/g,'␏'));
   }else{
-    var h=esc(t).replace(/ /g,'<span style="background:#fde68a"> </span>').replace(/\t/g,'<span style="background:#bbf7d0">→</span>').replace(/\u00a0/g,'<span style="background:#fecaca">⍽</span>').replace(/\n/g,'<br>');
+    var h=esc(t).replace(/ /g,'<span class="hl-space"> </span>').replace(/\t/g,'<span class="hl-tab">→</span>').replace(/\u00a0/g,'<span class="hl-nbsp">⍽</span>').replace(/\n/g,'<br>');
     $('out').className='out';$('out').innerHTML=h;
   }
   var counts={sp:(t.match(/ /g)||[]).length,tab:(t.match(/\t/g)||[]).length,nbsp:(t.match(/\u00a0/g)||[]).length};

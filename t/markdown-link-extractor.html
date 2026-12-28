@@ -32,14 +32,13 @@
 <div class="tool-head"><h1>استخراج روابط Markdown</h1><p>كل رابط وصورة ومرجع في ملف Markdown</p></div>
 <section class="panel">
 <label for="in">Markdown</label>
-<textarea id="in" spellcheck="false" min-height="140" style="direction:ltr;text-align:left">[موقع](https://example.com)
+<textarea id="in" class="ta--code" spellcheck="false">[موقع](https://example.com)
 ![صورة](https://example.com/a.png)
 [مرجع][ref]
 
 [ref]: https://example.org</textarea>
 <div class="seg" id="m"><button type="button" class="on" data-k="all">الكل</button><button type="button" data-k="links">روابط فقط</button><button type="button" data-k="imgs">صور فقط</button><button type="button" class="on" data-k="uniq">إزالة التكرار</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يستخرج كل رابط وصورة في مستند Markdown، بما في ذلك الروابط المرجعية المعرّفة في أسفل الملف بصيغة <span class="kbd">[اسم]: https://…</span>، ويصنّفها إلى روابط وصور.</p><p>يفيد قبل نشر مستند: تراجع كل وجهة سيُرسل إليها القارئ، وتتأكد أن لا رابط خارجي غير مقصود.</p>

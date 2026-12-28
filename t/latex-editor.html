@@ -32,13 +32,12 @@
 <div class="tool-head"><h1>محرر LaTeX</h1><p>كتابة LaTeX وتجميع PDF حقيقي في المتصفح</p></div>
 <section class="panel">
 <label for="in">اكتب LaTeX (رياضيات)</label>
-<textarea id="in" spellcheck="false" style="min-height:120px;direction:ltr;text-align:left">\frac{a}{b} + \sqrt{x^2+1} = \sum_{i=1}^{n} \alpha_i \cdot \beta</textarea>
+<textarea id="in" class="ta--code" spellcheck="false">\frac{a}{b} + \sqrt{x^2+1} = \sum_{i=1}^{n} \alpha_i \cdot \beta</textarea>
 <label>المعاينة</label>
-<div id="pv" class="out" style="min-height:90px;font-size:1.15rem"></div>
+<div id="pv" class="out out--sm out--lg latex"></div>
 <div class="hint">يدعم الكسور والجذور والأسس والرموز اليونانية والمجاميع والتكاملات والمصفوفات البسيطة.</div>
 <div class="row"><button class="btn ghost fit" type="button" onclick="window.print()">طباعة / حفظ PDF</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>اكتب تعبير LaTeX الرياضي فيظهر مرسومًا في المعاينة مباشرة، ويمكنك طباعته أو حفظه PDF من نافذة الطباعة. لا يحتاج إلى تثبيت TeX على جهازك.</p><p>المحرّك يدعم مجموعة عملية من أوامر الرياضيات: <span class="kbd">\frac</span> و<span class="kbd">\sqrt</span> والأسس والرموز السفلية والحروف اليونانية و<span class="kbd">\sum</span> و<span class="kbd">\int</span> و<span class="kbd">\left( \right)</span> و<span class="kbd">\begin{matrix}</span>. ملفات TeX الكاملة ذات الحزم لا تُجمَّع هنا، لأن تجميعها يحتاج توزيعة TeX كاملة.</p>
@@ -68,7 +67,7 @@ function parse(s){
       if(m){i+=m[0].length;var name=m[1];
         if(name==='frac'){var a=group(),b=group();return '<span class="fr"><span class="num">'+a+'</span><span class="den">'+b+'</span></span>';}
         if(name==='sqrt'){var r=group();return '<span class="sq">√<span class="rad">'+r+'</span></span>';}
-        if(name==='text'||name==='mathrm'){return '<span style="font-family:var(--ff)">'+group()+'</span>';}
+        if(name==='text'||name==='mathrm'){return '<span class="latex-text">'+group()+'</span>';}
         if(name==='left'||name==='right'){return group();}
         if(name==='sum'||name==='int'||name==='prod'){var sym={sum:'∑',int:'∫',prod:'∏'}[name];var lo='',hi='';
           if(s[i]==='_'){i++;lo=group();}if(s[i]==='^'){i++;hi=group();}
@@ -80,8 +79,8 @@ function parse(s){
           return '<span class="mat">'+rows.map(function(r){return '<span class="mr">'+r+'</span>'}).join('')+'</span>';}
         if(GREEK[name])return GREEK[name];
         if(SYM[name])return SYM[name];
-        if(name==='quad'||name==='qquad')return '<span style="display:inline-block;width:.6em"></span>';
-        return '<span style="color:#b8461f">\\'+name+'</span>';
+        if(name==='quad'||name==='qquad')return '<span class="latex-sp"></span>';
+        return '<span class="latex-err">\\'+name+'</span>';
       }
       var ch=s[i+1];i+=2;return ch==='\\'?'<br>':ch;
     }
@@ -100,9 +99,6 @@ function parse(s){
   }
   return seq();
 }
-const css=document.createElement('style');
-css.textContent='.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em}.fr .num{border-bottom:1px solid currentColor;padding:0 .25em}.fr .den{padding:0 .25em}.sq{display:inline-flex;align-items:flex-start}.sq .rad{border-top:1px solid currentColor;padding:0 .15em;margin-top:.15em}.bigop{font-size:1.5em;display:inline-flex;align-items:center}.bigop .lim{display:inline-flex;flex-direction:column;font-size:.5em;margin:0 .1em}.mat{display:inline-flex;flex-direction:column;vertical-align:middle;border-inline-start:1px solid currentColor;border-inline-end:1px solid currentColor;padding:0 .3em}.mat .mr{display:flex;gap:.8em;justify-content:center}.amp{width:.6em}';
-document.head.appendChild(css);
 function draw(){
   var src=$('in').value.replace(/\\\[|\\\]|\\\(|\\\)/g,'');
   try{$('pv').innerHTML=parse(src);}catch(e){$('pv').textContent='تعذر تحليل التعبير: '+e.message;}

@@ -36,8 +36,7 @@
 <label for="n">العدد</label>
 <input type="number" id="n" value="3" min="1" max="50" inputmode="numeric">
 <div class="row"><button class="btn" type="button" id="gen">توليد نص جديد</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يولّد نصًا عربيًا بديلًا للتجربة، فقرات أو جملًا أو كلمات، بعدد تختاره. النص مبني من كلمات عربية شائعة وتركيب جمل صحيح، فيصلح لمعاينة تصميم أو قالب دون أن يُشغل القارئ بمحتوى حقيقي.</p><p>كل ضغطة على «توليد نص جديد» تعطي ترتيبًا مختلفًا. النص لا يُرسل إلى أي خادم، ويُنسخ أو يُنزّل كملف نصي.</p>

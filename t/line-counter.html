@@ -32,10 +32,9 @@
 <div class="tool-head"><h1>عدّاد الأسطر</h1><p>الأسطر والفارغة وأطول سطر</p></div>
 <section class="panel">
 <label for="in">النص</label>
-<textarea id="in" placeholder="الصق النص…" spellcheck="false" min-height="150"></textarea>
+<textarea id="in" placeholder="الصق النص…" spellcheck="false"></textarea>
 <div class="stats" id="st"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يعدّ الأسطر الكلية والأسطر الفارغة والأسطر التي بها نص فقط، ويعرض أطول سطر ورقم السطر الذي وقع فيه.</p><p>مفيد قبل لصق نص في نظام يحدّ عدد الأسطر، أو عند البحث عن السطر الذي كسر تنسيق ملف.</p>

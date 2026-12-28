@@ -32,13 +32,12 @@
 <div class="tool-head"><h1>HTML إلى Markdown</h1><p>تحويل HTML منقّى إلى Markdown</p></div>
 <section class="panel">
 <label for="in">HTML</label>
-<textarea id="in" spellcheck="false" style="direction:ltr;text-align:left;min-height:150px">&lt;h1&gt;عنوان&lt;/h1&gt;
+<textarea id="in" class="ta--code" spellcheck="false">&lt;h1&gt;عنوان&lt;/h1&gt;
 &lt;p&gt;نص &lt;strong&gt;عريض&lt;/strong&gt; و&lt;em&gt;مائل&lt;/em&gt; و&lt;a href="https://example.com"&gt;رابط&lt;/a&gt;.&lt;/p&gt;
 &lt;ul&gt;&lt;li&gt;بند أول&lt;/li&gt;&lt;li&gt;بند ثاني&lt;/li&gt;&lt;/ul&gt;</textarea>
 <label>Markdown الناتج</label>
-<textarea id="out2" readonly style="min-height:150px;font-family:var(--mono);font-size:.85rem"></textarea>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<textarea id="out2" class="ta--code" readonly></textarea>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يقرأ HTML ويحوّل بنيته إلى Markdown: العناوين والفقارات والقوائم والروابط والصور والعريض والمائل والاقتباس والكود.</p><p>التحويل يجري على نموذج DOM معزول لا يعرض شيئًا ولا يشغّل سكربتات، فلا تُنفَّذ أي أكواد موجودة في المصدر أثناء المعالجة.</p>

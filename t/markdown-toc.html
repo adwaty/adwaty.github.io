@@ -32,7 +32,7 @@
 <div class="tool-head"><h1>فهرس Markdown</h1><p>جدول محتويات بروابط داخلية بنمط GitHub</p></div>
 <section class="panel">
 <label for="in">Markdown</label>
-<textarea id="in" spellcheck="false" min-height="150"># العنوان الرئيسي
+<textarea id="in" spellcheck="false"># العنوان الرئيسي
 
 ## القسم الأول
 نص.
@@ -43,8 +43,7 @@
 ## القسم الثاني
 نص.</textarea>
 <div class="seg" id="m"><button type="button" class="on" data-k="md">صيغة Markdown</button><button type="button" data-k="html">صيغة HTML</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يقرأ العناوين في مستند Markdown ويبني جدول محتويات متداخلًا حسب مستوى كل عنوان، مع روابط داخلية بنمط GitHub: الحروف صغيرة والمسافات شرطات.</p><p>يدعم الروابط العربية أيضًا، فينظّف العنوان ويبقي حروفه العربية كما هي ليطابق المعرّف الذي يولّده GitHub للمستند نفسه.</p>

@@ -32,17 +32,16 @@
 <div class="tool-head"><h1>فروق النصوص</h1><p>مقارنة نسختين من أي نص</p></div>
 <section class="panel">
 <label for="a">النص الأصلي</label>
-<textarea id="a" spellcheck="false" style="min-height:110px">السطر الأول
+<textarea id="a" class="ta--sm" spellcheck="false">السطر الأول
 السطر الثاني
 السطر الثالث</textarea>
 <label for="b">النص الجديد</label>
-<textarea id="b" spellcheck="false" style="min-height:110px">السطر الأول
+<textarea id="b" class="ta--sm" spellcheck="false">السطر الأول
 السطر الثاني المعدّل
 السطر الثالث
 السطر الرابع</textarea>
 <div class="stats" id="st"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يقارن نسختين سطرًا بسطر ويعرض ما أُضيف وما حُذف وما بقي، مع عدد الأسطر المتغيرة. المقارنة تستخدم خوارزمية أطول تتابع مشترك، فهي تعرض أقل عدد من التغييرات لا مجرد اختلاف الموضع.</p><p>يفيد في مراجعة تعديلات نص أو ملف قبل نشره، ويمكنك نسخ النتيجة كنص للاحتفاظ بها.</p>
@@ -85,7 +84,7 @@ function go(){
   $('out').innerHTML=d.map(function(x){
     var c=x[0]==='+'?'add':x[0]==='-'?'del':'same';
     return '<div class="dl '+c+'">'+x[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
-  }).join('')||'<span style="color:var(--muted)">النصان متطابقان.</span>';
+  }).join('')||'<span class="muted">النصان متطابقان.</span>';
 }
 on(['a','b'],go);go();
 </script>

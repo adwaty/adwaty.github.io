@@ -32,15 +32,14 @@
 <div class="tool-head"><h1>تنسيق Markdown</h1><p>عناوين ونقاط ومسافات متسقة</p></div>
 <section class="panel">
 <label for="in">Markdown</label>
-<textarea id="in" spellcheck="false" min-height="150" style="direction:ltr;text-align:left">#عنوان بلا مسافة
+<textarea id="in" class="ta--code" spellcheck="false">#عنوان بلا مسافة
 
 
 نص   بمسافات   زائدة
 *بند بنجمة
 -بند بشرطة
 1)بند مرقّم</textarea>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>ينظّم مستند Markdown: مسافة بعد علامة العنوان، بند موحّد لكل قائمة، سطر فارغ واحد بين الفقرات، وإزالة المسافات الزائدة في نهاية الأسطر.</p><p>يفيد قبل حفظ المستند في مستودع: الفروق تصبح صغيرة وواضحة بدل أن تتغير الأسطر كلها عند أي تعديل.</p>

@@ -34,8 +34,7 @@
 <label for="in">النص</label>
 <textarea id="in" placeholder="الصق نصًا فيه أرقام هاتف…" spellcheck="false" min-height="130">اتصل على 01012345678 أو ‎+20 100 123 4567 أو 00201001234567</textarea>
 <div class="seg" id="m"><button type="button" class="on" data-k="uniq">إزالة التكرار</button><button type="button" class="on" data-k="norm">توحيد الصيغة</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يجد أرقام الهاتف في النص بصيغها المختلفة: المحلية والعالمية التي تبدأ بعلامة + أو 00، مع المسافات والشرطات بين المجموعات.</p><p>خيار «توحيد الصيغة» يحوّل كل رقم إلى صيغة دولية واحدة بلا مسافات، فيصبح من السهل نسخه أو استخدامه في قائمة واحدة.</p>

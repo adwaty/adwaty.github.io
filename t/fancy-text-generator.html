@@ -34,9 +34,8 @@
 <label for="in">اكتب النص</label>
 <input type="text" id="in" value="Adwaty أدواتي" placeholder="اكتب نصًا بالإنجليزية أو العربية…">
 <label>الأنماط — اضغط على أي نمط لنسخه</label>
-<div id="st" style="margin-top:8px"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div id="st" class="mt-2"></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يحوّل النص إلى أنماط يونيكود جاهزة للنسخ في المنشورات والسير الذاتية وأسماء المستخدمين: عريض، مائل، مخطوط، قوطي، مزدوج، آلة كاتبة، دوائر، مربعات، وأكثر من 15 نمطًا.</p><p>هذه الأنماط ليست تنسيقًا بل حروف حقيقية من يونيكود، ولهذا تظهر في أي تطبيق. تنبيه مهم: قارئات الشاشة قد تنطقها حرفًا حرفًا، فلا تستخدمها في نص طويل أو مهم.</p>
@@ -96,7 +95,7 @@ function render(){
   rows.push({n:'مشطوب',v:strike(t)});
   rows.push({n:'مقلوب',v:upside(t)});
   $('st').innerHTML=rows.map(function(r,i){
-    return '<div class="card" style="margin-bottom:6px;cursor:pointer" data-v="'+i+'"><b style="font-size:1rem">'+r.v.replace(/</g,'&lt;')+'</b><span>'+r.n+' — اضغط للنسخ</span></div>';
+    return '<div class="card pick" data-v="'+i+'"><b>'+r.v.replace(/</g,'&lt;')+'</b><span>'+r.n+' — اضغط للنسخ</span></div>';
   }).join('');
   Array.prototype.forEach.call($('st').querySelectorAll('.card'),function(el){
     el.onclick=function(){copyText(rows[+el.dataset.v].v,el.querySelector('span'));};

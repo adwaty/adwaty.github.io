@@ -34,8 +34,7 @@
 <label for="in">النص</label>
 <textarea id="in" placeholder="الصق النص…" spellcheck="false" min-height="140">“هذا نص” به ‘اقتباسات’ منحنية…</textarea>
 <div class="seg" id="m"><button type="button" class="on" data-k="quotes">الاقتباسات</button><button type="button" class="on" data-k="dashes">الشرطات والمسافات الخاصة</button></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يحوّل علامات الاقتباس المنحنية “ ” ‘ ’ إلى مستقيمة " '، وهي الصيغة التي تقبلها محررات الكود وقواعد البيانات وملفات CSV.</p><p>يعالج أيضًا الشرطات الطويلة والقصيرة والمسافات غير المرئية التي تأتي مع النص المنسوخ من Word، وهي سبب شائع لأخطاء التنسيق.</p>

@@ -32,7 +32,7 @@
 <div class="tool-head"><h1>Markdown إلى HTML</h1><p>تحويل Markdown إلى HTML نظيف منقّى</p></div>
 <section class="panel">
 <label for="in">Markdown</label>
-<textarea id="in" spellcheck="false" style="direction:ltr;text-align:left;min-height:150px"># عنوان
+<textarea id="in" class="ta--code" spellcheck="false"># عنوان
 
 نص **عريض** و*مائل*.
 
@@ -41,9 +41,8 @@
 
 [رابط](https://example.com)</textarea>
 <label>HTML الناتج</label>
-<textarea id="out2" readonly style="direction:ltr;text-align:left;min-height:150px;font-family:var(--mono);font-size:.85rem"></textarea>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<textarea id="out2" class="ta--code" readonly></textarea>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يحوّل Markdown إلى HTML نظيف: يهرّب الحروف الخاصة أولًا ثم يبني الوسوم، فلا يمر أي وسم HTML خبيث من الملف الأصلي إلى الناتج.</p><p>يدعم العناوين والقوائم والاقتباس والكود والروابط والصور والخط الفاصل. الناتج جاهز للصق في مدونة أو قالب بريد أو أي محرر يقبل HTML.</p>

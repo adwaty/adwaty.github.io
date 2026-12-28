@@ -34,8 +34,7 @@
 <label for="in">النص</label>
 <textarea id="in" placeholder="الصق النص…" spellcheck="false">هذا هذا نص به به كلمات متكررة جدا جدا</textarea>
 <div class="stats" id="st"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يجد الكلمات المتكررة مباشرة (مثل «هذا هذا») وهي أخطاء كتابة شائعة، ويعرض أيضًا أكثر الكلمات تكرارًا في النص كله مع عدد مرات ظهورها.</p><p>يستبعد كلمات الوقف الشائعة جدًا من قائمة التكرار حتى تكون النتيجة مفيدة، ويحفظ ترتيب ظهور الكلمات كما وردت في النص.</p>

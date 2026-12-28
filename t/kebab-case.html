@@ -34,8 +34,7 @@
 <label for="in">النص</label>
 <textarea id="in" placeholder="اكتب أو الصق النص…" spellcheck="false">hello world example text</textarea>
 
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يحوّل العبارة إلى kebab-case بشرطات وحروف صغيرة، وهي الحالة المستخدمة في روابط الويب وأسماء ملفات CSS.</p><p>يفصل النص إلى كلمات عند المسافات والشرطات والنقاط وعند انتقال الحرف من صغير إلى كبير، ثم يعيد تركيبه بالحالة المطلوبة. الحروف العربية لا تتغير لأنها لا تعرف حالة الأحرف.</p>

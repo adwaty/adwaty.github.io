@@ -32,17 +32,16 @@
 <div class="tool-head"><h1>فروق Markdown</h1><p>مقارنة مستندي Markdown سطراً بسطر</p></div>
 <section class="panel">
 <label for="a">Markdown الأصلي</label>
-<textarea id="a" spellcheck="false" style="direction:ltr;text-align:left;min-height:110px"># عنوان
+<textarea id="a" class="ta--code" spellcheck="false"># عنوان
 نص أول
 - بند</textarea>
 <label for="b">Markdown الجديد</label>
-<textarea id="b" spellcheck="false" style="direction:ltr;text-align:left;min-height:110px"># عنوان
+<textarea id="b" class="ta--code" spellcheck="false"># عنوان
 نص أول معدّل
 - بند
 - بند جديد</textarea>
 <div class="stats" id="st"></div>
-<div class="out" id="out"></div>
-<div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
 <section class="prose">
 <h2>كيف تعمل</h2><p>يقارن مستندي Markdown سطرًا بسطر ويعرض ما أُضيف وما حُذف. المقارنة تتجاهل المسافات الزائدة في نهاية السطر حتى لا تظهر تغييرات وهمية.</p><p>يعرض أيضًا عدد الأسطر المتغيرة، فيصلح لمراجعة تعديل قبل دفع الملف إلى مستودع أو نشره.</p>
@@ -86,7 +85,7 @@ function go(){
   $('out').innerHTML=d.map(function(x){
     var c=x[0]==='+'?'add':x[0]==='-'?'del':'same';
     return '<div class="dl '+c+'">'+x[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
-  }).join('')||'<span style="color:var(--muted)">المستندان متطابقان.</span>';
+  }).join('')||'<span class="muted">المستندان متطابقان.</span>';
 }
 on(['a','b'],go);go();
 </script>
