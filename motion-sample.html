@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>عيّنة الحركات — أدواتي</title>
+<title>عيّنة الحركات v2 — أدواتي</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#131022">
 <link rel="icon" href="data:,">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --bg:#131022; --bg-glow:#2a2350; --card:#1c1930; --card-2:#171426; --field:#151228;
   --ink:#f3f1fb; --muted:#a09bc0; --acc:#8b5cf6; --acc-ink:#fff; --acc-soft:#8b5cf61f; --acc-glow:#8b5cf680;
+  --wash:#8b5cf62e;
   --font:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
   --r:22px; --r-sm:16px; --r-xs:12px; --r-pill:999px;
   --shadow:0 18px 40px -28px #000, inset 0 1px 0 #ffffff0d;
   --glow:0 12px 28px -10px var(--acc-glow);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;
   background:radial-gradient(120% 70% at 75% -10%,var(--bg-glow) 0%,var(--bg) 55%) no-repeat,var(--bg);
-  background-attachment:fixed;min-height:100vh;padding-bottom:64px}
+  background-attachment:fixed;min-height:100vh;padding-bottom:64px;overflow-x:hidden}
 .wrap{max-width:560px;margin:0 auto;padding:20px 18px 60px}
 .note{background:var(--acc-soft);border-radius:var(--r-sm);padding:12px 16px;font-size:.85rem;
   color:var(--ink);margin:0 0 18px;display:flex;gap:10px;align-items:flex-start}
-.note b{color:var(--acc)}
 h1{font-size:1.75rem;line-height:1.25;margin:8px 0 6px;font-weight:700;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 20px}
 .back{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);
   border-radius:var(--r-pill);padding:11px 18px;font-size:.9rem;font-weight:700;text-decoration:none;
   box-shadow:var(--shadow);transition:transform .18s var(--ease),color .18s var(--ease)}
 .back:hover{color:var(--acc)}
 .card{background:var(--card);border-radius:var(--r);padding:20px;margin:0 0 14px;box-shadow:var(--shadow);
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.card h2{font-size:1.1rem;margin:0 0 4px}
 label{display:block;font-weight:700;font-size:.8rem;color:var(--muted);margin:14px 0 6px}
 label:first-of-type{margin-top:0}
 input,textarea{width:100%;padding:14px 16px;border:0;border-radius:var(--r-sm);background:var(--field);
@@ -47,9 +50,8 @@ textarea{min-height:110px;resize:vertical}
   transition:transform .16s cubic-bezier(.34,1.56,.64,1),filter .16s var(--ease);-webkit-tap-highlight-color:transparent}
 .btn:hover{filter:brightness(1.07)}
 .btn.pressed,.btn:active{transform:scale(.94)}
-.btn.ghost{background:var(--card-2);color:var(--ink);box-shadow:none}
-.out{margin-top:16px;background:var(--field);border-radius:var(--r-sm);padding:16px;min-height:64px;
-  font-size:.95rem;line-height:1.8}
+.out{margin-top:16px;background:var(--field);border-radius:var(--r-sm);padding:16px;min-height:118px;
+  font-size:.95rem;line-height:1.8;will-change:opacity,transform}
 .big{display:block;font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
 .lbl{color:var(--muted);font-size:.78rem}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
@@ -59,100 +61,171 @@ textarea{min-height:110px;resize:vertical}
 .hint{color:var(--muted);font-size:.78rem;margin:10px 0 0}
 footer{color:var(--muted);font-size:.8rem;margin-top:26px;text-align:center}
 
-/* 1. page-load reveal */
-.reveal{opacity:0;transform:translateY(10px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
-/* 3. card lift */
-@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 26px 46px -26px #000,inset 0 1px 0 #ffffff14}}
-/* 5. result swap */
+/* view switcher */
+.tabs{display:flex;gap:8px;margin:0 0 16px;background:var(--card);padding:6px;border-radius:var(--r-pill);
+  box-shadow:var(--shadow)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;
+  font-weight:700;padding:10px 12px;border-radius:var(--r-pill);cursor:pointer;
+  transition:background .22s var(--ease),color .22s var(--ease)}
+.tabs button.on{background:var(--acc);color:var(--acc-ink);box-shadow:var(--glow)}
+#views{will-change:opacity,filter}
+
+/* 1. circular mask reveal (violet disk wipes the page in from the left edge) */
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(135deg,#8b5cf6 0%,#4c1d95 60%,#2a1a4d 100%)}
+#stage{position:relative;z-index:2}
+.js #stage{clip-path:circle(0% at 0% 50%)}
+.js #stage.masking{clip-path:circle(200% at 0% 50%);
+  transition:clip-path .42s cubic-bezier(.2,.7,.3,1)}
+#veil.gone{opacity:0;transition:opacity .18s linear}
+
+/* 3. bars grow from zero, staggered */
+.bars{display:flex;align-items:flex-end;gap:8px;height:132px;margin-top:8px}
+.bar{flex:1;background:linear-gradient(180deg,var(--acc),#5b21b6);border-radius:10px 10px 4px 4px;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.bars.grow .bar{transform:scaleY(1)}
+.bars .bar:nth-child(1){transition-delay:0ms}.bars .bar:nth-child(2){transition-delay:50ms}
+.bars .bar:nth-child(3){transition-delay:100ms}.bars .bar:nth-child(4){transition-delay:150ms}
+.bars .bar:nth-child(5){transition-delay:200ms}.bars .bar:nth-child(6){transition-delay:250ms}
+.bars .bar:nth-child(7){transition-delay:300ms}
+.bar-row{display:flex;gap:8px;margin-top:6px}
+.bar-row span{flex:1;text-align:center;color:var(--muted);font-size:.68rem}
+
+/* 2. count-up result swap */
 .out.swap{animation:swapIn .34s var(--ease)}
 @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* 2. press feedback helper */
-.pressed{transform:scale(.94)}
+
+/* 4. card lift: translate only, no scale */
+@media (hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 28px 50px -26px #000,inset 0 1px 0 #ffffff14}}
+
+/* 5. view wash */
+#wash{position:fixed;inset:0;z-index:6;pointer-events:none;background:var(--wash);opacity:0;
+  transition:opacity .26s var(--ease)}
+body.washing #wash{opacity:1}
+body.washing #views{filter:blur(6px);opacity:.45;transition:filter .26s var(--ease),opacity .26s var(--ease)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+  .js #stage{clip-path:none}
+  .bar{transform:scaleY(1)}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back reveal" href="https://adwaty.github.io/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
-  <h1 class="reveal">عيّنة الحركات</h1>
-  <p class="sub reveal">صفحة تجربة فقط — لتجربة الحركة على أدوات حقيقية قبل تطبيقها على الموقع.</p>
-  <div class="note reveal"><span>◐</span><span>هذه صفحة عيّنة لاختبار الحركة فقط. الأدوات هنا تعمل فعلًا، لكنها ليست جزءًا من الموقع بعد.</span></div>
+<div id="veil"></div>
+<div id="wash"></div>
+<div id="stage">
+  <div class="wrap">
+    <a class="back" href="https://adwaty.github.io/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+    <h1>عيّنة الحركات v2</h1>
+    <p class="sub">صفحة تجربة فقط — حركة النمط الجديد قبل تطبيقها على الموقع.</p>
+    <div class="note"><span>◐</span><span>هذه صفحة عيّنة لاختبار الحركة فقط. الأدوات هنا تعمل فعلًا، لكنها ليست جزءًا من الموقع بعد.</span></div>
 
-  <section class="card reveal">
-    <h2 style="font-size:1.1rem;margin:0 0 4px">حاسبة الضريبة</h2>
-    <p class="hint" style="margin:0 0 8px">إضافة الضريبة إلى مبلغ</p>
-    <label for="vatAmount">المبلغ</label>
-    <input id="vatAmount" type="number" inputmode="decimal" value="10000">
-    <label for="vatRate">نسبة الضريبة %</label>
-    <input id="vatRate" type="number" inputmode="decimal" value="14">
-    <div class="row"><button class="btn" id="vatBtn" type="button">احسب</button></div>
-    <div class="out" id="vatOut">
-      <span class="lbl">الضريبة</span><span class="big" id="vatTax">0</span>
-      <span class="lbl">الإجمالي</span><span class="big" id="vatTotal">0</span>
+    <div class="tabs">
+      <button id="tabTools" class="on" type="button">الأدوات</button>
+      <button id="tabChart" type="button">حركة الأعمدة</button>
     </div>
-  </section>
 
-  <section class="card reveal">
-    <h2 style="font-size:1.1rem;margin:0 0 4px">حاسبة النسبة</h2>
-    <p class="hint" style="margin:0 0 8px">كم تساوي نسبة من مبلغ</p>
-    <label for="pctValue">المبلغ</label>
-    <input id="pctValue" type="number" inputmode="decimal" value="200">
-    <label for="pctRate">النسبة %</label>
-    <input id="pctRate" type="number" inputmode="decimal" value="15">
-    <div class="row"><button class="btn" id="pctBtn" type="button">احسب</button></div>
-    <div class="out" id="pctOut">
-      <span class="lbl">الناتج</span><span class="big" id="pctResult">0</span>
-      <span class="lbl">المبلغ بعد الإضافة</span><span class="big" id="pctPlus">0</span>
+    <div id="views">
+      <div id="viewTools">
+        <section class="card">
+          <h2>حاسبة الضريبة</h2>
+          <p class="hint" style="margin:0 0 8px">إضافة الضريبة إلى مبلغ</p>
+          <label for="vatAmount">المبلغ</label>
+          <input id="vatAmount" type="number" inputmode="decimal" value="10000">
+          <label for="vatRate">نسبة الضريبة %</label>
+          <input id="vatRate" type="number" inputmode="decimal" value="14">
+          <div class="row"><button class="btn" id="vatBtn" type="button">احسب</button></div>
+          <div class="out" id="vatOut">
+            <span class="lbl">الضريبة</span><span class="big" id="vatTax">0</span>
+            <span class="lbl">الإجمالي</span><span class="big" id="vatTotal">0</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>حاسبة النسبة</h2>
+          <p class="hint" style="margin:0 0 8px">كم تساوي نسبة من مبلغ</p>
+          <label for="pctValue">المبلغ</label>
+          <input id="pctValue" type="number" inputmode="decimal" value="200">
+          <label for="pctRate">النسبة %</label>
+          <input id="pctRate" type="number" inputmode="decimal" value="15">
+          <div class="row"><button class="btn" id="pctBtn" type="button">احسب</button></div>
+          <div class="out" id="pctOut">
+            <span class="lbl">الناتج</span><span class="big" id="pctResult">0</span>
+            <span class="lbl">المبلغ بعد الإضافة</span><span class="big" id="pctPlus">0</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>عدّاد الكلمات</h2>
+          <p class="hint" style="margin:0 0 8px">اكتب أو الصق نصًا</p>
+          <label for="txt">النص</label>
+          <textarea id="txt" spellcheck="false">هذه عيّنة لتجربة الحركة على عدّاد الكلمات في الموقع الجديد</textarea>
+          <div class="stats">
+            <div class="stat"><b id="sWords">0</b><span>كلمة</span></div>
+            <div class="stat"><b id="sChars">0</b><span>حرف</span></div>
+            <div class="stat"><b id="sLines">0</b><span>سطر</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="viewChart" hidden>
+        <section class="card">
+          <h2>حركة الأعمدة</h2>
+          <p class="hint" style="margin:0 0 8px">تنمو من الصفر، كل عمود يبدأ بعد اللي قبله بـ ٥٠ مللي ثانية</p>
+          <div class="bars" id="bars">
+            <div class="bar" style="height:38%"></div>
+            <div class="bar" style="height:62%"></div>
+            <div class="bar" style="height:48%"></div>
+            <div class="bar" style="height:86%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:100%"></div>
+            <div class="bar" style="height:56%"></div>
+          </div>
+          <div class="bar-row"><span>س</span><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span></div>
+          <div class="row"><button class="btn" id="replay" type="button">أعد الحركة</button></div>
+        </section>
+      </div>
     </div>
-  </section>
 
-  <section class="card reveal">
-    <h2 style="font-size:1.1rem;margin:0 0 4px">عدّاد الكلمات</h2>
-    <p class="hint" style="margin:0 0 8px">اكتب أو الصق نصًا</p>
-    <label for="txt">النص</label>
-    <textarea id="txt" spellcheck="false">هذه عيّنة لتجربة الحركة على عدّاد الكلمات في الموقع الجديد</textarea>
-    <div class="stats">
-      <div class="stat"><b id="sWords">0</b><span>كلمة</span></div>
-      <div class="stat"><b id="sChars">0</b><span>حرف</span></div>
-      <div class="stat"><b id="sLines">0</b><span>سطر</span></div>
-    </div>
-  </section>
-
-  <footer>أدواتي · صفحة عيّنة</footer>
+    <footer>أدواتي · صفحة عيّنة</footer>
+  </div>
 </div>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. staggered page-load reveal, total under 350ms */
-  var items=[].slice.call(document.querySelectorAll('.reveal'));
-  requestAnimationFrame(function(){
-    items.forEach(function(el,i){
-      var d=reduce?0:Math.min(i*45,210);
-      setTimeout(function(){el.classList.add('in');},d);
+  /* 1. circular mask reveal: violet disk wipes the page in from the left edge */
+  var veil=document.getElementById('veil'), stage=document.getElementById('stage');
+  if(reduce){
+    veil.remove(); stage.classList.remove('masking'); stage.style.clipPath='none';
+  }else{
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        stage.classList.add('masking');
+        setTimeout(function(){stage.style.clipPath='none';stage.classList.remove('masking');},430);
+        setTimeout(function(){veil.classList.add('gone');},400);
+        setTimeout(function(){if(veil.parentNode)veil.parentNode.removeChild(veil);},640);
+      });
     });
-  });
+  }
 
-  /* 2. press feedback that never sticks on touch */
-  [].forEach.call(document.querySelectorAll('.btn,.back'),function(b){
+  /* press feedback that never sticks on touch */
+  [].forEach.call(document.querySelectorAll('.btn,.back,.tabs button'),function(b){
     var off=function(){b.classList.remove('pressed');};
     b.addEventListener('pointerdown',function(){b.classList.add('pressed');});
     ['pointerup','pointercancel','pointerleave','blur'].forEach(function(e){b.addEventListener(e,off);});
   });
 
-  /* 4. count-up + 5. result swap */
+  /* 2. count-up, 700ms ease-out, thousands separators */
   function fmt(n){
     var d=Math.abs(n%1)>0.004?2:0;
     return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});
   }
   function countTo(el,to){
     if(reduce){el.textContent=fmt(to);return;}
-    var from=parseFloat((el.textContent||'0').replace(/,/g,''))||0,t0=performance.now(),dur=400;
+    var from=parseFloat((el.textContent||'0').replace(/,/g,''))||0,t0=performance.now(),dur=700;
     function step(t){
       var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
       el.textContent=fmt(from+(to-from)*e);
@@ -162,9 +235,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:26px;text-align:center}
   }
   function swap(el){
     if(reduce)return;
-    el.classList.remove('swap');
-    void el.offsetWidth;
-    el.classList.add('swap');
+    el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');
   }
   function num(id){return parseFloat(document.getElementById(id).value)||0;}
 
@@ -187,12 +258,43 @@ footer{color:var(--muted);font-size:.8rem;margin-top:26px;text-align:center}
     countTo(document.getElementById('sChars'),t.length);
     countTo(document.getElementById('sLines'),t.split('\n').length);
   }
-
   document.getElementById('vatBtn').addEventListener('click',vat);
   document.getElementById('pctBtn').addEventListener('click',pct);
   document.getElementById('txt').addEventListener('input',words);
-
   vat();pct();words();
+
+  /* 3. bars grow from zero */
+  var bars=document.getElementById('bars');
+  function growBars(){
+    bars.classList.remove('grow');
+    if(reduce){bars.classList.add('grow');return;}
+    void bars.offsetWidth;
+    requestAnimationFrame(function(){bars.classList.add('grow');});
+  }
+  document.getElementById('replay').addEventListener('click',growBars);
+
+  /* 5. view wash between views */
+  var views=document.getElementById('views'),tabTools=document.getElementById('tabTools'),
+      tabChart=document.getElementById('tabChart'),viewTools=document.getElementById('viewTools'),
+      viewChart=document.getElementById('viewChart'),current='tools',busy=false;
+  function show(which){
+    if(which===current||busy)return;
+    busy=true;
+    document.body.classList.add('washing');
+    setTimeout(function(){
+      current=which;
+      var tools=which==='tools';
+      viewTools.hidden=!tools;viewChart.hidden=tools;
+      tabTools.classList.toggle('on',tools);tabChart.classList.toggle('on',!tools);
+      if(tools){vat();pct();words();}else{growBars();}
+      requestAnimationFrame(function(){
+        document.body.classList.remove('washing');
+        setTimeout(function(){busy=false;},260);
+      });
+    },reduce?0:260);
+  }
+  tabTools.addEventListener('click',function(){show('tools');});
+  tabChart.addEventListener('click',function(){show('chart');});
 })();
 </script>
 </body>
