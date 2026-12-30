@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صورة منشور X (1600×900) — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="صور لا تُقص داخل التغذية — صورة منشور X (1600×900) تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/x-post-image.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="صورة منشور X (1600×900) — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="صور لا تُقص داخل التغذية — صورة منشور X (1600×900) تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/x-post-image.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "صورة منشور X (1600×900)", "url": "https://adwaty.github.io/t/x-post-image.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>صورة منشور X (1600×900)</h1><p>صور لا تُقص داخل التغذية</p></div>
+<section class="panel">
+<label for="t">العنوان</label><input id="t" type="text" value="عنوان جذاب" placeholder=""><label for="s">السطر الثاني</label><input id="s" type="text" value="نص فرعي قصير" placeholder=""><label for="b">لون الخلفية</label><input id="b" type="text" value="#131022" placeholder=""><label for="f">لون النص</label><input id="f" type="text" value="#ffffff" placeholder=""><div class="row"><button class="btn fit" type="button" id="run">رسم الصورة</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PNG</a><canvas id="cv" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out"></div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/instagram-post-image.html">منشور إنستجرام (1080×1080)</a></li><li><a href="/t/instagram-story-image.html">ستوري إنستجرام (1080×1920)</a></li><li><a href="/t/social-character-counter.html">عدّاد أحرف السوشيال</a></li><li><a href="/t/caption-formatter.html">منسق الكابشن</a></li><li><a href="/t/line-break-formatter.html">منسق فواصل الأسطر</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>ترسم الصورة بمقاس 1600×900 بكسل على لوحة داخل متصفحك ثم تعطيك ملف PNG جاهزًا للنشر. النص يُلَف تلقائيًا داخل العرض الآمن، والخطوط تأتي من جهازك.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function draw(){
+  var cv=$('cv'); if(!cv) return;
+  var g=cv.getContext('2d'), W=cv.width, H=cv.height;
+  g.fillStyle=txt('b')||'#131022'; g.fillRect(0,0,W,H);
+  var gd=null;
+  if(gd){ g.strokeStyle='rgba(255,255,255,.35)'; g.setLineDash([12,10]); g.lineWidth=4; g.strokeRect(gd[0],gd[1],gd[2],gd[3]); g.setLineDash([]); }
+  g.fillStyle=txt('f')||'#ffffff';
+  g.textAlign='center'; g.textBaseline='middle';
+  var t1=txt('t')||'', t2=txt('s')||'';
+  var size=Math.round(Math.min(W,H)*0.085);
+  g.font='bold '+size+'px Cairo, system-ui, sans-serif';
+  var y=H/2 - (t2?size*0.75:0);
+  var words=t1.split(' '), line='', lines=[];
+  for(var i=0;i<words.length;i++){
+    var test=(line?line+' ':'')+words[i];
+    if(g.measureText(test).width>W*0.86 && line){lines.push(line);line=words[i];}else line=test;
+  }
+  if(line)lines.push(line);
+  lines.forEach(function(l,i){ g.fillText(l, W/2, y+(i-lines.length/2+0.5)*size*1.25); });
+  if(t2){ g.font=Math.round(size*0.55)+'px Cairo, system-ui, sans-serif'; g.fillText(t2, W/2, H/2+size*1.4); }
+  res([['العرض',W],['الارتفاع',H],['الحالة','تم الرسم']]);
+}
+function dl(){
+  var cv=$('cv'); if(!cv) return;
+  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.download='x-post-image.png'; a.hidden=false;
+}
+if(!window._ig{window._ig=1;var _d=$('dl');if(_d)_d.addEventListener('click',dl);var _r=$('run');if(_r)_r.addEventListener('click',draw);}
+draw();
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
