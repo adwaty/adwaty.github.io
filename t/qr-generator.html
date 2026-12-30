@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مولد أكواد QR — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="روابط ونصوص وواي فاي وجهات اتصال، PNG أو SVG — مولد أكواد QR تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/qr-generator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="مولد أكواد QR — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="روابط ونصوص وواي فاي وجهات اتصال، PNG أو SVG — مولد أكواد QR تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/qr-generator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مولد أكواد QR", "url": "https://adwaty.github.io/t/qr-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>مولد أكواد QR</h1><p>روابط ونصوص وواي فاي وجهات اتصال، PNG أو SVG</p></div>
+<section class="panel">
+<script src="/assets/vendor/qrcode.min.js"></script><script src="/assets/vendor/jsqr.min.js"></script><label for="tx">النص أو الرابط</label><textarea id="tx" spellcheck="false">https://adwaty.github.io</textarea><label for="sz">مقاس الصورة (بكسل)</label><input id="sz" type="number" inputmode="decimal" value="360"><label for="ec">مستوى التصحيح</label><select id="ec"><option value="L">منخفض L</option><option value="M">متوسط M</option><option value="Q">عالي Q</option><option value="H">أقصى H</option></select><div class="row"><button class="btn fit" type="button" id="run">توليد الكود</button></div><canvas id="cv"></canvas><a class="btn ghost fit" id="dl" hidden download="qr.png">تنزيل صورة PNG</a><div class="out" id="out">املأ البيانات ثم اضغط توليد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/unix-timestamp.html">طابع وقت Unix</a></li><li><a href="/t/aspect-ratio.html">حاسبة نسبة الأبعاد</a></li><li><a href="/t/scientific-calculator-pro.html">آلة حاسبة علمية برو</a></li><li><a href="/t/unit-converter.html">محول الوحدات</a></li><li><a href="/t/length-converter.html">محول الأطوال</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تحوّل الأداة أي نص أو رابط إلى كود QR قابل للمسح. كل شيء يعمل داخل متصفحك ولا يُرسل أي بيانات إلى أي خادم.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function drawQr(cv,text,size,ec){
+  var qr=qrcode(0,ec||'M');
+  qr.addData(text);
+  qr.make();
+  var n=qr.getModuleCount();
+  var total=size||320;
+  var cell=Math.max(2,Math.floor(total/(n+8)));
+  var dim=cell*(n+8);
+  cv.width=dim; cv.height=dim;
+  var g=cv.getContext('2d');
+  g.fillStyle='#fff'; g.fillRect(0,0,dim,dim);
+  g.fillStyle='#000';
+  for(var r=0;r<n;r++){
+    for(var c=0;c<n;c++){
+      if(qr.isDark(r,c)) g.fillRect((c+4)*cell,(r+4)*cell,cell,cell);
+    }
+  }
+  return {modules:n,cell:cell,dim:dim};
+}
+function decodeCanvas(cv){
+  var g=cv.getContext('2d');
+  var img=g.getImageData(0,0,cv.width,cv.height);
+  if(typeof jsQR!=='function') return null;
+  var r=jsQR(img.data,img.width,img.height);
+  return r&&r.data?r.data:null;
+}
+function saveBlob(blob,name){
+  var a=$('dl');
+  if(a){a.href=URL.createObjectURL(blob);a.download=name;a.hidden=false;}
+  return blob.size;
+}
+function fail(e){
+  res([['الحالة','تعذر التنفيذ'],['السبب',String((e&&e.message)||e)]]);
+}
+
+async function run(){
+  try{
+    var text=$('tx').value||'';
+    if(!text.trim()) throw new Error('اكتب نصًا أو رابطًا أولًا.');
+    if(text.length>1200) throw new Error('النص طويل جدًا على كود QR واحد.');
+    var size=Math.max(120,Math.min(1200,parseFloat($('sz').value||'360')));
+    var info=drawQr($('cv'),text,size,$('ec').value);
+    var decoded=decodeCanvas($('cv'));
+    var ok=(decoded===text);
+    $('cv').toBlob(function(b){ saveBlob(b,'qr.png'); },'image/png');
+    res([['النص',text],['عدد المربعات',info.modules],['مقاس الصورة',info.dim],
+         ['قراءة الكود مرة أخرى',ok?'مطابق':'غير مطابق'],['النص المقروء',decoded||'-']]);
+  }catch(e){fail(e);}
+}
+
+if(!window._q1){window._q1=1;var _qb=$('run');if(_qb)_qb.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
