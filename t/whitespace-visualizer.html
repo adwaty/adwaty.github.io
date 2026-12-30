@@ -50,17 +50,22 @@ const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('inp
 const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
 const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
 const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 
 var mode='sym';
 document.querySelectorAll('#m button').forEach(function(b){b.onclick=function(){mode=b.dataset.k;document.querySelectorAll('#m button').forEach(function(x){x.classList.toggle('on',x===b)});go();};});
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function escTxt(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function go(){
   var t=V('in');
   if(mode==='sym'){
     outTxt(t.replace(/ /g,'·').replace(/\t/g,'→').replace(/\u00a0/g,'⍽').replace(/\u200b/g,'␀').replace(/\u200f/g,'␎').replace(/\u200e/g,'␏'));
   }else{
-    var h=esc(t).replace(/ /g,'<span class="hl-space"> </span>').replace(/\t/g,'<span class="hl-tab">→</span>').replace(/\u00a0/g,'<span class="hl-nbsp">⍽</span>').replace(/\n/g,'<br>');
+    var h=escTxt(t).replace(/ /g,'<span class="hl-space"> </span>').replace(/\t/g,'<span class="hl-tab">→</span>').replace(/\u00a0/g,'<span class="hl-nbsp">⍽</span>').replace(/\n/g,'<br>');
     $('out').className='out';$('out').innerHTML=h;
   }
   var counts={sp:(t.match(/ /g)||[]).length,tab:(t.match(/\t/g)||[]).length,nbsp:(t.match(/\u00a0/g)||[]).length};
