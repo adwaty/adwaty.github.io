@@ -336,4 +336,21 @@
   <url><loc>https://adwaty.github.io/t/rot13.html</loc></url>
   <url><loc>https://adwaty.github.io/t/url-decoder.html</loc></url>
   <url><loc>https://adwaty.github.io/t/url-encoder.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/base32-encoder.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/chmod-calculator.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/code-point-converter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/hash-generator.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-escape.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-flatten.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-minifier.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-sort-keys.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-unescape.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-unflatten.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/jwt-decoder.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/morse-code.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/nanoid-generator.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/octal-converter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/subnet-calculator.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/unicode-converter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/uuid-generator.html</loc></url>
 </urlset>
