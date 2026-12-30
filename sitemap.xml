@@ -425,4 +425,7 @@
   <url><loc>https://adwaty.github.io/t/random-string.html</loc></url>
   <url><loc>https://adwaty.github.io/t/secret-generator.html</loc></url>
   <url><loc>https://adwaty.github.io/t/text-redactor.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/decrypt-text.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/encrypt-text.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/totp-generator.html</loc></url>
 </urlset>
