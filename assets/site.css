@@ -305,3 +305,7 @@ footer a{color:var(--muted);text-decoration:underline}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .card:hover,.btn:hover,.card:active,.btn:active,.chip:active,.seg button:active{transform:none!important}
 }
+
+/* chips scroll edge fade (RTL: fade the left edge) */
+.chips{-webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent)}
+@media (prefers-reduced-motion:no-preference){.chips{scroll-behavior:smooth}}
