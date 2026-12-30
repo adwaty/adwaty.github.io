@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مولد نغمات DTMF — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="نغمات لوحة الهاتف لأي رقم — مولد نغمات DTMF تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/dtmf-generator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="مولد نغمات DTMF — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="نغمات لوحة الهاتف لأي رقم — مولد نغمات DTMF تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/dtmf-generator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مولد نغمات DTMF", "url": "https://adwaty.github.io/t/dtmf-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>مولد نغمات DTMF</h1><p>نغمات لوحة الهاتف لأي رقم</p></div>
+<section class="panel">
+<label for="dg">الأرقام</label><input id="dg" type="text" value="1234" placeholder=""><label for="tn">مدة النغمة (ثانية)</label><input id="tn" type="number" inputmode="decimal" value="0.12"><label for="gp">الفاصل (ثانية)</label><input id="gp" type="number" inputmode="decimal" value="0.06"><label for="am">مستوى الصوت</label><input id="am" type="number" inputmode="decimal" value="0.35"><div class="row"><button class="btn fit" type="button" id="run">توليد الصوت</button></div><a class="btn ghost fit" id="dl" hidden download="tone.wav">تنزيل WAV</a><div class="out" id="out">اضبط الإعدادات ثم اضغط توليد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/audio-inspector.html">فاحص الصوت</a></li><li><a href="/t/audio-waveform.html">عارض الموجة الصوتية</a></li><li><a href="/t/audio-trimmer.html">قص الصوت</a></li><li><a href="/t/audio-volume.html">تغيير مستوى الصوت</a></li><li><a href="/t/audio-fade.html">تلاشي الصوت</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تولّد الأداة نغمات الاتصال الهاتفي DTMF لأي رقم أو رمز. الصوت يُنشأ داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function saveBlob(blob,name){
+  var a=$('dl');
+  if(a){a.href=URL.createObjectURL(blob);a.download=name;a.hidden=false;}
+  return blob.size;
+}
+function decodeAudio(file){
+  return new Promise(function(res,rej){
+    if(!file){rej(new Error('اختر ملف صوت أولًا.'));return;}
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){rej(new Error('المتصفح لا يدعم معالجة الصوت.'));return;}
+    var ctx=new AC();
+    var fr=new FileReader();
+    fr.onload=function(){
+      ctx.decodeAudioData(fr.result).then(function(buf){try{ctx.close();}catch(e){}res(buf);})
+        .catch(function(){try{ctx.close();}catch(e){}rej(new Error('تعذر قراءة الملف الصوتي. جرّب WAV أو MP3 أو M4A.'));});
+    };
+    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
+    fr.readAsArrayBuffer(file);
+  });
+}
+function channelsOf(buf){
+  var ch=[];
+  for(var i=0;i<buf.numberOfChannels;i++) ch.push(buf.getChannelData(i));
+  return ch;
+}
+function peakOf(chs){
+  var p=0;
+  for(var c=0;c<chs.length;c++){
+    var d=chs[c];
+    for(var i=0;i<d.length;i++){ var v=Math.abs(d[i]); if(v>p) p=v; }
+  }
+  return p;
+}
+function wavBlob(chs,sr){
+  var ch=chs.length, len=chs[0]?chs[0].length:0;
+  var buf=new ArrayBuffer(44+len*ch*2);
+  var v=new DataView(buf);
+  function str(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+  str(0,'RIFF'); v.setUint32(4,36+len*ch*2,true); str(8,'WAVE'); str(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,ch,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*ch*2,true); v.setUint16(32,ch*2,true); v.setUint16(34,16,true);
+  str(36,'data'); v.setUint32(40,len*ch*2,true);
+  var off=44;
+  for(var i=0;i<len;i++){
+    for(var c=0;c<ch;c++){
+      var s=Math.max(-1,Math.min(1,chs[c][i]));
+      v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true); off+=2;
+    }
+  }
+  return new Blob([buf],{type:'audio/wav'});
+}
+function sliceChs(chs,a,b){
+  return chs.map(function(d){return d.slice(a,b);});
+}
+function fail(e){
+  res([['الحالة','تعذر التنفيذ'],['السبب',String((e&&e.message)||e)]]);
+}
+function secs(x){return Math.round(x*100)/100;}
+
+var ROWS=[697,770,852,941], COLS=[1209,1336,1477];
+var KEYS=[['1','2','3'],['4','5','6'],['7','8','9'],['*','0','#']];
+function keyFreqs(k){
+  for(var r=0;r<4;r++) for(var c=0;c<3;c++) if(KEYS[r][c]===k) return [ROWS[r],COLS[c]];
+  return null;
+}
+
+async function run(){
+  try{
+    var digits=($('dg').value||'').replace(/[^0-9*#]/g,'');
+    if(!digits) throw new Error('اكتب أرقامًا أو رموزًا أولًا (0-9 و * و #).');
+    var tn=Math.max(0.03,Math.min(1,parseFloat($('tn').value||'0.12')));
+    var gp=Math.max(0,Math.min(1,parseFloat($('gp').value||'0.06')));
+    var amp=Math.max(0.01,Math.min(0.9,parseFloat($('am').value||'0.35')));
+    var sr=44100;
+    var per=Math.floor(tn*sr), gap=Math.floor(gp*sr);
+    var total=digits.length*per+(digits.length-1)*gap;
+    var d=new Float32Array(total), pos=0, used=[];
+    for(var i=0;i<digits.length;i++){
+      var f=keyFreqs(digits.charAt(i));
+      if(!f) continue;
+      used.push(digits.charAt(i)+':'+f[0]+'+'+f[1]);
+      for(var j=0;j<per;j++){
+        var t=j/sr;
+        d[pos+j]=(Math.sin(2*Math.PI*f[0]*t)+Math.sin(2*Math.PI*f[1]*t))*amp/2;
+      }
+      pos+=per+gap;
+    }
+    var blob=wavBlob([d],sr);
+    saveBlob(blob,'dtmf.wav');
+    res([['عدد النغمات',used.length],['أول نغمة',used[0]||'-'],['المدة (ثانية)',secs(total/sr)],
+         ['حجم الملف (كيلوبايت)',Math.round(blob.size/1024)]]);
+  }catch(e){fail(e);}
+}
+
+if(!window._a2){window._a2=1;var _bb=$('run');if(_bb)_bb.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
