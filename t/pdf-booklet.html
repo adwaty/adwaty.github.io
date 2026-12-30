@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كتيب PDF — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="ترتيب الصفحات للطباعة والطي ككتيب — كتيب PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/pdf-booklet.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="كتيب PDF — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="ترتيب الصفحات للطباعة والطي ككتيب — كتيب PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/pdf-booklet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كتيب PDF", "url": "https://adwaty.github.io/t/pdf-booklet.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>كتيب PDF</h1><p>ترتيب الصفحات للطباعة والطي ككتيب</p></div>
+<section class="panel">
+<script src="/assets/vendor/pdf-lib.min.js"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PDF</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-merge.html">دمج PDF</a></li><li><a href="/t/pdf-split.html">تقسيم PDF</a></li><li><a href="/t/pdf-extract.html">استخراج صفحات</a></li><li><a href="/t/pdf-delete-pages.html">حذف صفحات</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يرتب الصفحات بترتيب الكتيب للطباعة على الوجهين: الخارجي أولًا ثم الداخلي، مع إضافة صفحات فارغة عند الحاجة. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+var PDFLibRef=(typeof PDFLib!=='undefined')?PDFLib:null;
+function bytesOf(f){
+  return new Promise(function(res,rej){
+    if(!f){rej(new Error('اختر ملف PDF أولًا.'));return;}
+    var fr=new FileReader();
+    fr.onload=function(){res(new Uint8Array(fr.result));};
+    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
+    fr.readAsArrayBuffer(f);
+  });
+}
+function savePdf(bytes,name){
+  var blob=new Blob([bytes],{type:'application/pdf'});
+  var a=$('dl');
+  if(a){a.href=URL.createObjectURL(blob);a.download=name||'output.pdf';a.hidden=false;}
+  return blob.size;
+}
+function parseRanges(text,max){
+  var out=[];
+  String(text).split(',').forEach(function(part){
+    part=part.trim();
+    if(!part) return;
+    var m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){
+      var a=parseInt(m[1],10), b=parseInt(m[2],10);
+      if(a>b){var t=a;a=b;b=t;}
+      for(var i=a;i<=b;i++) if(i>=1&&i<=max) out.push(i);
+    }else if(/^\d+$/.test(part)){
+      var v=parseInt(part,10);
+      if(v>=1&&v<=max) out.push(v);
+    }
+  });
+  return out;
+}
+function fail(e){
+  var msg=String((e&&e.message)||e);
+  if(msg.indexOf('encrypted')>=0||msg.indexOf('Encrypted')>=0) msg='الملف محمي بكلمة مرور. استخدم أداة فك القفل أولًا.';
+  res([['الحالة','تعذر التنفيذ'],['السبب',msg]]);
+}
+
+async function run(){
+  try{
+    if(!PDFLibRef) throw new Error('تعذر تحميل مكتبة PDF.');
+    var src=await PDFLibRef.PDFDocument.load(await bytesOf($('f').files[0]));
+    var n=src.getPageCount();
+    var padded=n+(n%4?4-(n%4):0);
+    var order=[];
+    for(var i=0;i<padded/2;i++){
+      if(i%2===0){ order.push(padded-1-i); order.push(i); }
+      else { order.push(i); order.push(padded-1-i); }
+    }
+    var out=await PDFLibRef.PDFDocument.create();
+    for(var k=0;k<order.length;k++){
+      var idx=order[k];
+      if(idx<n){
+        var pages=await out.copyPages(src,[idx]);
+        pages.forEach(function(p){out.addPage(p);});
+      } else {
+        out.addPage([src.getPage(0).getWidth(),src.getPage(0).getHeight()]);
+      }
+    }
+    savePdf(await out.save(),'booklet.pdf');
+    res([['صفحات الأصل',n],['صفحات الكتيب',out.getPageCount()]]);
+  }catch(e){fail(e);}
+}
+if(!window._pbk){window._pbk=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
