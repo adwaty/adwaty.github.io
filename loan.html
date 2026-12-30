@@ -2,74 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حاسبة القرض أونلاين مجانًا | صندوق الحاسبات</title>
-<meta name="description" content="حاسبة القرض: القسط الشهري وإجمالي الفوائد. أداة مجانية تعمل مباشرة من المتصفح بدون تسجيل وتظهر النتيجة فورًا.">
-<link rel="canonical" href="https://adwaty.github.io/loan.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="صندوق الحاسبات">
-<meta property="og:title" content="حاسبة القرض أونلاين مجانًا | صندوق الحاسبات">
-<meta property="og:description" content="حاسبة القرض: القسط الشهري وإجمالي الفوائد. أداة مجانية تعمل مباشرة من المتصفح بدون تسجيل وتظهر النتيجة فورًا.">
-<meta property="og:url" content="https://adwaty.github.io/loan.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="حاسبة القرض أونلاين مجانًا | صندوق الحاسبات">
-<meta name="twitter:description" content="حاسبة القرض: القسط الشهري وإجمالي الفوائد. أداة مجانية تعمل مباشرة من المتصفح بدون تسجيل وتظهر النتيجة فورًا.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة القرض","description":"القسط الشهري وإجمالي الفوائد","url":"https://adwaty.github.io/loan.html","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة القروض — نقل إلى الصفحة الجديدة | أدواتي</title>
+<meta http-equiv="refresh" content="0; url=/t/loan-calculator.html">
+<link rel="canonical" href="https://adwaty.github.io/t/loan-calculator.html">
+<meta name="description" content="حاسبة القروض انتقلت إلى صفحة جديدة على أدواتي.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="/assets/site.css">
+<script>location.replace('/t/loan-calculator.html');</script>
 </head>
 <body>
-<div class="wrap">
-  <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
-  <h1 class="page-title">حاسبة القرض: القسط الشهري وإجمالي الفوائد</h1>
-  <p class="page-sub">القسط الشهري وإجمالي الفوائد</p>
-  <div class="panel">
-    <noscript>تحتاج لتفعيل JavaScript لاستخدام الحاسبة.</noscript>
-    <label for="p">مبلغ القرض</label>
-    <input id="p" type="number" step="any" inputmode="decimal">
-    <label for="r">الفائدة السنوية %</label>
-    <input id="r" type="number" step="any" inputmode="decimal">
-    <label for="y">المدة (سنوات)</label>
-    <input id="y" type="number" step="any" inputmode="decimal">
-    <button class="go" onclick="calc()">احسب</button>
-    <div class="out" id="out"></div>
-  </div>
-  <details class="more"><summary>شرح الحاسبة والأسئلة الشائعة</summary>
-  <section class="about">
-    <h2>ما تحسبه الحاسبة</h2>
-    <p>تحسب القسط الشهري لقرض بفائدة ثابتة على أقساط متساوية، مع إجمالي ما ستدفعه وإجمالي الفوائد على مدى المدة. تدخل مبلغ القرض ونسبة الفائدة السنوية وعدد السنوات.</p>
-    <p>تستخدمها قبل توقيع عقد تمويل شخصي أو قرض سيارة أو تمويل مشروع، لمقارنة عرضين بمدة أو نسبة مختلفة، ولمعرفة كم من المبلغ الذي ستدفعه هو فوائد فعلاً.</p>
-    <h2>طريقة الحساب</h2>
-    <p>القسط = المبلغ × (الفائدة الشهرية) ÷ (1 − (1 + الفائدة الشهرية) بالأس السالب لعدد الأشهر)، حيث الفائدة الشهرية = النسبة السنوية ÷ 12 ÷ 100، وعدد الأشهر = السنوات × 12. ثم الإجمالي = القسط × عدد الأشهر، والفوائد = الإجمالي − المبلغ.</p>
-    <h2>مثال محسوب</h2>
-    <p>قرض 100,000 بنسبة 12% سنوياً لمدة 5 سنوات: القسط الشهري 2,224.44، الإجمالي 133,466.69، وإجمالي الفوائد 33,466.69. لو مددت المدة إلى 8 سنوات ينخفض القسط لكن إجمالي الفوائد يزيد.</p>
-    <h2>أسئلة شائعة</h2>
-    <p><strong>لماذا يزيد إجمالي الفوائد مع مدة أطول رغم انخفاض القسط؟</strong> لأنك تدفع فائدة على الرصيد المتبقي لعدد أشهر أكبر. تقليل القسط يريح الميزانية الشهرية لكنه يرفع التكلفة الكلية.</p>
-    <p><strong>هل تشمل أي رسوم إدارية أو تأمين؟</strong> لا. الحاسبة للفائدة وحدها. أضف الرسوم الثابتة إلى المبلغ قبل الحساب إن كانت تُموّل، أو اسأل البنك عن التكلفة الإجمالية الفعلية للتمويل.</p>
-    <p>النتائج تقريبية وللاستخدام العام، وللقرارات المالية أو الصحية أو القانونية الهامة يُنصح بمراجعة مختص.</p>
-    <h2>حاسبات أخرى</h2>
-    <ul class="rel"><li><a href="discount.html">حاسبة الخصم</a></li><li><a href="bill-split.html">تقسيم الفاتورة</a></li><li><a href="vat.html">حاسبة الضريبة (القيمة المضافة)</a></li><li><a href="zakat.html">حاسبة زكاة المال</a></li><li><a href="margin.html">حاسبة هامش الربح</a></li><li><a href="compound.html">الفائدة المركبة والادخار</a></li><li><a href="savings-goal.html">هدف الادخار</a></li><li><a href="flat-installment.html">التقسيط بفائدة ثابتة</a></li></ul>
-  </section>
-  </details>
-  <footer><a href="calculators.html">كل الحاسبات</a></footer>
-</div>
-<script>
-var TOOL={inputs:["p","r","y"],run:v=>{const p=+v.p,n=+v.y*12,r=+v.r/1200;if(!p||!n)return '';const m=r?p*r/(1-Math.pow(1+r,-n)):p/n;
-      return `القسط الشهري: ${m.toFixed(2)}\nالإجمالي: ${(m*n).toFixed(2)}\nإجمالي الفوائد: ${(m*n-p).toFixed(2)}`;}};
-var fmt=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});
-var ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
-var hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+' ساعة و ':'')+m+' دقيقة'+(sec<120?' ('+sec+' ثانية)':'');};
-function calc(){
-  var out=document.getElementById('out'),v={};
-  TOOL.inputs.forEach(function(id){var e=document.getElementById(id);v[id]=e?e.value:'';});
-  try{var r=TOOL.run(v);
-    if(r===''||r==null){out.className='out';out.textContent='املأ الحقول المطلوبة.';}
-    else{out.className='out';out.textContent=r;}}
-  catch(e){out.className='out err';out.textContent='خطأ: '+e.message;}
-}
-</script>
+<main class="wrap">
+<h1>حاسبة القروض</h1>
+<p>هذه الأداة انتقلت إلى صفحة جديدة أسرع وأخف.</p>
+<p><a class="btn" href="/t/loan-calculator.html">افتح حاسبة القروض</a></p>
+</main>
 </body>
 </html>
