@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صانع GIF — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="صور متحركة GIF من سلسلة صور — صانع GIF تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/gif-maker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="صانع GIF — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="صور متحركة GIF من سلسلة صور — صانع GIF تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/gif-maker.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "صانع GIF", "url": "https://adwaty.github.io/t/gif-maker.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>صانع GIF</h1><p>صور متحركة GIF من سلسلة صور</p></div>
+<section class="panel">
+<label for="f">اختر صور الإطارات بالترتيب</label><input id="f" type="file" multiple accept="image/*"><label for="w">العرض</label><input id="w" type="number" inputmode="decimal" value="240"><label for="d">زمن الإطار (1/100 ثانية)</label><input id="d" type="number" inputmode="decimal" value="20"><div class="row"><button class="btn fit" type="button" id="run">توليد GIF</button></div><a class="btn ghost fit" id="dl" hidden download="animation.gif">تنزيل GIF</a><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صور بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/photo-editor.html">محرر الصور</a></li><li><a href="/t/screenshot-studio.html">استوديو لقطات الشاشة</a></li><li><a href="/t/image-compress.html">ضغط الصور</a></li><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يبني ملف GIF89a متحرك من صورك داخل المتصفح: يحوّل كل إطار إلى لوحة ألوان 256 لونًا، يضغطه بخوارزمية LZW، ثم يجمع الإطارات في ملف واحد. بعد التوليد يعيد المتصفح قراءة الملف للتأكد أنه صالح.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+var cv=$('cv'),g=cv.getContext('2d');
+function lzwEncode(px,minCode){
+  var clear=1<<minCode, eoi=clear+1, size=minCode+1, next=eoi+1;
+  var dict={}, out=[], cur=0, bits=0;
+  function emit(c){ cur|=c<<bits; bits+=size; while(bits>=8){ out.push(cur&255); cur>>=8; bits-=8; } }
+  emit(clear);
+  var prefix=px[0];
+  for(var i=1;i<px.length;i++){
+    var k=px[i], key=(prefix<<8)|k;
+    if(dict[key]!==undefined){ prefix=dict[key]; continue; }
+    emit(prefix);
+    dict[key]=next++;
+    if(next>(1<<size)&&size<12) size++;
+    if(next>=4096){ emit(clear); dict={}; next=eoi+1; size=minCode+1; }
+    prefix=k;
+  }
+  emit(prefix); emit(eoi);
+  if(bits>0) out.push(cur&255);
+  return out;
+}
+function idxOf(r,g2,b){ return ((r>>5)<<5)|((g2>>5)<<2)|(b>>6); }
+function buildGif(frames,W,H,delay){
+  var out=[];
+  'GIF89a'.split('').forEach(function(c){out.push(c.charCodeAt(0));});
+  out.push(W&255,(W>>8)&255,H&255,(H>>8)&255,0xF7,0,0);
+  for(var i=0;i<256;i++){
+    out.push(Math.round(((i>>5)&7)*255/7), Math.round(((i>>2)&7)*255/7), Math.round((i&3)*255/3));
+  }
+  out.push(0x21,0xFF,11); 'NETSCAPE2.0'.split('').forEach(function(c){out.push(c.charCodeAt(0));});
+  out.push(3,1,0,0,0);
+  frames.forEach(function(px){
+    out.push(0x21,0xF9,4,0,delay&255,(delay>>8)&255,0,0);
+    out.push(0x2C,0,0,0,0,W&255,(W>>8)&255,H&255,(H>>8)&255,0);
+    out.push(8);
+    var data=lzwEncode(px,8);
+    for(var i=0;i<data.length;i+=255){
+      var n=Math.min(255,data.length-i);
+      out.push(n);
+      for(var j=0;j<n;j++) out.push(data[i+j]);
+    }
+    out.push(0);
+  });
+  out.push(0x3B);
+  return new Uint8Array(out);
+}
+function run(){
+  var fs=$('f').files;
+  if(!fs||!fs.length){out('اختر صورتين على الأقل.');return;}
+  var W=Math.max(16,Math.min(480,Math.floor(num('w'))||240));
+  var delay=Math.max(2,Math.min(200,Math.floor(num('d'))||20));
+  var list=Array.prototype.slice.call(fs);
+  Promise.all(list.map(function(f){
+    return new Promise(function(res,rej){
+      var img=new Image();
+      img.onload=function(){res(img);};
+      img.onerror=function(){rej(new Error('تعذر فك ترميز: '+f.name));};
+      img.src=URL.createObjectURL(f);
+    });
+  })).then(function(imgs){
+    var H=Math.round(imgs[0].height*W/imgs[0].width);
+    cv.width=W; cv.height=H;
+    var frames=[];
+    imgs.forEach(function(img){
+      var c=document.createElement('canvas'); c.width=W; c.height=H;
+      var cg=c.getContext('2d');
+      cg.fillStyle='#ffffff'; cg.fillRect(0,0,W,H);
+      cg.drawImage(img,0,0,W,H);
+      var d=cg.getImageData(0,0,W,H).data, idx=new Uint8Array(W*H);
+      for(var i=0,p=0;i<d.length;i+=4,p++) idx[p]=idxOf(d[i],d[i+1],d[i+2]);
+      frames.push(idx);
+    });
+    var bytes=buildGif(frames,W,H,delay);
+    var blob=new Blob([bytes],{type:'image/gif'});
+    var a=$('dl'); a.href=URL.createObjectURL(blob); a.download='animation.gif'; a.hidden=false;
+    var probe=new Image();
+    probe.onload=function(){
+      cv.width=W; cv.height=H;
+      g.drawImage(probe,0,0);
+      res([['عدد الإطارات',frames.length],['العرض',W],['الارتفاع',H],['التحقق',probe.naturalWidth===W?'صالح':'فشل']]);
+    };
+    probe.onerror=function(){
+      res([['عدد الإطارات',frames.length],['العرض',W],['الارتفاع',H],['التحقق','فشل']]);
+    };
+    probe.src=URL.createObjectURL(blob);
+  }).catch(function(e){out(e.message);});
+}
+if(!window._gif){window._gif=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
