@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معالج الصور بالدفعة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="تغيير مقاس وتحويل وضغط صور كثيرة في ملف ZIP — معالج الصور بالدفعة تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/batch-images.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="معالج الصور بالدفعة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="تغيير مقاس وتحويل وضغط صور كثيرة في ملف ZIP — معالج الصور بالدفعة تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/batch-images.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "معالج الصور بالدفعة", "url": "https://adwaty.github.io/t/batch-images.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>معالج الصور بالدفعة</h1><p>تغيير مقاس وتحويل وضغط صور كثيرة في ملف ZIP</p></div>
+<section class="panel">
+<label for="f">اختر صورًا</label><input id="f" type="file" multiple accept="image/*"><label for="w">العرض</label><input id="w" type="number" inputmode="decimal" value="800"><label for="q">الجودة (0.5-1)</label><input id="q" type="number" inputmode="decimal" value="0.85"><div class="row"><button class="btn fit" type="button" id="run">معالجة</button></div><a class="btn ghost fit" id="dl" hidden download="images.zip">تنزيل ZIP</a><div class="out" id="out">لم يتم اختيار صور بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/file-inspector.html">فاحص الملفات</a></li><li><a href="/t/zip-tool.html">مستخرج ZIP</a></li><li><a href="/t/zip-create.html">صانع ZIP</a></li><li><a href="/t/file-type-detector.html">كاشف نوع الملف</a></li><li><a href="/t/file-size-analyzer.html">محلل حجم الملفات</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يغيّر مقاس كل صورة إلى العرض المطلوب ويحوّلها إلى JPEG بالجودة التي تحددها، ثم يجمعها في ZIP واحد داخل متصفحك.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function crc32(u){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}
+ var crc=0xFFFFFFFF;for(var i=0;i<u.length;i++)crc=t[(crc^u[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+function w16(a,n){a.push(n&255,(n>>>8)&255);}
+function w32(a,n){a.push(n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255);}
+function makeZip(items){
+  var out=[],cd=[];
+  items.forEach(function(it){
+    var name=new TextEncoder().encode(it.name),crc=crc32(it.data),off=out.length;
+    w32(out,0x04034b50);w16(out,20);w16(out,0);w16(out,0);w16(out,0);w16(out,0);
+    w32(out,crc);w32(out,it.data.length);w32(out,it.data.length);w16(out,name.length);w16(out,0);
+    for(var i=0;i<name.length;i++)out.push(name[i]);
+    for(var i=0;i<it.data.length;i++)out.push(it.data[i]);
+    cd.push({name:name,crc:crc,size:it.data.length,off:off});
+  });
+  var cdStart=out.length;
+  cd.forEach(function(e){
+    w32(out,0x02014b50);w16(out,20);w16(out,20);w16(out,0);w16(out,0);w16(out,0);w16(out,0);
+    w32(out,e.crc);w32(out,e.size);w32(out,e.size);w16(out,e.name.length);w16(out,0);w16(out,0);
+    w16(out,0);w16(out,0);w32(out,0);w32(out,e.off);
+    for(var i=0;i<e.name.length;i++)out.push(e.name[i]);
+  });
+  var cdSize=out.length-cdStart;
+  w32(out,0x06054b50);w16(out,0);w16(out,0);w16(out,cd.length);w16(out,cd.length);w32(out,cdSize);w32(out,cdStart);w16(out,0);
+  return new Uint8Array(out);
+}
+async function readZip(u){
+  var e=-1;
+  for(var i=u.length-22;i>=0;i--){if(u[i]===0x50&&u[i+1]===0x4B&&u[i+2]===0x05&&u[i+3]===0x06){e=i;break;}}
+  if(e<0) throw new Error('ليس ملف ZIP صالحًا');
+  var n=u[e+10]|(u[e+11]<<8);
+  var off=u[e+16]|(u[e+17]<<8)|(u[e+18]<<16)|(u[e+19]<<24);
+  var out=[];
+  for(var k=0;k<n;k++){
+    if(!(u[off]===0x50&&u[off+1]===0x4B&&u[off+2]===0x01&&u[off+3]===0x02)) break;
+    var method=u[off+10]|(u[off+11]<<8);
+    var csize=u[off+20]|(u[off+21]<<8)|(u[off+22]<<16)|(u[off+23]<<24);
+    var usize=u[off+24]|(u[off+25]<<8)|(u[off+26]<<16)|(u[off+27]<<24);
+    var nlen=u[off+28]|(u[off+29]<<8),elen=u[off+30]|(u[off+31]<<8),clen=u[off+32]|(u[off+33]<<8);
+    var lho=u[off+42]|(u[off+43]<<8)|(u[off+44]<<16)|(u[off+45]<<24);
+    out.push({name:new TextDecoder().decode(u.slice(off+46,off+46+nlen)),method:method,csize:csize,usize:usize,lho:lho});
+    off+=46+nlen+elen+clen;
+  }
+  return out;
+}
+async function entryData(u,e){
+  var o=e.lho,nlen=u[o+26]|(u[o+27]<<8),elen=u[o+28]|(u[o+29]<<8);
+  var raw=u.slice(o+30+nlen+elen,o+30+nlen+elen+e.csize);
+  if(e.method===0) return raw;
+  var ds=new DecompressionStream('deflate-raw');
+  var st=new Blob([raw]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(st).arrayBuffer());
+}
+
+async function run(){
+  var fs=$('f').files;
+  if(!fs||!fs.length){out('اختر صورًا أولًا.');return;}
+  var W=Math.max(32,Math.floor(num('w'))||800),Q=Math.min(1,Math.max(0.3,num('q')||0.85));
+  var items=[];
+  for(var i=0;i<fs.length;i++){
+    var bmp=await createImageBitmap(fs[i]);
+    var H=Math.round(bmp.height*W/bmp.width);
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    cv.getContext('2d').drawImage(bmp,0,0,W,H);
+    var blob=await new Promise(function(res){cv.toBlob(res,'image/jpeg',Q);});
+    items.push({name:fs[i].name.replace(/\.[^.]+$/,'')+'.jpg',data:new Uint8Array(await blob.arrayBuffer())});
+  }
+  var zip=makeZip(items);
+  var a=$('dl'); a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'})); a.hidden=false;
+  var total=0; items.forEach(function(it){total+=it.data.length;});
+  res([['عدد الصور',items.length],['العرض الجديد',W],['الحالة','تم التجهيز']]);
+}
+if(!window._bi){window._bi=1;var _r=$('run');if(_r)_r.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
