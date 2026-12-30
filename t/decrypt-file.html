@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فك تشفير ملف — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="فتح ملف .enc مشفر بأداة التشفير — فك تشفير ملف تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/decrypt-file.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="فك تشفير ملف — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="فتح ملف .enc مشفر بأداة التشفير — فك تشفير ملف تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/decrypt-file.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "فك تشفير ملف", "url": "https://adwaty.github.io/t/decrypt-file.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>فك تشفير ملف</h1><p>فتح ملف .enc مشفر بأداة التشفير</p></div>
+<section class="panel">
+<label for="f">اختر ملف .enc</label><input id="f" type="file"><label for="p">كلمة المرور</label><input id="p" type="text" value="pass" placeholder=""><div class="row"><button class="btn fit" type="button" id="run">فك التشفير</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل الملف الأصلي</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/password-generator.html">مولد كلمات المرور</a></li><li><a href="/t/passphrase-generator.html">مولد عبارات المرور</a></li><li><a href="/t/random-string.html">مولد نصوص عشوائية</a></li><li><a href="/t/secret-generator.html">مولد مفاتيح سرية</a></li><li><a href="/t/exif-viewer.html">عارض EXIF</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يفتح ملف .enc الذي أنتجته أداة تشفير الملف بنفس كلمة المرور، ويعطيك الملف الأصلي للتنزيل. كلمة مرور خاطئة تعني رسالة واضحة بلا محاولة تخمين.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function hex(b){var s='';for(var i=0;i<b.length;i++)s+=('0'+b[i].toString(16)).slice(-2);return s;}
+function unhex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a;}
+function fp(bytes){return hex(bytes.slice(0,8));}
+function kdf(pw,salt){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),{name:'PBKDF2'},false,['deriveBits']).then(function(k){
+    return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},k,256);
+  }).then(function(bits){return new Uint8Array(bits);});
+}
+function encText(pw,text,salt){
+  var iv=rnd(12);
+  return kdf(pw,salt).then(function(key){
+    return crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['encrypt']).then(function(k){
+      return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(text));
+    });
+  }).then(function(ct){
+    var all=new Uint8Array(salt.length+iv.length+ct.byteLength);
+    all.set(salt,0);all.set(iv,salt.length);all.set(new Uint8Array(ct),salt.length+iv.length);
+    var s='';for(var i=0;i<all.length;i++)s+=String.fromCharCode(all[i]);
+    return 'v1.'+btoa(s);
+  });
+}
+function decText(pw,pack){
+  if(pack.indexOf('v1.')!==0) return Promise.reject(new Error('صيغة غير معروفة'));
+  var s=atob(pack.slice(3)),all=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++)all[i]=s.charCodeAt(i);
+  if(all.length<29) return Promise.reject(new Error('البيانات قصيرة'));
+  var salt=all.slice(0,16),iv=all.slice(16,28),ct=all.slice(28);
+  return kdf(pw,salt).then(function(key){
+    return crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['decrypt']).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);
+    });
+  }).then(function(buf){return new TextDecoder().decode(buf);});
+}
+
+function runDec(){
+  var f=$('f').files[0],pw=txt('p');
+  if(!f){out('اختر ملفًا أولًا.');return;}
+  f.arrayBuffer().then(function(buf){
+    var all=new Uint8Array(buf);
+    if(all.length<29){res([['الحالة','ملف غير صالح'],['السبب','الملف أقصر من أن يكون مشفرًا بأداتنا']]);return;}
+    var salt=all.slice(0,16),iv=all.slice(16,28),ct=all.slice(28);
+    return kdf(pw,salt).then(function(key){
+      return crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['decrypt']).then(function(k){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);
+      }).then(function(plain){
+        var blob=new Blob([plain],{type:'application/octet-stream'});
+        var a=$('dl'); if(a){a.href=URL.createObjectURL(blob);a.download=f.name.replace(/\.enc$/,'');a.hidden=false;}
+        res([['الحالة','تم فك التشفير'],['الحجم',plain.byteLength]]);
+      });
+    }).catch(function(){
+      res([['الحالة','فشل'],['السبب','كلمة المرور خطأ أو الملف تالف']]);
+    });
+  }).catch(function(e){out('تعذر القراءة: '+(e.message||e));});
+}
+if(!window._df){window._df=1;var _r=$('run');if(_r)_r.addEventListener('click',runDec);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
