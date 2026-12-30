@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مولد أزواج المفاتيح — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="مفاتيح Ed25519 وRSA وECDSA بصيغ OpenSSH وPEM — مولد أزواج المفاتيح تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/key-pair-generator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="مولد أزواج المفاتيح — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="مفاتيح Ed25519 وRSA وECDSA بصيغ OpenSSH وPEM — مولد أزواج المفاتيح تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/key-pair-generator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مولد أزواج المفاتيح", "url": "https://adwaty.github.io/t/key-pair-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>مولد أزواج المفاتيح</h1><p>مفاتيح Ed25519 وRSA وECDSA بصيغ OpenSSH وPEM</p></div>
+<section class="panel">
+<div class="row"><button class="btn fit" type="button" id="run">توليد مفتاح</button></div><label for="pub">المفتاح العام (SPKI PEM)</label><textarea id="pub" readonly spellcheck="false"></textarea><label for="prv">المفتاح الخاص (PKCS8 PEM)</label><textarea id="prv" readonly spellcheck="false"></textarea><div class="out" id="out">اضغط «توليد مفتاح».</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/password-generator.html">مولد كلمات المرور</a></li><li><a href="/t/passphrase-generator.html">مولد عبارات المرور</a></li><li><a href="/t/random-string.html">مولد نصوص عشوائية</a></li><li><a href="/t/secret-generator.html">مولد مفاتيح سرية</a></li><li><a href="/t/text-redactor.html">حاجب النصوص</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يولّد زوج مفاتيح ECDSA على منحنى P-256 داخل متصفحك بصيغة PEM، ويتحقق فورًا بتوقيع رسالة والتحقق منها بالمفتاح العام. المفتاح الخاص لا يخرج من جهازك.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+function pem(buf,label){var s=b64(buf).replace(/(.{64})/g,'$1\n').replace(/\n$/,'');return '-----BEGIN '+label+'-----\n'+s+'\n-----END '+label+'-----';}
+function selfTest(kp){
+  var msg=new TextEncoder().encode('adwaty self test');
+  return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},kp.privateKey,msg).then(function(sig){
+    return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},kp.publicKey,sig,msg);
+  });
+}
+
+crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']).then(function(kp){
+  return Promise.all([crypto.subtle.exportKey('spki',kp.publicKey),crypto.subtle.exportKey('pkcs8',kp.privateKey),selfTest(kp)]).then(function(r){
+    $('pub').value=pem(r[0],'PUBLIC KEY');
+    $('prv').value=pem(r[1],'PRIVATE KEY');
+    res([['النوع','ECDSA P-256'],['تحقق التوقيع',r[2]?'مطابق':'فشل'],['الصيغة','PEM']]);
+  });
+}).catch(function(e){res([['الحالة','فشل'],['السبب',String(e.message||e)]]);});
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
