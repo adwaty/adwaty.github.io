@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بوربوينت إلى PDF — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="تحويل شرائح PPTX إلى PDF، شريحة لكل صفحة — بوربوينت إلى PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/pptx-to-pdf.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="بوربوينت إلى PDF — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="تحويل شرائح PPTX إلى PDF، شريحة لكل صفحة — بوربوينت إلى PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/pptx-to-pdf.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "بوربوينت إلى PDF", "url": "https://adwaty.github.io/t/pptx-to-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>بوربوينت إلى PDF</h1><p>تحويل شرائح PPTX إلى PDF، شريحة لكل صفحة</p></div>
+<section class="panel">
+<script src="/assets/vendor/pdf-lib.min.js"></script><label for="f">اختر ملف PowerPoint (pptx)</label><input id="f" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"><div class="row"><button class="btn fit" type="button" id="run">تحويل إلى PDF</button></div><a class="btn ghost fit" id="dl" hidden download="output.pdf">تنزيل PDF</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-editor.html">محرر PDF</a></li><li><a href="/t/pdf-studio.html">استوديو PDF</a></li><li><a href="/t/pdf-viewer.html">عارض PDF</a></li><li><a href="/t/pdf-compress.html">ضغط PDF</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تحول الأداة عرض PowerPoint إلى PDF، شريحة في كل صفحة. الملف يُقرأ ويُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+var PDFLibRef=(typeof PDFLib!=='undefined')?PDFLib:null;
+function savePdf(bytes,name){
+  var blob=new Blob([bytes],{type:'application/pdf'});
+  var a=$('dl');
+  if(a){a.href=URL.createObjectURL(blob);a.download=name||'output.pdf';a.hidden=false;}
+  return blob.size;
+}
+async function readZip(file){
+  if(!file) throw new Error('اختر الملف أولًا.');
+  var buf=new Uint8Array(await file.arrayBuffer());
+  var dv=new DataView(buf.buffer);
+  var eocd=-1;
+  for(var i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0) throw new Error('الملف غير صالح أو ليس ملف Office.');
+  var count=dv.getUint16(eocd+10,true);
+  var off=dv.getUint32(eocd+16,true);
+  var files={};
+  for(var k=0;k<count;k++){
+    if(off+46>buf.length||dv.getUint32(off,true)!==0x02014b50) break;
+    var method=dv.getUint16(off+10,true);
+    var csize=dv.getUint32(off+20,true);
+    var nlen=dv.getUint16(off+28,true);
+    var elen=dv.getUint16(off+30,true);
+    var clen=dv.getUint16(off+32,true);
+    var lho=dv.getUint32(off+42,true);
+    var name=new TextDecoder().decode(buf.subarray(off+46,off+46+nlen));
+    var lnlen=dv.getUint16(lho+26,true);
+    var lelen=dv.getUint16(lho+28,true);
+    files[name]={method:method,start:lho+30+lnlen+lelen,size:csize};
+    off+=46+nlen+elen+clen;
+  }
+  return {buf:buf,files:files};
+}
+async function entryText(z,name){
+  var e=z.files[name];
+  if(!e) return '';
+  var data=z.buf.subarray(e.start,e.start+e.size);
+  if(e.method===0) return new TextDecoder().decode(data);
+  var ds=new DecompressionStream('deflate-raw');
+  var stream=new Blob([data]).stream().pipeThrough(ds);
+  var out=new Uint8Array(await new Response(stream).arrayBuffer());
+  return new TextDecoder().decode(out);
+}
+function wrapText(ctx,text,maxW){
+  var words=String(text).split(/\s+/), lines=[], line='';
+  words.forEach(function(w){
+    var test=(line?line+' ':'')+w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}
+    else line=test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+async function blocksToPdf(blocks,W,H,M){
+  var canvas=document.createElement('canvas');
+  var pages=[], y=0, ctx=null;
+  function newPage(){
+    if(ctx) pages.push(canvas.toDataURL('image/png'));
+    canvas.width=W*2; canvas.height=H*2;
+    ctx=canvas.getContext('2d');
+    ctx.setTransform(2,0,0,2,0,0);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+    ctx.textBaseline='top'; ctx.direction='rtl'; ctx.textAlign='right';
+    ctx.fillStyle='#111';
+    y=M;
+  }
+  newPage();
+  var lines=0;
+  for(var i=0;i<blocks.length;i++){
+    var b=blocks[i];
+    var size=b.size||15;
+    var font=(b.bold?'700 ':'')+size+'px system-ui,-apple-system,Segoe UI,Tahoma,sans-serif';
+    ctx.font=font;
+    var ls=wrapText(ctx,b.text||' ',W-M*2);
+    for(var j=0;j<ls.length;j++){
+      if(y+size*1.5>H-M){ newPage(); ctx.font=font; }
+      ctx.fillText(ls[j],W-M,y);
+      y+=size*1.45; lines++;
+    }
+    y+=(b.space||8);
+  }
+  pages.push(canvas.toDataURL('image/png'));
+  var doc=await PDFLibRef.PDFDocument.create();
+  for(var p=0;p<pages.length;p++){
+    var bin=atob(pages[p].split(',')[1]);
+    var arr=new Uint8Array(bin.length);
+    for(var q=0;q<bin.length;q++) arr[q]=bin.charCodeAt(q);
+    var img=await doc.embedPng(arr);
+    var page=doc.addPage([W,H]);
+    page.drawImage(img,{x:0,y:0,width:W,height:H});
+  }
+  return {doc:doc,pages:pages.length,lines:lines};
+}
+function fail(e){
+  res([['الحالة','تعذر التنفيذ'],['السبب',String((e&&e.message)||e)]]);
+}
+
+async function run(){
+  try{
+    if(!PDFLibRef) throw new Error('تعذر تحميل مكتبة PDF.');
+    var z=await readZip($('f').files[0]);
+    var names=Object.keys(z.files).filter(function(n){return /^ppt\/slides\/slide\d+\.xml$/.test(n);});
+    names.sort(function(a,b){
+      return parseInt(a.match(/(\d+)\.xml$/)[1],10)-parseInt(b.match(/(\d+)\.xml$/)[1],10);
+    });
+    if(!names.length) throw new Error('لا توجد شرائح في الملف.');
+    var doc=await PDFLibRef.PDFDocument.create();
+    var W=720,H=405, textCount=0;
+    for(var i=0;i<names.length;i++){
+      var xml=await entryText(z,names[i]);
+      var d=new DOMParser().parseFromString(xml,'application/xml');
+      var ts=d.getElementsByTagName('a:t');
+      var lines=[];
+      for(var j=0;j<ts.length;j++){
+        var t=ts[j].textContent.trim();
+        if(t) lines.push(t);
+      }
+      textCount+=lines.length;
+      var canvas=document.createElement('canvas');
+      canvas.width=W*2; canvas.height=H*2;
+      var ctx=canvas.getContext('2d');
+      ctx.setTransform(2,0,0,2,0,0);
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+      ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='top'; ctx.fillStyle='#111';
+      var y=40;
+      for(var k=0;k<lines.length;k++){
+        var size=k===0?26:16;
+        ctx.font=(k===0?'700 ':'')+size+'px system-ui,-apple-system,Segoe UI,Tahoma,sans-serif';
+        var ls=wrapText(ctx,lines[k],W-80);
+        for(var m=0;m<ls.length;m++){
+          if(y+size*1.5>H-30) break;
+          ctx.fillText(ls[m],W-40,y);
+          y+=size*1.45;
+        }
+        y+=10;
+      }
+      var bin=atob(canvas.toDataURL('image/png').split(',')[1]);
+      var arr=new Uint8Array(bin.length);
+      for(var q=0;q<bin.length;q++) arr[q]=bin.charCodeAt(q);
+      var img=await doc.embedPng(arr);
+      var page=doc.addPage([W,H]);
+      page.drawImage(img,{x:0,y:0,width:W,height:H});
+    }
+    var bytes=await doc.save();
+    savePdf(bytes,'slides.pdf');
+    res([['عدد الشرائح',names.length],['عدد النصوص',textCount],['حجم الملف (كيلوبايت)',Math.round(bytes.length/1024)]]);
+  }catch(e){fail(e);}
+}
+
+if(!window._z1){window._z1=1;var _zb=$('run');if(_zb)_zb.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
