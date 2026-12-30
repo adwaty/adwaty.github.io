@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مرفقات PDF — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="عرض وحفظ الملفات المدمجة داخل الملف — مرفقات PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/pdf-attachments.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="مرفقات PDF — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="عرض وحفظ الملفات المدمجة داخل الملف — مرفقات PDF تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/pdf-attachments.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مرفقات PDF", "url": "https://adwaty.github.io/t/pdf-attachments.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>مرفقات PDF</h1><p>عرض وحفظ الملفات المدمجة داخل الملف</p></div>
+<section class="panel">
+<script src="/assets/vendor/pdf-lib.min.js"></script><script src="/assets/vendor/pdf.min.js"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><div class="row" id="links"></div><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-viewer.html">عارض PDF</a></li><li><a href="/t/pdf-compress.html">ضغط PDF</a></li><li><a href="/t/pdf-merge.html">دمج PDF</a></li><li><a href="/t/pdf-split.html">تقسيم PDF</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تستخرج الأداة الملفات المرفقة المدمجة داخل PDF مثل الصور والمستندات المرفقة. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+var PDFLibRef=(typeof PDFLib!=='undefined')?PDFLib:null;
+function bytesOf(f){
+  return new Promise(function(res,rej){
+    if(!f){rej(new Error('اختر ملف PDF أولًا.'));return;}
+    var fr=new FileReader();
+    fr.onload=function(){res(new Uint8Array(fr.result));};
+    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
+    fr.readAsArrayBuffer(f);
+  });
+}
+function savePdf(bytes,name){
+  var blob=new Blob([bytes],{type:'application/pdf'});
+  var a=$('dl');
+  if(a){a.href=URL.createObjectURL(blob);a.download=name||'output.pdf';a.hidden=false;}
+  return blob.size;
+}
+function parseRanges(text,max){
+  var out=[];
+  String(text).split(',').forEach(function(part){
+    part=part.trim();
+    if(!part) return;
+    var m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){
+      var a=parseInt(m[1],10), b=parseInt(m[2],10);
+      if(a>b){var t=a;a=b;b=t;}
+      for(var i=a;i<=b;i++) if(i>=1&&i<=max) out.push(i);
+    }else if(/^\d+$/.test(part)){
+      var v=parseInt(part,10);
+      if(v>=1&&v<=max) out.push(v);
+    }
+  });
+  return out;
+}
+function fail(e){
+  var msg=String((e&&e.message)||e);
+  if(msg.indexOf('encrypted')>=0||msg.indexOf('Encrypted')>=0) msg='الملف محمي بكلمة مرور. استخدم أداة فك القفل أولًا.';
+  res([['الحالة','تعذر التنفيذ'],['السبب',msg]]);
+}
+
+var PDFJS=(typeof pdfjsLib!=='undefined')?pdfjsLib:null;
+if(PDFJS&&PDFJS.GlobalWorkerOptions) PDFJS.GlobalWorkerOptions.workerSrc='/assets/vendor/pdf.worker.min.js';
+async function openPdf(f){
+  if(!PDFJS) throw new Error('تعذر تحميل قارئ PDF.');
+  if(!f) throw new Error('اختر ملف PDF أولًا.');
+  var buf=new Uint8Array(await f.arrayBuffer());
+  return await PDFJS.getDocument({data:buf}).promise;
+}
+async function pageText(p){
+  var tc=await p.getTextContent();
+  var s='';
+  tc.items.forEach(function(it){ s+=it.str+(it.hasEOL?'\n':' '); });
+  return s;
+}
+function saveBlob(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+}
+async function renderPage(page,scale){
+  var vp=page.getViewport({scale:scale});
+  var c=document.createElement('canvas');
+  c.width=Math.max(1,Math.floor(vp.width));
+  c.height=Math.max(1,Math.floor(vp.height));
+  var ctx=c.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:ctx,viewport:vp}).promise;
+  return c;
+}
+function canvasBlob(c,mime,q){
+  return new Promise(function(res){c.toBlob(res,mime,q||0.92);});
+}
+function fail(e){
+  var msg=String((e&&e.message)||e);
+  if(/password|encrypted/i.test(msg)) msg='الملف محمي بكلمة مرور. استخدم أداة فك القفل أولًا.';
+  res([['الحالة','تعذر التنفيذ'],['السبب',msg]]);
+}
+
+async function run(){
+  try{
+    var doc=await openPdf($('f').files[0]);
+    var att=null;
+    try{ att=await doc.getAttachments(); }catch(e){ att=null; }
+    var keys=att?Object.keys(att):[];
+    if(!keys.length){
+      res([['المرفقات المدمجة','0'],['الحالة','لا مرفقات داخل هذا الملف']]);
+      return;
+    }
+    var links=$('links'); links.innerHTML='';
+    var total=0;
+    keys.forEach(function(k){
+      var item=att[k]||{};
+      var content=item.content||new Uint8Array(0);
+      total+=content.length;
+      var blob=new Blob([content],{type:'application/octet-stream'});
+      var a=document.createElement('a');
+      a.className='btn ghost fit';
+      a.href=URL.createObjectURL(blob);
+      a.download=item.filename||k;
+      a.textContent=item.filename||k;
+      links.appendChild(a);
+    });
+    res([['عدد المرفقات',keys.length],['الأول',(att[keys[0]]||{}).filename||keys[0]],['الحجم الكلي (بايت)',total]]);
+  }catch(e){fail(e);}
+}
+
+if(!window._gb1){window._gb1=1;var _rb=$('run');if(_rb)_rb.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
