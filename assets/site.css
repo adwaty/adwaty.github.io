@@ -288,3 +288,20 @@ footer a{color:var(--muted);text-decoration:underline}
   :root{--pad-x:16px}
   .bar{padding-inline:16px}
 }
+
+/* ---------- v4 motion: subtle, GPU-only, reduced-motion safe ---------- */
+.card,.btn,.chip,.seg button,.panel,.out{transition:transform .16s cubic-bezier(.2,.7,.3,1),background-color .16s ease,box-shadow .16s ease,color .16s ease}
+.card:active{transform:scale(.985)}
+.btn:active,.seg button:active,.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px)}
+  .btn:hover{transform:translateY(-1px)}
+}
+.panel{animation:rise .28s cubic-bezier(.2,.7,.3,1) both}
+.out:not(:empty){animation:fadeIn .22s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card:hover,.btn:hover,.card:active,.btn:active,.chip:active,.seg button:active{transform:none!important}
+}
