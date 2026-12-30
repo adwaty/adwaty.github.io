@@ -55,7 +55,7 @@ const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function go(){
-var len=Math.max(4,Math.min(64,Math.floor(num('n')))),c=Math.max(1,Math.min(20,Math.floor(num('c'))));var A='useandom-26T198340PX75pxJACKVERYMINDBUSHWOLFGQZbfghjklqvwyzrict';function g(){var a=new Uint8Array(len);crypto.getRandomValues(a);var o='';for(var i=0;i<len;i++)o+=A[a[i]&63];return o;}var o=[];for(var i=0;i<c;i++)o.push(g());res([['المعرفات',o.join(String.fromCharCode(10))]]);
+var len=Math.max(4,Math.min(64,Math.floor(num('n')))),c=Math.max(1,Math.min(20,Math.floor(num('c'))));var A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-';if(A.length!==64)throw 0;function g(){var a=new Uint8Array(len);crypto.getRandomValues(a);var o='';for(var i=0;i<len;i++)o+=A[a[i]&63];return o;}var o=[];for(var i=0;i<c;i++)o.push(g());res([['المعرفات',o.join(String.fromCharCode(10))]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
