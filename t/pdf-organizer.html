@@ -36,7 +36,7 @@
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
 </section>
-<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-viewer.html">عارض PDF</a></li><li><a href="/t/pdf-compress.html">ضغط PDF</a></li><li><a href="/t/pdf-merge.html">دمج PDF</a></li><li><a href="/t/pdf-split.html">تقسيم PDF</a></li></ul>
+<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-editor.html">محرر PDF</a></li><li><a href="/t/pdf-studio.html">استوديو PDF</a></li><li><a href="/t/pdf-viewer.html">عارض PDF</a></li><li><a href="/t/pdf-compress.html">ضغط PDF</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>ترتب الأداة صفحات PDF: تحذف وتدوّر وتعيّد الترتيب ثم تحفظ ملفًا جديدًا. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
@@ -137,6 +137,7 @@ function fail(e){
 
 var _doc=null,_order=[],_rot={};
 async function paint(){
+  res([['عدد الصفحات',_order.length],['الترتيب',_order.map(function(x){return x+1;}).join('،')]]);
   var v=$('viewer'); v.innerHTML='';
   for(var k=0;k<_order.length;k++){
     var idx=_order[k];
@@ -160,7 +161,6 @@ async function paint(){
     card.appendChild(bar);
     v.appendChild(card);
   }
-  res([['عدد الصفحات',_order.length],['الترتيب',_order.map(function(x){return x+1;}).join('،')]]);
 }
 async function run(){
   try{
