@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيانات الصورة الوصفية — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="عرض EXIF والكاميرا والموقع والأبعاد — بيانات الصورة الوصفية تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/image-metadata.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="بيانات الصورة الوصفية — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="عرض EXIF والكاميرا والموقع والأبعاد — بيانات الصورة الوصفية تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/image-metadata.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "بيانات الصورة الوصفية", "url": "https://adwaty.github.io/t/image-metadata.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>بيانات الصورة الوصفية</h1><p>عرض EXIF والكاميرا والموقع والأبعاد</p></div>
+<section class="panel">
+<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PNG</a><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li><li><a href="/t/image-split.html">تقسيم الصورة</a></li><li><a href="/t/image-combine.html">دمج الصور</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يقرأ كتلة EXIF من الصورة ويعرض الكاميرا والتاريخ والإعدادات وحجم الملف، لتعرف ما تكشفه صورتك قبل نشرها. كل العمل يحدث داخل متصفحك ولا تُرفع الصورة.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+var NAMES={0x010F:'الصانع',0x0110:'الموديل',0x0112:'الاتجاه',0x0131:'البرنامج',0x0132:'التاريخ والوقت',0x829A:'زمن التعريض',0x829D:'فتحة العدسة',0x8827:'ISO',0x9003:'تاريخ التصوير'};
+function scan(u){
+  var i=2,app1=-1;
+  while(i+4<u.length){
+    if(u[i]!==0xFF) break;
+    var m=u[i+1],len=(u[i+2]<<8)|u[i+3];
+    if(m===0xE1&&u[i+4]===0x45&&u[i+5]===0x78&&u[i+6]===0x69&&u[i+7]===0x66){app1=i+10;break;}
+    if(m===0xDA) break;
+    i+=2+len;
+  }
+  if(app1<0) return null;
+  var t=app1,le=(u[t]===0x49);
+  function g16(o){return le?(u[t+o]|(u[t+o+1]<<8)):((u[t+o]<<8)|u[t+o+1]);}
+  function g32(o){return le?(u[t+o]|(u[t+o+1]<<8)|(u[t+o+2]<<16)|(u[t+o+3]<<24)):((u[t+o]<<24)|(u[t+o+1]<<16)|(u[t+o+2]<<8)|u[t+o+3]);}
+  var ifd=g32(4),n=g16(ifd),out=[];
+  for(var k=0;k<n&&k<40;k++){
+    var e=ifd+2+k*12,tag=g16(e),typ=g16(e+2),cnt=g32(e+4),vo=g32(e+8);
+    var nm=NAMES[tag]; if(!nm) continue;
+    if(typ===2){var s='';for(var j=0;j<cnt-1&&j<80;j++)s+=String.fromCharCode(u[t+vo+j]);out.push([nm,s]);}
+    else if(typ===3){out.push([nm,String(g16(vo))]);}
+    else if(typ===4){out.push([nm,String(g32(vo))]);}
+  }
+  return out;
+}
+function run(){
+  var f=$('f').files[0];
+  if(!f){out('اختر صورة أولًا.');return;}
+  f.arrayBuffer().then(function(b){
+    var rows=scan(new Uint8Array(b));
+    var extra=[['الاسم',f.name],['الحجم',f.size]];
+    if(!rows){res(extra.concat([['بيانات EXIF','لا توجد']]));return;}
+    res(extra.concat([['بيانات EXIF','موجودة']]).concat(rows));
+  });
+}
+if(!window._r12){window._r12=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
