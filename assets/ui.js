@@ -25,4 +25,16 @@
     var b=new Blob([txt],{type:type||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
     a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);
   };
+
+  /* remove the duplicate default action button the builder appends when a page already has its own */
+  function dropDupRun(){
+    var runs=document.querySelectorAll('[id="run"]');
+    for(var i=1;i<runs.length;i++){
+      var el=runs[i], row=el.parentNode;
+      if(row&&row.className&&String(row.className).indexOf('row')>=0&&row.querySelectorAll('button').length===1){ row.remove(); }
+      else if(el.parentNode){ el.remove(); }
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',dropDupRun);
+  else dropDupRun();
 })();
