@@ -36,7 +36,7 @@
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
 </section>
-<ul class="rel"><li><a href="/t/unix-timestamp.html">طابع وقت Unix</a></li><li><a href="/t/aspect-ratio.html">حاسبة نسبة الأبعاد</a></li><li><a href="/t/scientific-calculator-pro.html">آلة حاسبة علمية برو</a></li><li><a href="/t/length-converter.html">محول الأطوال</a></li><li><a href="/t/weight-converter.html">محول الأوزان</a></li></ul>
+<ul class="rel"><li><a href="/t/unix-timestamp.html">طابع وقت Unix</a></li><li><a href="/t/aspect-ratio.html">حاسبة نسبة الأبعاد</a></li><li><a href="/t/scientific-calculator-pro.html">آلة حاسبة علمية برو</a></li><li><a href="/t/unit-converter.html">محول الوحدات</a></li><li><a href="/t/length-converter.html">محول الأطوال</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تحل التناسب أ : ب = ج : د، أي د = ب × ج ÷ أ.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
@@ -51,7 +51,7 @@ const fmtN=n=>n.toLocaleString('en-US');
 const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
 const txt=id=>{const e=$(id);return e?String(e.value):'';};
 const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):String(r[1]))+'</b></div>').join('');};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function go(){

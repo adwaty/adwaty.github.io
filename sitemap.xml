@@ -377,4 +377,13 @@
   <url><loc>https://adwaty.github.io/t/http-status.html</loc></url>
   <url><loc>https://adwaty.github.io/t/sql-formatter.html</loc></url>
   <url><loc>https://adwaty.github.io/t/sql-minifier.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/cidr-splitter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/csv-to-sql.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/ip-converter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/ip-range-to-cidr.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/json-to-sql.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/mime-lookup.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/sql-insert-generator.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/xml-formatter.html</loc></url>
+  <url><loc>https://adwaty.github.io/t/xml-validator.html</loc></url>
 </urlset>
