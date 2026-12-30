@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة التأمينات الاجتماعية — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="اشتراك الموظف وصافي الراتب وتكلفة صاحب العمل — حاسبة التأمينات الاجتماعية تعمل مباشرة في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/salary-insurance-eg.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حاسبة التأمينات الاجتماعية — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="اشتراك الموظف وصافي الراتب وتكلفة صاحب العمل — حاسبة التأمينات الاجتماعية تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/salary-insurance-eg.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة التأمينات الاجتماعية", "url": "https://adwaty.github.io/t/salary-insurance-eg.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حاسبة التأمينات الاجتماعية</h1><p>اشتراك الموظف وصافي الراتب وتكلفة صاحب العمل</p></div>
+<section class="panel">
+<label for="g">الراتب الإجمالي</label><input id="g" type="number" inputmode="decimal" value="10000"><label for="e">نسبة اشتراك الموظف %</label><input id="e" type="number" inputmode="decimal" value="11"><label for="r">نسبة اشتراك صاحب العمل %</label><input id="r" type="number" inputmode="decimal" value="18.75"><label for="o2">خصومات أخرى</label><input id="o2" type="number" inputmode="decimal" value="500"><div class="row"><button class="btn fit" type="button" id="run">احسب</button></div><div class="out" id="out">أدخل القيم ثم اضغط احسب.</div>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/unix-timestamp.html">طابع وقت Unix</a></li><li><a href="/t/aspect-ratio.html">حاسبة نسبة الأبعاد</a></li><li><a href="/t/scientific-calculator-pro.html">آلة حاسبة علمية برو</a></li><li><a href="/t/unit-converter.html">محول الوحدات</a></li><li><a href="/t/length-converter.html">محول الأطوال</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يحسب اشتراك التأمينات الاجتماعية وصافي الراتب والتكلفة على صاحب العمل بالنسب التي تكتبها أنت.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const V=id=>{const e=$(id);return e?e.value:'';};
+const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
+const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const fmtN=n=>n.toLocaleString('en-US');
+const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
+const txt=id=>{const e=$(id);return e?String(e.value):'';};
+const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function go(){
+
+function iso(d){var y=d.getFullYear(),m=String(d.getMonth()+1);if(m.length<2)m='0'+m;var dd=String(d.getDate());if(dd.length<2)dd='0'+dd;return y+'-'+m+'-'+dd;}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function parseDate(s){return new Date(s+'T00:00:00');}
+function fail(msg){res([['الحالة',msg]]);}
+
+function money(x){return (+x.toFixed(2)).toLocaleString('en',{maximumFractionDigits:2});}
+function calc(){
+  var g=parseFloat($('g').value), e=parseFloat($('e').value), r=parseFloat($('r').value);
+  var d=parseFloat($('o2').value)||0;
+  if(!g||g<=0){ fail('أدخل الراتب الإجمالي.'); return; }
+  if(isNaN(e)||isNaN(r)){ fail('اكتب نسبة اشتراك الموظف ونسبة اشتراك صاحب العمل.'); return; }
+  var emp=g*e/100, er=g*r/100, net=g-emp-d;
+  res([['اشتراكك أنت ('+e+'%)',money(emp)],['خصومات أخرى',money(d)],['صافي الراتب',money(net)],
+       ['اشتراك صاحب العمل ('+r+'%)',money(er)],['إجمالي التكلفة على صاحب العمل',money(g+er)],
+       ['ملاحظة','النسب التي كتبتها أنت؛ تأكد منها من مصدر رسمي لأنها تتغير']]);
+}
+
+if(!window._lb1){window._lb1=1;var _lbb=$('run');if(_lbb)_lbb.addEventListener('click',calc);}
+
+}
+var _b=$('run');if(_b)_b.addEventListener('click',go);
+[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+go();
+
+</script>
+</body>
+</html>
