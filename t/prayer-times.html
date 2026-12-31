@@ -196,13 +196,13 @@ function CORE(v){
    rows.push(['الصلاة القادمة','الفجر بعد '+Math.floor(diff2/60)+' س و '+(diff2%60)+' د']);
  }
  // 7 day table
- var th=['التاريخ','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'], tr=[];
+ var th=['التاريخ','الفجر','الظهر','العصر','المغرب','العشاء'], tr=[];
  for(var k=0;k<7;k++){
    var dt=new Date(Date.UTC(y,mo-1,da+k));
    var yy=dt.getUTCFullYear(),mm=dt.getUTCMonth()+1,dd=dt.getUTCDate();
    var tzK=tzOffset(tzName,Date.UTC(yy,mm-1,dd,12));
    var tk=dayTimes(lat,lon,yy,mm,dd,method,school,tzK);
-   tr.push([dd+'/'+mm,hhmm(tk.fajr),hhmm(tk.sunrise),hhmm(tk.dhuhr),hhmm(tk.asr),hhmm(tk.maghrib),hhmm(tk.isha)]);
+   tr.push([dd+'/'+mm,hhmm(tk.fajr),hhmm(tk.dhuhr),hhmm(tk.asr),hhmm(tk.maghrib),hhmm(tk.isha)]);
  }
  rows.push({t:'table',head:th,rows:tr});
  rows.push({t:'note',text:'الحساب فلكي بالطريقة المختارة. تختلف التقاويم المحلية بدقيقة أو دقيقتين، فاتبع تقويم مسجدك عند الاختلاف.'});

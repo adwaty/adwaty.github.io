@@ -321,3 +321,7 @@ footer a{color:var(--muted);text-decoration:underline}
 .verse-text{font-size:19px;line-height:2.1}
 .adhkar-item{margin-top:10px}
 .adhkar-text{line-height:1.9}
+@media (max-width:520px){
+  table.tb{font-size:12.5px}
+  table.tb th,table.tb td{padding:6px 4px;white-space:nowrap}
+}
