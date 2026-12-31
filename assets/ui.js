@@ -119,8 +119,6 @@
   }
   function enhance(input){
     if(!input||input.dataset.fld)return;
-    if(input.hidden)return;
-    try{if(getComputedStyle(input).display==='none')return;}catch(e){}
     input.dataset.fld='1';
     var labelText='';
     if(input.id){
