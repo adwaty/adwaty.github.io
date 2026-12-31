@@ -18,7 +18,7 @@ function card(t){
   var a=document.createElement(t[5]?'a':'div');
   a.className='card'+(t[5]?'':' soon');
   if(t[5])a.href='/t/'+t[0]+'.html';
-  var h='<b>'+t[1]+'</b><span>'+t[3]+'</span>';
+  var h='<svg class="ic" aria-hidden="true"><use href="#i-'+(t[6]||'tool')+'"></use></svg><b>'+t[1]+'</b>';
   if(!t[5])h+='<i class="tag">قريبًا</i>';
   a.innerHTML=h;return a;
 }
