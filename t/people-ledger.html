@@ -99,7 +99,7 @@ function renderPeople(){
     h+='<div class="pcard" data-p="'+i+'">';
     h+='<div class="amtrow"><input class="pname grow" type="text" value="'+esc(p.name)+'" data-p="'+i+'" aria-label="الاسم"><button class="btn ghost xbtn" type="button" data-delperson="'+i+'" aria-label="حذف الشخص">✕</button></div>';
     for(j=0;j<p.amounts.length;j++){
-      h+='<div class="amtrow"><input class="amt grow" type="number" inputmode="decimal" value="'+(p.amounts[j]===0?'':esc(p.amounts[j]))+'" data-p="'+i+'" data-a="'+j+'" aria-label="مبلغ"><button class="btn ghost xbtn" type="button" data-delamt="'+i+','+j+'" aria-label="حذف المبلغ">−</button></div>';
+      h+='<div class="amtrow"><input class="amt grow" type="number" inputmode="decimal" value="'+(p.amounts[j]===0?'':esc(p.amounts[j]))+'" data-p="'+i+'" data-a="'+j+'" aria-label="مبلغ"><button class="btn ghost xbtn" type="button" data-delamt="'+i+','+j+'" aria-label="حذف المبلغ">✕</button></div>';
     }
     h+='<button class="btn ghost addbtn" type="button" data-addamt="'+i+'" aria-label="أضف مبلغًا">+</button>';
     h+='</div>';
