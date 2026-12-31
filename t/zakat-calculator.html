@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة الزكاة الشاملة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب زكاة المال: نقد وذهب وفضة وبضاعة وأسهم وديون، مع نصاب الذهب أو الفضة وزكاة الفطر، وشرح الأساس والحدود.">
+<link rel="canonical" href="https://adwaty.github.io/t/zakat-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حاسبة الزكاة الشاملة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب زكاة المال: نقد وذهب وفضة وبضاعة وأسهم وديون، مع نصاب الذهب أو الفضة وزكاة الفطر، وشرح الأساس والحدود.">
+<meta property="og:url" content="https://adwaty.github.io/t/zakat-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة الزكاة الشاملة", "url": "https://adwaty.github.io/t/zakat-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حاسبة الزكاة الشاملة</h1><p>النصاب والزكاة على كل أموالك</p></div>
+<section class="panel">
+<label for="cash">النقد والأرصدة البنكية</label><input id="cash" type="number" inputmode="decimal">
+<label for="gold24">ذهب عيار 24 (جرام)</label><input id="gold24" type="number" inputmode="decimal">
+<label for="gold21">ذهب عيار 21 (جرام)</label><input id="gold21" type="number" inputmode="decimal">
+<label for="gold18">ذهب عيار 18 (جرام)</label><input id="gold18" type="number" inputmode="decimal">
+<label for="silver">فضة (جرام)</label><input id="silver" type="number" inputmode="decimal">
+<label for="business">بضاعة وعروض تجارة</label><input id="business" type="number" inputmode="decimal">
+<label for="stocks">أسهم وصناديق واستثمارات</label><input id="stocks" type="number" inputmode="decimal">
+<label for="receivable">ديون لك عند الناس</label><input id="receivable" type="number" inputmode="decimal">
+<label for="debt">ديون عليك تُخصم</label><input id="debt" type="number" inputmode="decimal">
+<label for="goldPrice">سعر جرام الذهب عيار 24</label><input id="goldPrice" type="number" inputmode="decimal" value="175">
+<label for="silverPrice">سعر جرام الفضة</label><input id="silverPrice" type="number" inputmode="decimal" value="10">
+<label for="basis">أساس النصاب</label><select id="basis"><option value="gold">الذهب (85 جرامًا)</option><option value="silver">الفضة (595 جرامًا)</option></select>
+<label for="fitrPeople">زكاة الفطر: عدد الأفراد</label><input id="fitrPeople" type="number" inputmode="numeric">
+<label for="fitrPrice">قيمة الصاع للفرد</label><input id="fitrPrice" type="number" inputmode="decimal" value="15">
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/zakat.html">زكاة المال</a></li><li><a href="/t/zakat-gold.html">زكاة الذهب</a></li><li><a href="/t/zakat-fitr.html">زكاة الفطر</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>الزكاة 2.5% من المال الذي بلغ النصاب وحال عليه الحول (سنة هجرية كاملة). النصاب في الذهب 85 جرامًا من عيار 24، وفي الفضة 595 جرامًا. تُحوَّل المجوهرات إلى ما يعادلها بعيار 24 قبل ضربها في السعر: الجرام عيار 21 يساوي 21/24 من جرام عيار 24، وعيار 18 يساوي 18/24.</p>
+<p>يُجمع النقد والأرصدة وقيمة الذهب والفضة والبضاعة والأسهم والديون المستحقة لك، وتُخصم الديون التي عليك. إن بلغ الإجمالي النصاب ففيه 2.5%، وإلا فلا زكاة.</p>
+<h2>أساس النصاب</h2>
+<p>الذهب والفضة نصابان مختلفان، والفضة أقل قيمة في أكثر الأوقات. من اختار نصاب الفضة احتاط لدينه وأخرج زكاة من مال أقل، وهو ما يفتي به كثير من المعاصرين لتيسير الزكاة على الفقراء. الأداة تعرض الأساس الذي اخترته صريحًا.</p>
+<h2>زكاة الفطر</h2>
+<p>صاع من غالب طعام البلد عن كل فرد، والصاع نحو 3 كيلوجرامات. من أخرج قيمةً نقدية أدخل قيمة الصاع التي تحددها دار الإفتاء في بلده، وتُضرب في عدد الأفراد. تُخرج قبل صلاة عيد الفطر.</p>
+<h2>حدود الحساب</h2>
+<p>هذه حاسبة تقديرية. تختلف الفتوى في الذهب المستعمل، والأسهم (قيمتها السوقية أو زكاتها بحسب نية التملك)، والديون المؤجلة، والمال المودع لشراء مسكن. راجع فتوى موثوقة في حالتك إن كانت مركبة.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+function CORE(v){
+ var n=function(k){var x=parseFloat(String(v[k]||'').replace(/,/g,''));return isFinite(x)?x:0;};
+ var cash=n('cash'), g24=n('gold24'), g21=n('gold21'), g18=n('gold18'), silver=n('silver');
+ var business=n('business'), stocks=n('stocks'), recv=n('receivable'), debt=n('debt');
+ var gp=n('goldPrice'), sp=n('silverPrice'), basis=v.basis||'gold';
+ var g24eq=g24+g21*21/24+g18*18/24;
+ var goldVal=g24eq*gp, silverVal=silver*sp;
+ var total=cash+goldVal+silverVal+business+stocks+recv-debt;
+ if(total<0)total=0;
+ var nisabGold=85*gp, nisabSilver=595*sp;
+ var nisab=(basis==='silver')?nisabSilver:nisabGold;
+ var rows=[];
+ rows.push(['إجمالي المال الخاضع للزكاة',fmt(total)]);
+ if(g24eq>0)rows.push(['الذهب معادلًا لعيار 24',fmt(g24eq,2)+' جم بقيمة '+fmt(goldVal)]);
+ if(silverVal>0)rows.push(['قيمة الفضة',fmt(silverVal)]);
+ rows.push(['النصاب',fmt(nisab)+(basis==='silver'?' (فضة)':' (ذهب)')]);
+ var due=0;
+ if(total>=nisab&&nisab>0){due=total*0.025;rows.push(['الزكاة الواجبة (2.5%)',fmt(due)]);}
+ else if(nisab<=0){rows.push(['الحالة','أدخل سعر الذهب أو الفضة لحساب النصاب']);}
+ else {rows.push(['الحالة','لم يبلغ المال النصاب، فلا زكاة فيه']);rows.push(['الفرق عن النصاب',fmt(nisab-total)]);}
+ var fp=n('fitrPeople'), fv=n('fitrPrice');
+ if(fp>0&&fv>0)rows.push(['زكاة الفطر',fmt(fp*fv)+' لـ'+fmt(fp,0)+' أفراد']);
+ rows.push({t:'note',text:'الشرط: مرور سنة هجرية كاملة (الحول) على المال البالغ النصاب. تُخصم الديون الحالة، ولا تُخصم الديون المؤجلة إن كانت مقابل أصول معروضة للبيع. الذهب المحمول المستعمل يُزكَّى عند جمهور الفقهاء.'});
+ return rows;
+}
+var INPUTS=[["cash", "gold24", "gold21", "gold18", "silver", "business", "stocks", "receivable", "debt", "goldPrice", "silverPrice", "basis", "fitrPeople", "fitrPrice"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>

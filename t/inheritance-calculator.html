@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة الميراث — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب نصيب كل وارث من التركة: الزوج والزوجة والأب والأم والأبناء والبنات والإخوة، بالفروض والعصبة والعول والردّ، مع بيان الأساس والمحجوبين.">
+<link rel="canonical" href="https://adwaty.github.io/t/inheritance-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حاسبة الميراث — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب نصيب كل وارث من التركة: الزوج والزوجة والأب والأم والأبناء والبنات والإخوة، بالفروض والعصبة والعول والردّ، مع بيان الأساس والمحجوبين.">
+<meta property="og:url" content="https://adwaty.github.io/t/inheritance-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة الميراث", "url": "https://adwaty.github.io/t/inheritance-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حاسبة الميراث</h1><p>توزيع التركة على الورثة</p></div>
+<section class="panel">
+<label for="estate">قيمة التركة بعد الديون والوصية</label><input id="estate" type="number" inputmode="decimal" value="100000">
+<label for="husband">الزوج</label><select id="husband"><option value="0">لا</option><option value="1">نعم</option></select>
+<label for="wives">عدد الزوجات</label><input id="wives" type="number" inputmode="numeric" value="0">
+<label for="father">الأب</label><select id="father"><option value="0">لا</option><option value="1">نعم</option></select>
+<label for="mother">الأم</label><select id="mother"><option value="0">لا</option><option value="1">نعم</option></select>
+<label for="gfather">الجد (أب الأب)</label><select id="gfather"><option value="0">لا</option><option value="1">نعم</option></select>
+<label for="gmother">الجدة</label><select id="gmother"><option value="0">لا</option><option value="1">نعم</option></select>
+<label for="sons">عدد الأبناء</label><input id="sons" type="number" inputmode="numeric" value="0">
+<label for="daughters">عدد البنات</label><input id="daughters" type="number" inputmode="numeric" value="0">
+<label for="gsons">عدد أبناء الابن</label><input id="gsons" type="number" inputmode="numeric" value="0">
+<label for="gdaughters">عدد بنات الابن</label><input id="gdaughters" type="number" inputmode="numeric" value="0">
+<label for="brothers">الإخوة الأشقاء</label><input id="brothers" type="number" inputmode="numeric" value="0">
+<label for="sisters">الأخوات الشقيقات</label><input id="sisters" type="number" inputmode="numeric" value="0">
+<label for="pbrothers">الإخوة لأب</label><input id="pbrothers" type="number" inputmode="numeric" value="0">
+<label for="psisters">الأخوات لأب</label><input id="psisters" type="number" inputmode="numeric" value="0">
+<label for="usibs">الإخوة لأم (ذكور وإناث)</label><input id="usibs" type="number" inputmode="numeric" value="0">
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/zakat-calculator.html">حاسبة الزكاة</a></li><li><a href="/t/hijri-age.html">حاسبة العمر الهجري</a></li><li><a href="/loan.html">حاسبة القرض</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>توزّع الأداة التركة على أصحاب الفروض المذكورين في سورة النساء، ثم تعطي الباقي للعصبة، وتطبّق الحجب والعول والردّ. أصل المسألة 24 سهمًا، لأن كل فروض المواريث تنقسم عليه: النصف 12، الربع 6، الثمن 3، الثلثان 16، الثلث 8، السدس 4.</p>
+<h2>القواعد المطبقة</h2>
+<p>الزوج: النصف بلا ولد، والربع مع ولد. الزوجة: الربع بلا ولد، والثمن مع ولد. الأم: السدس مع ولد أو عدد من الإخوة، والثلث بغيرهما، وفي مسألتي «الغرّاء» مع الأب وأحد الزوجين تأخذ ثلث الباقي. الأب: السدس مع الابن، والسدس والباقي مع البنات، والباقي كله بلا ولد.</p>
+<p>البنات: الواحدة النصف، والاثنتان فصاعدًا الثلثان، ومع الابن عصبة للذكر مثل حظ الأنثيين. الأخت الشقيقة: النصف أو الثلثان بلا ولد، ومع البنت تصير عصبة مع الغير فتأخذ الباقي، ومع الأخ الشقيق عصبة. الإخوة لأم: السدس للواحد والثلث للاثنين فصاعدًا بالتساوي. الحجب: الأب يحجب الجد والإخوة، والأم تحجب الجدة، والابن يحجب أبناء الابن، والابن والأب والجد يحجبون الإخوة لأم.</p>
+<h2>العول والردّ</h2>
+<p>إذا زاد مجموع الفروض على التركة (كما في زوج وأختين شقيقتين وأم) عالت المسألة ونُقص كل نصيب بالتناسب. وإذا بقي فضل ولم يوجد عصبة رُدّ على أصحاب الفروض بنسبة أنصبتهم، ولا يُردّ على الزوج أو الزوجة.</p>
+<h2>حدود الأداة</h2>
+<p>لا تشمل الأداة الوصية، ولا ذوي الأرحام، ولا مسائل الجد مع الإخوة على مذهب الحنفية، ولا الحمل ولا المفقود ولا الخنثى. التركة المدخلة هي الصافي بعد الديون والوصية (في حدود الثلث). النتيجة للاسترشاد، وتوزيع التركة الفعلي يحتاج مختصًا شرعيًا معتمدًا في بلدك.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+function simplify(n,d){var a=Math.abs(n),b=Math.abs(d);while(b){var t=b;b=a%b;a=t;}return [n/a,d/a];}
+function fracStr(x){
+ if(x<=0)return '0';
+ var dens=[2,3,4,6,8,12,16,24,40,60,120];
+ for(var i=0;i<dens.length;i++){var d=dens[i],n=Math.round(x*d);if(n>0&&Math.abs(x-n/d)<1e-9){var s=simplify(n,d);return s[0]+'/'+s[1];}}
+ return (x*100).toFixed(2)+'%';
+}
+function CORE(v){
+ var g=function(k){var x=parseFloat(String(v[k]||'0').replace(/,/g,''));return isFinite(x)&&x>0?Math.floor(x):0;};
+ var estate=parseFloat(String(v.estate||'').replace(/,/g,''))||0;
+ var husband=g('husband')?1:0, wives=Math.min(g('wives'),4), father=g('father')?1:0, mother=g('mother')?1:0;
+ var gfather=g('gfather')?1:0, gmother=g('gmother')?1:0;
+ var sons=g('sons'), daughters=g('daughters'), gsons=g('gsons'), gdaughters=g('gdaughters');
+ var brothers=g('brothers'), sisters=g('sisters'), pbrothers=g('pbrothers'), psisters=g('psisters'), usibs=g('usibs');
+ var D=(sons>0||gsons>0), ANY=(D||daughters>0||gdaughters>0);
+ var sibAll=brothers+sisters+pbrothers+psisters+usibs;
+ var sh={}, blocked=[];
+ var total=husband+wives+father+mother+gfather+gmother+sons+daughters+gsons+gdaughters+sibAll;
+ if(total===0)return [['الحالة','أضف وارثًا واحدًا على الأقل']];
+ // spouse
+ if(husband)sh.husband=ANY?6:12;
+ if(wives)sh.wives=ANY?3:6;
+ // mother
+ var munits;
+ if(ANY||sibAll>=2)munits=4; else munits=8;
+ if(mother){
+   if(!ANY&&sibAll===0&&father&&(husband||wives)){
+     var rem=24-((husband?12:0)+(wives?6:0));
+     munits=Math.round(rem/3);
+   }
+   sh.mother=munits;
+ }
+ // father
+ var asaba=null, asabaGroup=null;
+ if(father){
+   if(D){sh.father=4;}
+   else if(ANY){sh.father=4;asaba='father';}
+   else asaba='father';
+ } else if(gfather){
+   if(D){sh.gfather=4;}
+   else if(ANY){sh.gfather=4;asaba='gfather';}
+   else asaba='gfather';
+ }
+ if(gfather&&father)blocked.push('الجد');
+ // grandmother
+ if(gmother){ if(mother)blocked.push('الجدة'); else sh.gmother=4; }
+ // daughters & sons
+ if(sons>0){asabaGroup={type:'children',males:sons,females:daughters};}
+ else if(daughters===1){sh.daughters=12;}
+ else if(daughters>=2){sh.daughters=16;}
+ // son's children
+ if(sons>0){ if(gsons||gdaughters)blocked.push('أبناء الابن وبناته'); }
+ else if(gsons>0){asabaGroup={type:'gchildren',males:gsons,females:gdaughters};}
+ else if(gdaughters>0){
+   if(daughters>=2){blocked.push('بنات الابن');}
+   else if(daughters===1){sh.gdaughters=4;}
+   else if(gdaughters===1){sh.gdaughters=12;}
+   else sh.gdaughters=16;
+ }
+ // full siblings
+ var sibBlocked=(father||gfather||D);
+ if(brothers>0&&!sibBlocked){asabaGroup={type:'siblings',males:brothers,females:sisters};}
+ else if(sisters>0&&!sibBlocked){
+   if(daughters+gdaughters>0){ if(!asabaGroup)asabaGroup={type:'sistersGhair',males:0,females:sisters}; }
+   else if(sisters===1)sh.sisters=12;
+   else sh.sisters=16;
+ } else if(sisters>0&&sibBlocked)blocked.push('الأخوات الشقيقات');
+ if(brothers>0&&sibBlocked)blocked.push('الإخوة الأشقاء');
+ // paternal siblings
+ var pBlocked=(father||gfather||D||brothers>0);
+ if(pBlocked){ if(pbrothers)blocked.push('الإخوة لأب'); if(psisters)blocked.push('الأخوات لأب'); }
+ else if(pbrothers>0){ if(!asabaGroup)asabaGroup={type:'psiblings',males:pbrothers,females:psisters}; }
+ else if(psisters>0){
+   if(sisters>=2){blocked.push('الأخوات لأب');}
+   else if(sisters===1){sh.psisters=4;}
+   else if(daughters+gdaughters>0){ if(!asabaGroup)asabaGroup={type:'psistersGhair',males:0,females:psisters}; }
+   else if(psisters===1){sh.psisters=12;}
+   else sh.psisters=16;
+ }
+ // uterine
+ if(usibs>0){
+   if(father||gfather||ANY){blocked.push('الإخوة لأم');}
+   else sh.usibs=(usibs===1)?4:8;
+ }
+ // sum
+ var keys=Object.keys(sh), sum=0,i;
+ for(i=0;i<keys.length;i++)sum+=sh[keys[i]];
+ var notes=[];
+ var final={};
+ if(sum>24){
+   var scale=24/sum;
+   for(i=0;i<keys.length;i++)final[keys[i]]=sh[keys[i]]*scale;
+   notes.push('المسألة عالت: مجموع الفروض '+fracStr(sum/24)+' من التركة، فنُقص نصيب كل وارث بالتناسب. ولا شيء للعصبة.');
+   asabaGroup=null;asaba=null;
+ } else if(sum===24){
+   for(i=0;i<keys.length;i++)final[keys[i]]=sh[keys[i]];
+   if(asaba||asabaGroup)notes.push('استغرقت الفروض التركة كلها، فلم يبق للعصبة شيء.');
+ } else {
+   var rest=24-sum;
+   for(i=0;i<keys.length;i++)final[keys[i]]=sh[keys[i]];
+   if(asabaGroup){
+     var cnt=asabaGroup.males*2+asabaGroup.females;
+     var per=rest/cnt;
+     if(asabaGroup.males>0){
+       final[asabaGroup.type+'_m']=per*2*asabaGroup.males;
+       if(asabaGroup.females>0)final[asabaGroup.type+'_f']=per*asabaGroup.females;
+     } else {
+       final[asabaGroup.type+'_f']=rest;
+     }
+   } else if(asaba==='father'||asaba==='gfather'){
+     final[asaba]=(final[asaba]||0)+rest;
+   } else {
+     // radd
+     var nonSpouse=keys.filter(function(k){return k!=='husband'&&k!=='wives';});
+     var ns=0;nonSpouse.forEach(function(k){ns+=final[k];});
+     if(nonSpouse.length&&ns>0){
+       nonSpouse.forEach(function(k){final[k]=final[k]+rest*final[k]/ns;});
+       notes.push('لم تستغرق الفروض التركة، فرُدّ الباقي على أصحاب الفروض (ما عدا الزوج أو الزوجة) بنسبة أنصبتهم.');
+     } else {
+       notes.push('الباقي بعد نصيب الزوج أو الزوجة لا يعود إليه، ويُصرف لذوي الأرحام أو بيت المال.');
+     }
+   }
+ }
+ var rows=[], rowsT=[];
+ var LAB={husband:'الزوج',wives:'الزوجة',father:'الأب',mother:'الأم',gfather:'الجد',gmother:'الجدة',daughters:'البنت',gdaughters:'بنت الابن',sisters:'الأخت الشقيقة',psisters:'الأخت لأب',usibs:'الإخوة لأم',
+  children_m:'الأبناء',children_f:'البنات',gchildren_m:'أبناء الابن',gchildren_f:'بنات الابن',siblings_m:'الإخوة الأشقاء',siblings_f:'الأخوات الشقيقات',
+  psiblings_m:'الإخوة لأب',psiblings_f:'الأخوات لأب',sistersGhair_f:'الأخوات الشقيقات',psistersGhair_f:'الأخوات لأب'};
+ var order=['husband','wives','father','mother','gfather','gmother','daughters','gdaughters','sisters','psisters','usibs','children_m','children_f','gchildren_m','gchildren_f','siblings_m','siblings_f','psiblings_m','psiblings_f','sistersGhair_f','psistersGhair_f'];
+ var check=0;
+ for(i=0;i<order.length;i++){
+   var k=order[i];if(!(k in final)||final[k]<=0)continue;
+   var units=final[k];check+=units;
+   var amt=estate*units/24;
+   var count=1;
+   if(k==='wives')count=wives; else if(k==='children_m')count=sons; else if(k==='children_f')count=daughters;
+   else if(k==='gchildren_m')count=gsons; else if(k==='gchildren_f')count=gdaughters;
+   else if(k==='siblings_m')count=brothers; else if(k==='siblings_f')count=sisters;
+   else if(k==='psiblings_m')count=pbrothers; else if(k==='psiblings_f')count=psisters;
+   else if(k==='sistersGhair_f')count=sisters; else if(k==='psistersGhair_f')count=psisters;
+   else if(k==='daughters')count=daughters; else if(k==='gdaughters')count=gdaughters;
+   else if(k==='sisters')count=sisters; else if(k==='psisters')count=psisters; else if(k==='usibs')count=usibs;
+   var label=LAB[k]||k;
+   if(count>1)label+=' ('+count+')';
+   rowsT.push([label,fracStr(units/24),fmt(amt)+(count>1?' للجميع':'')]);
+   if(count>1)rowsT.push(['نصيب الفرد من '+label,fracStr(units/24/count),fmt(amt/count)]);
+ }
+ rows.push({t:'table',head:['الوارث','النصيب','المبلغ'],rows:rowsT});
+ rows.push(['مجموع الأنصبة',(check/24*100).toFixed(2)+'%']);
+ if(blocked.length)rows.push(['محجوبون',blocked.join('، ')]);
+ for(i=0;i<notes.length;i++)rows.push({t:'note',text:notes[i]});
+ rows.push({t:'note',text:'حساب على مذهب الجمهور (المالكية والشافعية والحنابلة) في مسائل الجد مع الإخوة: الجد يحجب الإخوة. الحنفية يقاسمون الجد الإخوة، فتختلف النتيجة. هذه الأداة للاسترشاد، والتركات الكبيرة أو المركبة تُعرض على مختص شرعي أو دار إفتاء قبل التوزيع.'});
+ return rows;
+}
+var INPUTS=[["estate", "husband", "wives", "father", "mother", "gfather", "gmother", "sons", "daughters", "gsons", "gdaughters", "brothers", "sisters", "pbrothers", "psisters", "usibs"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر الحسابات — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="دفتر حسابات بين الأصدقاء: من دفع لمن وكم، أرصدة كل شخص، وأقل تحويلات لتسوية الحساب، مع مصروف شخصي وتصدير. يعمل ويُحفظ في متصفحك فقط.">
+<link rel="canonical" href="https://adwaty.github.io/t/people-ledger.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="دفتر الحسابات — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="دفتر حسابات بين الأصدقاء: من دفع لمن وكم، أرصدة كل شخص، وأقل تحويلات لتسوية الحساب، مع مصروف شخصي وتصدير. يعمل ويُحفظ في متصفحك فقط.">
+<meta property="og:url" content="https://adwaty.github.io/t/people-ledger.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "دفتر الحسابات", "url": "https://adwaty.github.io/t/people-ledger.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>دفتر الحسابات</h1><p>من دفع لمن، وكم يبقى على كل واحد</p></div>
+<section class="panel">
+<div class="seg" id="tabs"><button type="button" class="on" data-tab="people">بين الناس</button><button type="button" data-tab="money">مصروفي</button></div>
+</section>
+
+<section class="panel" id="p-people">
+<label for="payer">اللي دفع</label><input id="payer" type="text" list="people" autocomplete="off">
+<label for="amount">المبلغ</label><input id="amount" type="number" inputmode="decimal">
+<label for="ben">على مين</label><input id="ben" type="text" list="people" autocomplete="off">
+<label for="note">ملاحظة</label><input id="note" type="text">
+<div class="row"><button class="btn" id="addEntry" type="button">سجّل</button></div>
+<datalist id="people"></datalist>
+</section>
+
+<section class="panel">
+<h3>الأرصدة</h3>
+<div id="balances"></div>
+<h3>التسوية</h3>
+<div id="settle"></div>
+<h3>الحركات</h3>
+<div id="entries"></div>
+</section>
+
+<section class="panel" id="p-money" hidden>
+<label for="mdate">التاريخ</label><input id="mdate" type="date">
+<label for="mtype">النوع</label><select id="mtype"><option value="in">دخل</option><option value="out">مصروف</option></select>
+<label for="mcat">البند</label><input id="mcat" type="text" list="cats" autocomplete="off">
+<label for="mamount">المبلغ</label><input id="mamount" type="number" inputmode="decimal">
+<label for="mnote">ملاحظة</label><input id="mnote" type="text">
+<div class="row"><button class="btn" id="addMoney" type="button">سجّل</button></div>
+<datalist id="cats"><option value="طعام"></option><option value="مواصلات"></option><option value="فواتير"></option><option value="سكن"></option><option value="صحة"></option><option value="تعليم"></option><option value="تسوق"></option><option value="أخرى"></option></datalist>
+<div id="mtotals"></div>
+<div id="mlist"></div>
+</section>
+
+<section class="panel">
+<details class="more"><summary>النسخ الاحتياطي</summary><div class="prose">
+<div class="row"><button class="btn ghost" id="expJson" type="button">تصدير JSON</button><button class="btn ghost" id="expCsv" type="button">تصدير CSV</button><button class="btn ghost" id="clearAll" type="button">حذف كل البيانات</button></div>
+<label for="impFile">استيراد JSON</label><input id="impFile" type="file" accept=".json,application/json">
+</div></details>
+</section>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n){var r=Math.round(n*100)/100;return r.toLocaleString('en-US',{maximumFractionDigits:2});};
+var KEY='adwaty-ledger-v1';
+var state={entries:[],money:[]};
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);state.entries=o.entries||[];state.money=o.money||[];}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function names(){
+  var m={},i;
+  for(i=0;i<state.entries.length;i++){var e=state.entries[i];m[e.payer]=1;for(var j=0;j<e.beneficiaries.length;j++)m[e.beneficiaries[j]]=1;}
+  return Object.keys(m);
+}
+function computeNets(entries){
+  var nets={},i,j;
+  function touch(n){if(!(n in nets))nets[n]=0;}
+  for(i=0;i<entries.length;i++){
+    var e=entries[i];touch(e.payer);
+    var share=e.amount/e.beneficiaries.length;
+    for(j=0;j<e.beneficiaries.length;j++){var b=e.beneficiaries[j];touch(b);if(b!==e.payer)nets[b]-=share;if(b!==e.payer)nets[e.payer]+=share;}
+  }
+  return nets;
+}
+function settle(nets){
+  var debt=[],cred=[],k;
+  for(k in nets){var v=Math.round(nets[k]*100)/100;if(v<-0.005)debt.push([k,-v]);else if(v>0.005)cred.push([k,v]);}
+  debt.sort(function(a,b){return b[1]-a[1];});cred.sort(function(a,b){return b[1]-a[1];});
+  var out=[],i=0,j=0;
+  while(i<debt.length&&j<cred.length){
+    var amt=Math.min(debt[i][1],cred[j][1]);
+    if(amt>0.005)out.push({from:debt[i][0],to:cred[j][0],amount:Math.round(amt*100)/100});
+    debt[i][1]-=amt;cred[j][1]-=amt;
+    if(debt[i][1]<=0.005)i++;
+    if(cred[j][1]<=0.005)j++;
+  }
+  return out;
+}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function render(){
+  var ns=names(),dl=$('people'),i;
+  dl.innerHTML=ns.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join('');
+  var nets=computeNets(state.entries);
+  var rows=[];
+  for(i=0;i<ns.length;i++){
+    var v=Math.round((nets[ns[i]]||0)*100)/100;
+    var cls=v>0.005?'له':(v<-0.005?'عليه':'متساوي');
+    rows.push([ns[i],cls,Math.abs(v)]);
+  }
+  $('balances').innerHTML=rows.length?('<table class="tb"><thead><tr><th>الاسم</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td>'+fmt(r[2])+'</td></tr>';}).join('')+'</tbody></table>')
+    :'<div class="note">لا حركات بعد.</div>';
+  var st=settle(nets);
+  $('settle').innerHTML=st.length?st.map(function(t){return '<div class="note">'+esc(t.from)+' يدفع لـ'+esc(t.to)+' '+fmt(t.amount)+' جنيه</div>';}).join('')
+    :(ns.length?'<div class="note">كل الحسابات متساوية.</div>':'');
+  var eh='';
+  for(i=state.entries.length-1;i>=0;i--){
+    var e=state.entries[i];
+    eh+='<div class="row"><span style="flex:1">'+esc(e.payer)+' دفع '+fmt(e.amount)+' عن '+esc(e.beneficiaries.join('، '))+
+        (e.note?' — '+esc(e.note):'')+(e.date?' ('+esc(e.date)+')':'')+'</span><button class="btn ghost" type="button" data-del="'+e.id+'">حذف</button></div>';
+  }
+  $('entries').innerHTML=eh||'<div class="note">لا حركات بعد.</div>';
+  renderMoney();
+}
+function renderMoney(){
+  var list=state.money.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  var byMonth={},byCat={},i,totIn=0,totOut=0;
+  var cur=today().slice(0,7);
+  for(i=0;i<list.length;i++){
+    var m=list[i],mo=m.date.slice(0,7);
+    byMonth[mo]=byMonth[mo]||{in:0,out:0};
+    byMonth[mo][m.type==='in'?'in':'out']+=m.amount;
+    if(mo===cur){byCat[m.cat||'أخرى']=byCat[m.cat||'أخرى']||{in:0,out:0};byCat[m.cat||'أخرى'][m.type==='in'?'in':'out']+=m.amount;totIn+=m.type==='in'?m.amount:0;totOut+=m.type==='out'?m.amount:0;}
+  }
+  var h='<h3>هذا الشهر</h3><table class="tb"><thead><tr><th>دخل</th><th>مصروف</th><th>الصافي</th></tr></thead><tbody><tr><td>'+fmt(totIn)+'</td><td>'+fmt(totOut)+'</td><td>'+fmt(totIn-totOut)+'</td></tr></tbody></table>';
+  var cats=Object.keys(byCat);
+  if(cats.length){
+    h+='<table class="tb"><thead><tr><th>البند</th><th>دخل</th><th>مصروف</th></tr></thead><tbody>'+
+      cats.map(function(c){return '<tr><td>'+esc(c)+'</td><td>'+fmt(byCat[c].in)+'</td><td>'+fmt(byCat[c].out)+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  var months=Object.keys(byMonth).sort().reverse().slice(0,12);
+  if(months.length){
+    h+='<table class="tb"><thead><tr><th>الشهر</th><th>دخل</th><th>مصروف</th><th>الصافي</th></tr></thead><tbody>'+
+      months.map(function(m){return '<tr><td>'+m+'</td><td>'+fmt(byMonth[m].in)+'</td><td>'+fmt(byMonth[m].out)+'</td><td>'+fmt(byMonth[m].in-byMonth[m].out)+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  $('mtotals').innerHTML=h;
+  var lh='';
+  for(i=0;i<list.length;i++){var x=list[i];
+    lh+='<div class="row"><span style="flex:1">'+esc(x.date)+' · '+(x.type==='in'?'دخل':'مصروف')+' · '+esc(x.cat||'أخرى')+' · '+fmt(x.amount)+(x.note?' — '+esc(x.note):'')+'</span><button class="btn ghost" type="button" data-delm="'+x.id+'">حذف</button></div>';
+  }
+  $('mlist').innerHTML=lh||'<div class="note">لا حركات بعد.</div>';
+}
+function addEntry(){
+  var payer=$('payer').value.trim(), amt=parseFloat(String($('amount').value).replace(/,/g,''));
+  var ben=$('ben').value.split(/[,،]/).map(function(s){return s.trim();}).filter(function(s){return s;});
+  if(!payer||!ben.length||!isFinite(amt)||amt<=0){return;}
+  state.entries.push({id:'e'+Date.now()+Math.floor(Math.random()*1000),payer:payer,beneficiaries:ben,amount:amt,note:$('note').value.trim(),date:today()});
+  save();$('payer').value='';$('amount').value='';$('ben').value='';$('note').value='';
+  render();
+}
+function addMoney(){
+  var amt=parseFloat(String($('mamount').value).replace(/,/g,''));
+  if(!isFinite(amt)||amt<=0)return;
+  state.money.push({id:'m'+Date.now()+Math.floor(Math.random()*1000),date:$('mdate').value||today(),type:$('mtype').value,cat:$('mcat').value.trim()||'أخرى',amount:amt,note:$('mnote').value.trim()});
+  save();$('mamount').value='';$('mnote').value='';render();
+}
+function q(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'";'}
+function toCsv(){
+  var out=['النوع,التاريخ,الاسم,المبلغ,ملاحظة'];
+  var i;
+  for(i=0;i<state.entries.length;i++){var e=state.entries[i];
+    out.push(['حركة',e.date,e.payer,e.amount,e.note||''].map(q).join(','));}
+  for(i=0;i<state.money.length;i++){var m=state.money[i];
+    out.push([(m.type==='in'?'دخل':'مصروف'),m.date,m.cat||'',m.amount,m.note||''].map(q).join(','));}
+  return '\ufeff'+out.join('\n');
+}
+load();
+$('mdate').value=today();
+$('addEntry').addEventListener('click',addEntry);
+$('addMoney').addEventListener('click',addMoney);
+$('amount').addEventListener('keydown',function(e){if(e.key==='Enter')addEntry();});
+$('ben').addEventListener('keydown',function(e){if(e.key==='Enter')addEntry();});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.getAttribute&&t.getAttribute('data-del')){state.entries=state.entries.filter(function(x){return x.id!==t.getAttribute('data-del');});save();render();}
+  if(t.getAttribute&&t.getAttribute('data-delm')){state.money=state.money.filter(function(x){return x.id!==t.getAttribute('data-delm');});save();render();}
+  if(t.getAttribute&&t.getAttribute('data-tab')){
+    var tab=t.getAttribute('data-tab');
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});
+    $('p-people').hidden=(tab!=='people');
+    $('p-money').hidden=(tab!=='money');
+  }
+});
+$('expJson').addEventListener('click',function(){downloadText('ledger.json',JSON.stringify(state,null,1),'application/json');});
+$('expCsv').addEventListener('click',function(){downloadText('ledger.csv',toCsv(),'text/csv;charset=utf-8');});
+$('clearAll').addEventListener('click',function(){if(confirm('حذف كل البيانات؟')){state={entries:[],money:[]};save();render();}});
+$('impFile').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);state.entries=o.entries||[];state.money=o.money||[];save();render();}catch(err){alert('ملف غير صالح');}};
+  r.readAsText(f);
+});
+render();
+
+</script>
+</body>
+</html>

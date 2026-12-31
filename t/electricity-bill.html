@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاتورة الكهرباء — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب فاتورة الكهرباء في مصر من الاستهلاك بالكيلووات ساعة: الشرائح التصاعدية حتى 650، والسعر الموحد فوقها، ومقابل خدمة العملاء.">
+<link rel="canonical" href="https://adwaty.github.io/t/electricity-bill.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="فاتورة الكهرباء — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب فاتورة الكهرباء في مصر من الاستهلاك بالكيلووات ساعة: الشرائح التصاعدية حتى 650، والسعر الموحد فوقها، ومقابل خدمة العملاء.">
+<meta property="og:url" content="https://adwaty.github.io/t/electricity-bill.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "فاتورة الكهرباء", "url": "https://adwaty.github.io/t/electricity-bill.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>فاتورة الكهرباء</h1><p>شرائح الكهرباء المنزلية والتجارية</p></div>
+<section class="panel">
+<label for="kwh">الاستهلاك الشهري (كيلووات ساعة)</label><input id="kwh" type="number" inputmode="decimal">
+<label for="type">نوع الاستخدام</label><select id="type"><option value="home">منزلي</option><option value="shop">محل تجاري</option></select>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/gas-bill.html">فاتورة الغاز</a></li><li><a href="/t/water-bill.html">فاتورة المياه</a></li><li><a href="/t/electricity-cost-calculator.html">تكلفة تشغيل جهاز</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>الاستهلاك المنزلي في مصر يُحاسب بشرائح تصاعدية حتى 650 كيلووات ساعة: أول 50 كيلووات بسعر، ثم 50 التالية بسعر أعلى، وهكذا. الاستثناء المهم: إذا تجاوز الاستهلاك 650 كيلووات ساعة في الشهر يُحاسب الشهر كله من الصفر بسعر واحد (241 قرشًا للكيلووات حتى 1000، و274 قرشًا فوق 1000)، وليس بشرائح. لذلك قفزة صغيرة فوق 650 ترفع الفاتورة كثيرًا.</p>
+<p>الأسعار بالقرش لكل كيلووات ساعة: 68 و98 و115 و173 و214 ثم 241 و274، وهي التعريفة السارية من أغسطس 2026. يُضاف مقابل خدمة العملاء الشهري: جنيه واحد لأول شريحة، ثم 2 و6 و11 و15 و25 و40 جنيهًا.</p>
+<h2>ما لا تشمله الأداة</h2>
+<p>التمغة السنوية، ورسوم النظافة، وضريبة القيمة المضافة على مقابل الخدمة، وفرق القراءات التقديرية. الفاتورة الصادرة من شركة التوزيع هي المرجع النهائي.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+var HOME=[[50,0.68],[100,0.98],[200,1.15],[350,1.73],[650,2.14],[1000,2.41],[1e9,2.74]];
+var HOMEFEE=[[50,1],[100,2],[200,6],[350,11],[650,15],[1000,25],[1e9,40]];
+var SHOP=[[100,1.62],[250,2.16],[600,2.64],[1000,2.74],[1e9,2.79]];
+var SHOPFEE=[[100,5],[250,15],[600,20],[1000,25],[1e9,40]];
+function tiered(kwh,table){
+ var left=kwh, prev=0, parts=[], cost=0;
+ for(var i=0;i<table.length&&left>0;i++){
+   var cap=table[i][0], price=table[i][1], take=Math.min(left,cap-prev);
+   if(take>0){parts.push([prev+'-'+Math.min(cap,kwh),take,price,take*price]);cost+=take*price;left-=take;}
+   prev=cap;
+ }
+ return {cost:cost,parts:parts};
+}
+function single(kwh,table){
+ var i=0;while(i<table.length-1&&kwh>table[i][0])i++;
+ return {cost:kwh*table[i][1],price:table[i][1]};
+}
+function CORE(v){
+ var kwh=parseFloat(String(v.kwh||'').replace(/,/g,''));
+ if(!isFinite(kwh)||kwh<=0)return [['الحالة','أدخل الاستهلاك بالكيلووات ساعة']];
+ var home=(v.type||'home')==='home';
+ var table=home?HOME:SHOP, fees=home?HOMEFEE:SHOPFEE;
+ var rows=[], res, parts=[];
+ if(home&&kwh>650){
+   res=single(kwh,HOME);
+   rows.push(['طريقة الحساب','سعر واحد لكل الكيلووات لأن الاستهلاك تجاوز 650']);
+   rows.push(['سعر الكيلووات',fmt(res.price,2)+' ج']);
+   parts=[['كل الاستهلاك',kwh,res.price,res.cost]];
+ } else {
+   res=tiered(kwh,table);parts=res.parts;
+   rows.push(['طريقة الحساب','تصاعدي: كل شريحة بسعرها']);
+ }
+ var tb=[];
+ for(var i=0;i<parts.length;i++){
+   tb.push([parts[i][0]+' ك.و.س',fmt(parts[i][1],0),fmt(parts[i][2],2),fmt(parts[i][3])]);
+ }
+ rows.push({t:'table',head:['الشريحة','الكمية','سعر الكيلووات','التكلفة'],rows:tb});
+ var fee=0;
+ for(var j=0;j<fees.length;j++){if(kwh<=fees[j][0]){fee=fees[j][1];break;}}
+ rows.push(['قيمة الاستهلاك',fmt(res.cost)]);
+ rows.push(['مقابل خدمة العملاء',fmt(fee)]);
+ rows.push(['الإجمالي قبل الضريبة',fmt(res.cost+fee)]);
+ rows.push({t:'note',text:'الأسعار هي تعريفة الجهاز التنظيمي السارية من أغسطس 2026 للاستخدام المنزلي. الفاتورة الفعلية قد تضيف رسوم تمغة ونظافة وضريبة قيمة مضافة وفرق قراءات، وقد تختلف باختلاف شركة التوزيع.'});
+ return rows;
+}
+var INPUTS=[["kwh", "type"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>

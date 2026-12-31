@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواقيت الصلاة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب مواقيت الصلاة لأي مدينة أو بإحداثياتك: الفجر والظهر والعصر والمغرب والعشاء بأربع طرق حساب، بدون إنترنت وبدون تسجيل.">
+<link rel="canonical" href="https://adwaty.github.io/t/prayer-times.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="مواقيت الصلاة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب مواقيت الصلاة لأي مدينة أو بإحداثياتك: الفجر والظهر والعصر والمغرب والعشاء بأربع طرق حساب، بدون إنترنت وبدون تسجيل.">
+<meta property="og:url" content="https://adwaty.github.io/t/prayer-times.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مواقيت الصلاة", "url": "https://adwaty.github.io/t/prayer-times.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>مواقيت الصلاة</h1><p>مواقيت الصلاة فلكيًا لأي مدينة</p></div>
+<section class="panel">
+<label for="city">المدينة</label><select id="city"><option value="cairo">القاهرة</option>
+<option value="giza">الجيزة</option>
+<option value="alex">الإسكندرية</option>
+<option value="damanhour">دمنهور</option>
+<option value="tanta">طنطا</option>
+<option value="mansoura">المنصورة</option>
+<option value="zagazig">الزقازيق</option>
+<option value="banha">بنها</option>
+<option value="kafrelsheikh">كفر الشيخ</option>
+<option value="damietta">دمياط</option>
+<option value="portsaid">بورسعيد</option>
+<option value="ismailia">الإسماعيلية</option>
+<option value="suez">السويس</option>
+<option value="fayoum">الفيوم</option>
+<option value="benisuef">بني سويف</option>
+<option value="minya">المنيا</option>
+<option value="asyut">أسيوط</option>
+<option value="sohag">سوهاج</option>
+<option value="qena">قنا</option>
+<option value="luxor">الأقصر</option>
+<option value="aswan">أسوان</option>
+<option value="hurghada">الغردقة</option>
+<option value="sharm">شرم الشيخ</option>
+<option value="matrouh">مرسى مطروح</option>
+<option value="makkah">مكة المكرمة</option>
+<option value="madinah">المدينة المنورة</option>
+<option value="riyadh">الرياض</option>
+<option value="jeddah">جدة</option>
+<option value="dubai">دبي</option>
+<option value="kuwait">الكويت</option>
+<option value="doha">الدوحة</option>
+<option value="manama">المنامة</option>
+<option value="muscat">مسقط</option>
+<option value="amman">عمّان</option>
+<option value="beirut">بيروت</option>
+<option value="damascus">دمشق</option>
+<option value="baghdad">بغداد</option>
+<option value="khartoum">الخرطوم</option>
+<option value="tunis">تونس</option>
+<option value="algiers">الجزائر</option>
+<option value="rabat">الرباط</option>
+<option value="istanbul">إستانبول</option>
+<option value="london">لندن</option>
+<option value="paris">باريس</option>
+<option value="berlin">برلين</option>
+<option value="newyork">نيويورك</option>
+<option value="toronto">تورونتو</option>
+<option value="sydney">سيدني</option><option value="manual">إحداثيات يدوية</option></select>
+<div class="row"><button class="btn ghost" id="geo" type="button">موقعي</button></div>
+<label for="lat">خط العرض</label><input id="lat" type="number" step="0.0001" inputmode="decimal" value="30.0444">
+<label for="lon">خط الطول</label><input id="lon" type="number" step="0.0001" inputmode="decimal" value="31.2357">
+<label for="date">التاريخ</label><input id="date" type="date">
+<label for="method">طريقة الحساب</label><select id="method"><option value="egypt">الهيئة المصرية العامة للمساحة</option><option value="makkah">أم القرى</option><option value="mwl">رابطة العالم الإسلامي</option><option value="isna">الجمعية الإسلامية لأمريكا الشمالية</option></select>
+<label for="asr">مذهب العصر</label><select id="asr"><option value="1">الجمهور (شافعي ومالكي وحنبلي)</option><option value="2">الحنفي</option></select>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/qibla-direction.html">اتجاه القبلة</a></li><li><a href="/t/hijri-converter.html">محول التاريخ الهجري</a></li><li><a href="/t/ramadan-countdown.html">العد التنازلي لرمضان</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>تحسب الأداة مواقع الشمس لليوم المختار من خط العرض وخط الطول، ثم تحوّل زوايا الشمس إلى أوقات: الفجر عند الزاوية التي تعتمدها الطريقة المختارة، والشروق والغروب عند انخفاض 0.833 درجة (انكسار الضوء وقطر الشمس)، والظهر عند زوال الشمس، والعصر عند ظل يساوي مثل الشيء عند الجمهور أو مثليه عند الحنفية، والعشاء عند زاويته أو بعد المغرب بدقائق في أم القرى.</p>
+<p>طرق الحساب الأربع: الهيئة المصرية العامة للمساحة (الفجر 19.5 درجة، العشاء 17.5)، أم القرى (18.5 درجة، والعشاء بعد المغرب 90 دقيقة)، رابطة العالم الإسلامي (18 و17)، والجمعية الإسلامية لأمريكا الشمالية (15 و15). فروق الزوايا هي سبب اختلاف التقاويم بين المساجد.</p>
+<h2>الوقت والتوقيت</h2>
+<p>يُعرض الوقت بتوقيت المدينة المختارة مع مراعاة التوقيت الصيفي، لا بتوقيت جهازك، إلا إذا اخترت إحداثيات يدوية فيُستخدم توقيت جهازك. زر «موقعي» يقرأ إحداثياتك من المتصفح، ولا يرسلها إلى أي جهة.</p>
+<p>في خطوط العرض العالية قد لا تنزل الشمس تحت الزاوية المطلوبة في الصيف، فتستخدم الأداة قاعدة أسباع الليل بدلًا من الزاوية.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+var CITY={"cairo": {"lat": 30.0444, "lon": 31.2357, "tz": "Africa/Cairo"}, "giza": {"lat": 30.0131, "lon": 31.2089, "tz": "Africa/Cairo"}, "alex": {"lat": 31.2001, "lon": 29.9187, "tz": "Africa/Cairo"}, "damanhour": {"lat": 31.0341, "lon": 30.4682, "tz": "Africa/Cairo"}, "tanta": {"lat": 30.7865, "lon": 31.0004, "tz": "Africa/Cairo"}, "mansoura": {"lat": 31.0409, "lon": 31.3785, "tz": "Africa/Cairo"}, "zagazig": {"lat": 30.5877, "lon": 31.502, "tz": "Africa/Cairo"}, "banha": {"lat": 30.466, "lon": 31.1848, "tz": "Africa/Cairo"}, "kafrelsheikh": {"lat": 31.1107, "lon": 30.9388, "tz": "Africa/Cairo"}, "damietta": {"lat": 31.4165, "lon": 31.8133, "tz": "Africa/Cairo"}, "portsaid": {"lat": 31.2653, "lon": 32.3019, "tz": "Africa/Cairo"}, "ismailia": {"lat": 30.5965, "lon": 32.2715, "tz": "Africa/Cairo"}, "suez": {"lat": 29.9668, "lon": 32.5498, "tz": "Africa/Cairo"}, "fayoum": {"lat": 29.3084, "lon": 30.8428, "tz": "Africa/Cairo"}, "benisuef": {"lat": 29.0661, "lon": 31.0994, "tz": "Africa/Cairo"}, "minya": {"lat": 28.1099, "lon": 30.7503, "tz": "Africa/Cairo"}, "asyut": {"lat": 27.1809, "lon": 31.1837, "tz": "Africa/Cairo"}, "sohag": {"lat": 26.5591, "lon": 31.6957, "tz": "Africa/Cairo"}, "qena": {"lat": 26.1551, "lon": 32.716, "tz": "Africa/Cairo"}, "luxor": {"lat": 25.6872, "lon": 32.6396, "tz": "Africa/Cairo"}, "aswan": {"lat": 24.0889, "lon": 32.8998, "tz": "Africa/Cairo"}, "hurghada": {"lat": 27.2579, "lon": 33.8116, "tz": "Africa/Cairo"}, "sharm": {"lat": 27.9158, "lon": 34.33, "tz": "Africa/Cairo"}, "matrouh": {"lat": 31.3543, "lon": 27.2373, "tz": "Africa/Cairo"}, "makkah": {"lat": 21.4225, "lon": 39.8262, "tz": "Asia/Riyadh"}, "madinah": {"lat": 24.4672, "lon": 39.6111, "tz": "Asia/Riyadh"}, "riyadh": {"lat": 24.7136, "lon": 46.6753, "tz": "Asia/Riyadh"}, "jeddah": {"lat": 21.4858, "lon": 39.1925, "tz": "Asia/Riyadh"}, "dubai": {"lat": 25.2048, "lon": 55.2708, "tz": "Asia/Dubai"}, "kuwait": {"lat": 29.3759, "lon": 47.9774, "tz": "Asia/Kuwait"}, "doha": {"lat": 25.2854, "lon": 51.531, "tz": "Asia/Qatar"}, "manama": {"lat": 26.2285, "lon": 50.586, "tz": "Asia/Bahrain"}, "muscat": {"lat": 23.588, "lon": 58.3829, "tz": "Asia/Muscat"}, "amman": {"lat": 31.9454, "lon": 35.9284, "tz": "Asia/Amman"}, "beirut": {"lat": 33.8938, "lon": 35.5018, "tz": "Asia/Beirut"}, "damascus": {"lat": 33.5138, "lon": 36.2765, "tz": "Asia/Damascus"}, "baghdad": {"lat": 33.3152, "lon": 44.3661, "tz": "Asia/Baghdad"}, "khartoum": {"lat": 15.5007, "lon": 32.5599, "tz": "Africa/Khartoum"}, "tunis": {"lat": 36.8065, "lon": 10.1815, "tz": "Africa/Tunis"}, "algiers": {"lat": 36.7538, "lon": 3.0588, "tz": "Africa/Algiers"}, "rabat": {"lat": 34.0209, "lon": -6.8416, "tz": "Africa/Casablanca"}, "istanbul": {"lat": 41.0082, "lon": 28.9784, "tz": "Europe/Istanbul"}, "london": {"lat": 51.5074, "lon": -0.1278, "tz": "Europe/London"}, "paris": {"lat": 48.8566, "lon": 2.3522, "tz": "Europe/Paris"}, "berlin": {"lat": 52.52, "lon": 13.405, "tz": "Europe/Berlin"}, "newyork": {"lat": 40.7128, "lon": -74.006, "tz": "America/New_York"}, "toronto": {"lat": 43.6532, "lon": -79.3832, "tz": "America/Toronto"}, "sydney": {"lat": -33.8688, "lon": 151.2093, "tz": "Australia/Sydney"}};
+var METHODS={egypt:{fajr:19.5,isha:17.5},makkah:{fajr:18.5,ishaMin:90},mwl:{fajr:18,isha:17},isna:{fajr:15,isha:15}};
+function jdOf(y,m,d){if(m<=2){y-=1;m+=12;}var a=Math.floor(y/100),b=2-a+Math.floor(a/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+b-1524.5;}
+function sunPos(jd){var D=jd-2451545.0;var g=(357.529+0.98560028*D)%360;var q=(280.459+0.98564736*D)%360;
+ var L=(q+1.915*Math.sin(g*Math.PI/180)+0.020*Math.sin(2*g*Math.PI/180))%360;
+ var e=(23.439-0.00000036*D)*Math.PI/180;
+ var RA=Math.atan2(Math.cos(e)*Math.sin(L*Math.PI/180),Math.cos(L*Math.PI/180))*180/Math.PI/15; RA=((RA%24)+24)%24;
+ var decl=Math.asin(Math.sin(e)*Math.sin(L*Math.PI/180))*180/Math.PI;
+ var eqt=q/15-RA; if(eqt>12)eqt-=24; if(eqt<-12)eqt+=24;
+ return {decl:decl,eqt:eqt};}
+function tzOffset(tz,ms){try{
+ var dtf=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ var p={}; dtf.formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});
+ var asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+(p.hour==='24'?0:p.hour),+p.minute,+p.second);
+ return (asUTC-ms)/3600000;}catch(e){return -new Date(ms).getTimezoneOffset()/60;}}
+function dayTimes(lat,lng,y,m,d,method,asrSchool,tzH){
+ var jd=jdOf(y,m,d)-lng/(15*24); var sp=sunPos(jd);
+ var latr=lat*Math.PI/180, dr=sp.decl*Math.PI/180;
+ function hourAngle(altDeg){var c=(Math.sin(altDeg*Math.PI/180)-Math.sin(latr)*Math.sin(dr))/(Math.cos(latr)*Math.cos(dr)); if(c>1||c<-1)return null; return Math.acos(c)*180/Math.PI/15;}
+ var noon=12+tzH-lng/15-sp.eqt;
+ var rise=hourAngle(-0.833), set=hourAngle(-0.833);
+ var P=METHODS[method]||METHODS.egypt;
+ var fajrH=hourAngle(-P.fajr);
+ var ishaH=(P.ishaMin?null:hourAngle(-P.isha));
+ var asrAlt=Math.atan(1/(asrSchool+Math.tan(Math.abs(lat-sp.decl)*Math.PI/180)))*180/Math.PI;
+ var asrH=hourAngle(asrAlt);
+ // high latitude fallback: sevenths of the night
+ var nightLen=24-(rise+set);
+ if(fajrH===null)fajrH=rise+nightLen/7;
+ if(ishaH===null)ishaH=set+nightLen/7;
+ var ishaClock=(P.ishaMin?(noon+set+P.ishaMin/60):(noon+ishaH));
+ return {fajr:noon-fajrH,sunrise:noon-rise,dhuhr:noon,asr:noon+asrH,maghrib:noon+set,isha:ishaClock};
+}
+function hhmm(x){if(x===null||isNaN(x))return '—';x=((x%24)+24)%24;var h=Math.floor(x),mi=Math.round((x-h)*60);if(mi===60){h=(h+1)%24;mi=0;}return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;}
+function CORE(v){
+ var cityKey=v.city||'cairo'; var city=CITY[cityKey];
+ var lat=parseFloat(v.lat), lon=parseFloat(v.lon);
+ if(city&&cityKey!=='manual'){lat=city.lat;lon=city.lon;}
+ if(!isFinite(lat)||!isFinite(lon))return [['الحالة','أدخل خط العرض وخط الطول']];
+ var ds=(v.date||'').split('-'); if(ds.length!==3)return [['الحالة','اختر التاريخ']];
+ var y=+ds[0],mo=+ds[1],da=+ds[2];
+ var tzName=(city&&cityKey!=='manual')?city.tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Cairo');
+ var noonUTC=Date.UTC(y,mo-1,da,12,0,0);
+ var tzH=tzOffset(tzName,noonUTC);
+ var method=v.method||'egypt', school=parseFloat(v.asr)||1;
+ var t=dayTimes(lat,lon,y,mo,da,method,school,tzH);
+ var now=v.now?new Date(v.now):new Date();
+ var names=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+ var rows=[];
+ for(var i=0;i<names.length;i++)rows.push([names[i][1],hhmm(t[names[i][0]])]);
+ // next prayer
+ var seq=['fajr','dhuhr','asr','maghrib','isha'];
+ var baseUTC=Date.UTC(y,mo-1,da,0,0,0)-tzH*3600000;
+ var cur=now.getTime(), next=null;
+ for(var j=0;j<seq.length;j++){var at=baseUTC+t[seq[j]]*3600000; if(at>cur){next={k:seq[j],at:at};break;}}
+ var label={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+ var nowLocal=new Date(now.getTime()+tzH*3600000);
+ var isToday=(nowLocal.getUTCFullYear()===y&&nowLocal.getUTCMonth()+1===mo&&nowLocal.getUTCDate()===da);
+ if(!isToday){next=null;rows.push(['الصلاة القادمة','—']);}
+ else if(next){
+   var diff=Math.round((next.at-cur)/60000), h=Math.floor(diff/60), mi=diff%60;
+   rows.push(['الصلاة القادمة',label[next.k]+' بعد '+(h>0?h+' س و ':'')+mi+' د']);
+ } else if(isToday){
+   var tomorrow=dayTimes(lat,lon,y,mo,da+1,method,school,tzH);
+   var at2=baseUTC+86400000+tomorrow.fajr*3600000;
+   var diff2=Math.round((at2-cur)/60000);
+   rows.push(['الصلاة القادمة','الفجر بعد '+Math.floor(diff2/60)+' س و '+(diff2%60)+' د']);
+ }
+ // 7 day table
+ var th=['التاريخ','الفجر','الشروق','الظهر','العصر','المغرب','العشاء'], tr=[];
+ for(var k=0;k<7;k++){
+   var dt=new Date(Date.UTC(y,mo-1,da+k));
+   var yy=dt.getUTCFullYear(),mm=dt.getUTCMonth()+1,dd=dt.getUTCDate();
+   var tzK=tzOffset(tzName,Date.UTC(yy,mm-1,dd,12));
+   var tk=dayTimes(lat,lon,yy,mm,dd,method,school,tzK);
+   tr.push([dd+'/'+mm,hhmm(tk.fajr),hhmm(tk.sunrise),hhmm(tk.dhuhr),hhmm(tk.asr),hhmm(tk.maghrib),hhmm(tk.isha)]);
+ }
+ rows.push({t:'table',head:th,rows:tr});
+ rows.push({t:'note',text:'الحساب فلكي بالطريقة المختارة. تختلف التقاويم المحلية بدقيقة أو دقيقتين، فاتبع تقويم مسجدك عند الاختلاف.'});
+ return rows;
+}
+var INPUTS=[["city", "lat", "lon", "date", "method", "asr"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+
+(function(){
+  var sel=$('city');
+  function fill(){
+    var c=CITY[sel.value];
+    if(c&&sel.value!=='manual'){$('lat').value=c.lat;$('lon').value=c.lon;}
+  }
+  sel.addEventListener('change',fill);
+  var g=$('geo');
+  if(g)g.addEventListener('click',function(){
+    if(!navigator.geolocation)return;
+    navigator.geolocation.getCurrentPosition(function(p){
+      sel.value='manual';$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4);go();
+    });
+  });
+  var d=$('date');
+  if(d&&!d.value){var n=new Date();d.value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
+  fill();go();
+})();
+__init();
+</script>
+</body>
+</html>

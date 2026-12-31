@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اتجاه القبلة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب اتجاه القبلة بالدرجات من الشمال الحقيقي والمسافة إلى الكعبة لأي مدينة أو إحداثيات، بدون إنترنت.">
+<link rel="canonical" href="https://adwaty.github.io/t/qibla-direction.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="اتجاه القبلة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب اتجاه القبلة بالدرجات من الشمال الحقيقي والمسافة إلى الكعبة لأي مدينة أو إحداثيات، بدون إنترنت.">
+<meta property="og:url" content="https://adwaty.github.io/t/qibla-direction.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "اتجاه القبلة", "url": "https://adwaty.github.io/t/qibla-direction.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>اتجاه القبلة</h1><p>زاوية القبلة والمسافة إلى الكعبة</p></div>
+<section class="panel">
+<label for="city">المدينة</label><select id="city"><option value="cairo">القاهرة</option>
+<option value="giza">الجيزة</option>
+<option value="alex">الإسكندرية</option>
+<option value="damanhour">دمنهور</option>
+<option value="tanta">طنطا</option>
+<option value="mansoura">المنصورة</option>
+<option value="zagazig">الزقازيق</option>
+<option value="banha">بنها</option>
+<option value="kafrelsheikh">كفر الشيخ</option>
+<option value="damietta">دمياط</option>
+<option value="portsaid">بورسعيد</option>
+<option value="ismailia">الإسماعيلية</option>
+<option value="suez">السويس</option>
+<option value="fayoum">الفيوم</option>
+<option value="benisuef">بني سويف</option>
+<option value="minya">المنيا</option>
+<option value="asyut">أسيوط</option>
+<option value="sohag">سوهاج</option>
+<option value="qena">قنا</option>
+<option value="luxor">الأقصر</option>
+<option value="aswan">أسوان</option>
+<option value="hurghada">الغردقة</option>
+<option value="sharm">شرم الشيخ</option>
+<option value="matrouh">مرسى مطروح</option>
+<option value="makkah">مكة المكرمة</option>
+<option value="madinah">المدينة المنورة</option>
+<option value="riyadh">الرياض</option>
+<option value="jeddah">جدة</option>
+<option value="dubai">دبي</option>
+<option value="kuwait">الكويت</option>
+<option value="doha">الدوحة</option>
+<option value="manama">المنامة</option>
+<option value="muscat">مسقط</option>
+<option value="amman">عمّان</option>
+<option value="beirut">بيروت</option>
+<option value="damascus">دمشق</option>
+<option value="baghdad">بغداد</option>
+<option value="khartoum">الخرطوم</option>
+<option value="tunis">تونس</option>
+<option value="algiers">الجزائر</option>
+<option value="rabat">الرباط</option>
+<option value="istanbul">إستانبول</option>
+<option value="london">لندن</option>
+<option value="paris">باريس</option>
+<option value="berlin">برلين</option>
+<option value="newyork">نيويورك</option>
+<option value="toronto">تورونتو</option>
+<option value="sydney">سيدني</option><option value="manual">إحداثيات يدوية</option></select>
+<div class="row"><button class="btn ghost" id="geo" type="button">موقعي</button></div>
+<label for="lat">خط العرض</label><input id="lat" type="number" step="0.0001" inputmode="decimal" value="30.0444">
+<label for="lon">خط الطول</label><input id="lon" type="number" step="0.0001" inputmode="decimal" value="31.2357">
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/prayer-times.html">مواقيت الصلاة</a></li><li><a href="/t/hijri-converter.html">محول التاريخ الهجري</a></li><li><a href="/t/world-clock.html">الساعة العالمية</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>القبلة هي اتجاه الدائرة العظمى من موقعك إلى الكعبة، أي أقصر مسار على سطح الأرض. تُحسب الزاوية بقانون الاتجاه الابتدائي بين نقطتين على كرة: فرق الطول بين موقعك وخط طول الكعبة (39.8252 درجة شرقًا) وخط العرضين. النتيجة درجة من الشمال الحقيقي باتجاه عقارب الساعة.</p>
+<p>في القاهرة تكون الزاوية نحو 136 درجة، أي الجنوب الشرقي. في مدن شمال أوروبا تزيد الزاوية كثيرًا لأن الدائرة العظمى تنحني غربًا، وفي جنوب شرق آسيا تنعكس الجهة.</p>
+<h2>الشمال الحقيقي</h2>
+<p>الزاوية محسوبة من الشمال الحقيقي (الجغرافي) لا المغناطيسي. الفرق بينهما في مصر نحو 3 إلى 5 درجات، وهو فارغ لا يستهان به على مسافة بعيدة. إن استخدمت بوصلة مغناطيسية فاضبط الانحراف المغناطيسي لموقعك.</p>
+<p>المسافة المعروضة هي طول القوس على سطح الأرض بمتوسط نصف قطر 6371 كم، لا مسافة الطيران الفعلية.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+var CITY={"cairo": {"lat": 30.0444, "lon": 31.2357, "tz": "Africa/Cairo"}, "giza": {"lat": 30.0131, "lon": 31.2089, "tz": "Africa/Cairo"}, "alex": {"lat": 31.2001, "lon": 29.9187, "tz": "Africa/Cairo"}, "damanhour": {"lat": 31.0341, "lon": 30.4682, "tz": "Africa/Cairo"}, "tanta": {"lat": 30.7865, "lon": 31.0004, "tz": "Africa/Cairo"}, "mansoura": {"lat": 31.0409, "lon": 31.3785, "tz": "Africa/Cairo"}, "zagazig": {"lat": 30.5877, "lon": 31.502, "tz": "Africa/Cairo"}, "banha": {"lat": 30.466, "lon": 31.1848, "tz": "Africa/Cairo"}, "kafrelsheikh": {"lat": 31.1107, "lon": 30.9388, "tz": "Africa/Cairo"}, "damietta": {"lat": 31.4165, "lon": 31.8133, "tz": "Africa/Cairo"}, "portsaid": {"lat": 31.2653, "lon": 32.3019, "tz": "Africa/Cairo"}, "ismailia": {"lat": 30.5965, "lon": 32.2715, "tz": "Africa/Cairo"}, "suez": {"lat": 29.9668, "lon": 32.5498, "tz": "Africa/Cairo"}, "fayoum": {"lat": 29.3084, "lon": 30.8428, "tz": "Africa/Cairo"}, "benisuef": {"lat": 29.0661, "lon": 31.0994, "tz": "Africa/Cairo"}, "minya": {"lat": 28.1099, "lon": 30.7503, "tz": "Africa/Cairo"}, "asyut": {"lat": 27.1809, "lon": 31.1837, "tz": "Africa/Cairo"}, "sohag": {"lat": 26.5591, "lon": 31.6957, "tz": "Africa/Cairo"}, "qena": {"lat": 26.1551, "lon": 32.716, "tz": "Africa/Cairo"}, "luxor": {"lat": 25.6872, "lon": 32.6396, "tz": "Africa/Cairo"}, "aswan": {"lat": 24.0889, "lon": 32.8998, "tz": "Africa/Cairo"}, "hurghada": {"lat": 27.2579, "lon": 33.8116, "tz": "Africa/Cairo"}, "sharm": {"lat": 27.9158, "lon": 34.33, "tz": "Africa/Cairo"}, "matrouh": {"lat": 31.3543, "lon": 27.2373, "tz": "Africa/Cairo"}, "makkah": {"lat": 21.4225, "lon": 39.8262, "tz": "Asia/Riyadh"}, "madinah": {"lat": 24.4672, "lon": 39.6111, "tz": "Asia/Riyadh"}, "riyadh": {"lat": 24.7136, "lon": 46.6753, "tz": "Asia/Riyadh"}, "jeddah": {"lat": 21.4858, "lon": 39.1925, "tz": "Asia/Riyadh"}, "dubai": {"lat": 25.2048, "lon": 55.2708, "tz": "Asia/Dubai"}, "kuwait": {"lat": 29.3759, "lon": 47.9774, "tz": "Asia/Kuwait"}, "doha": {"lat": 25.2854, "lon": 51.531, "tz": "Asia/Qatar"}, "manama": {"lat": 26.2285, "lon": 50.586, "tz": "Asia/Bahrain"}, "muscat": {"lat": 23.588, "lon": 58.3829, "tz": "Asia/Muscat"}, "amman": {"lat": 31.9454, "lon": 35.9284, "tz": "Asia/Amman"}, "beirut": {"lat": 33.8938, "lon": 35.5018, "tz": "Asia/Beirut"}, "damascus": {"lat": 33.5138, "lon": 36.2765, "tz": "Asia/Damascus"}, "baghdad": {"lat": 33.3152, "lon": 44.3661, "tz": "Asia/Baghdad"}, "khartoum": {"lat": 15.5007, "lon": 32.5599, "tz": "Africa/Khartoum"}, "tunis": {"lat": 36.8065, "lon": 10.1815, "tz": "Africa/Tunis"}, "algiers": {"lat": 36.7538, "lon": 3.0588, "tz": "Africa/Algiers"}, "rabat": {"lat": 34.0209, "lon": -6.8416, "tz": "Africa/Casablanca"}, "istanbul": {"lat": 41.0082, "lon": 28.9784, "tz": "Europe/Istanbul"}, "london": {"lat": 51.5074, "lon": -0.1278, "tz": "Europe/London"}, "paris": {"lat": 48.8566, "lon": 2.3522, "tz": "Europe/Paris"}, "berlin": {"lat": 52.52, "lon": 13.405, "tz": "Europe/Berlin"}, "newyork": {"lat": 40.7128, "lon": -74.006, "tz": "America/New_York"}, "toronto": {"lat": 43.6532, "lon": -79.3832, "tz": "America/Toronto"}, "sydney": {"lat": -33.8688, "lon": 151.2093, "tz": "Australia/Sydney"}};
+var KAABA={lat:21.4224779,lon:39.8251832};
+function rad(x){return x*Math.PI/180;}
+function deg(x){return x*180/Math.PI;}
+function bearing(lat,lon){
+ var dLon=rad(KAABA.lon-lon), la1=rad(lat), la2=rad(KAABA.lat);
+ var y=Math.sin(dLon)*Math.cos(la2);
+ var x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dLon);
+ return (deg(Math.atan2(y,x))+360)%360;
+}
+function distance(lat,lon){
+ var R=6371.0088, dLat=rad(KAABA.lat-lat), dLon=rad(KAABA.lon-lon);
+ var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat))*Math.cos(rad(KAABA.lat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+ return 2*R*Math.asin(Math.sqrt(a));
+}
+function compass(b){
+ var names=['الشمال','شمال شرق','الشرق','جنوب شرق','الجنوب','جنوب غرب','الغرب','شمال غرب'];
+ return names[Math.round(b/45)%8];
+}
+function CORE(v){
+ var key=v.city||'cairo', c=CITY[key];
+ var lat=parseFloat(v.lat), lon=parseFloat(v.lon);
+ if(c&&key!=='manual'){lat=c.lat;lon=c.lon;}
+ if(!isFinite(lat)||!isFinite(lon))return [['الحالة','أدخل خط العرض وخط الطول']];
+ if(Math.abs(lat)>90||Math.abs(lon)>180)return [['الحالة','إحداثيات خارج النطاق']];
+ var b=bearing(lat,lon), d=distance(lat,lon);
+ var rows=[];
+ rows.push(['اتجاه القبلة من الشمال',fmt(b,1)+'°']);
+ rows.push(['الاتجاه التقريبي',compass(b)]);
+ rows.push(['المسافة إلى الكعبة',fmt(Math.round(d),0)+' كم']);
+ rows.push(['إحداثياتك',fmt(lat,4)+' , '+fmt(lon,4)]);
+ rows.push({t:'note',text:'قِس الزاوية من الشمال الحقيقي (لا من شمال البوصلة المغناطيسية)، أو استخدم تطبيق قبلة يعتمد على حساس الهاتف.'});
+ return rows;
+}
+var INPUTS=[["city", "lat", "lon"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+
+(function(){
+  var sel=$('city');
+  function fill(){var c=CITY[sel.value];if(c&&sel.value!=='manual'){$('lat').value=c.lat;$('lon').value=c.lon;}}
+  sel.addEventListener('change',fill);
+  var g=$('geo');
+  if(g)g.addEventListener('click',function(){
+    if(!navigator.geolocation)return;
+    navigator.geolocation.getCurrentPosition(function(p){sel.value='manual';$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4);go();});
+  });
+  fill();go();
+})();
+__init();
+</script>
+</body>
+</html>

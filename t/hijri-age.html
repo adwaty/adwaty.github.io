@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة العمر الهجري — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب عمرك بالتقويم الهجري بالسنوات والأشهر والأيام، مع تاريخ ميلادك الهجري وعيد ميلادك الهجري القادم بالتاريخ الميلادي.">
+<link rel="canonical" href="https://adwaty.github.io/t/hijri-age.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حاسبة العمر الهجري — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب عمرك بالتقويم الهجري بالسنوات والأشهر والأيام، مع تاريخ ميلادك الهجري وعيد ميلادك الهجري القادم بالتاريخ الميلادي.">
+<meta property="og:url" content="https://adwaty.github.io/t/hijri-age.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة العمر الهجري", "url": "https://adwaty.github.io/t/hijri-age.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حاسبة العمر الهجري</h1><p>عمرك بالهجري والميلادي</p></div>
+<section class="panel">
+<label for="bdate">تاريخ الميلاد (ميلادي)</label><input id="bdate" type="date" value="2000-08-19">
+<label for="adj">تعديل الأيام</label><select id="adj"><option value="0">بدون تعديل</option><option value="1">+1 يوم</option><option value="2">+2 يوم</option><option value="-1">−1 يوم</option><option value="-2">−2 يوم</option></select>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/hijri-converter.html">محول التاريخ الهجري</a></li><li><a href="/t/age-calculator.html">حاسبة العمر</a></li><li><a href="/t/ramadan-countdown.html">العد التنازلي لرمضان</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف يعمل</h2>
+<p>يُحوَّل تاريخ الميلاد واليوم إلى التقويم الهجري الحسابي، ثم يُطرح التاريخان: السنوات والسنوات، والأشهر والأشهر، والأيام والأيام، مع استعارة شهر كامل عند الحاجة. وطول الشهر الهجري المستعار 29 أو 30 يومًا بحسب موقعه في التقويم، لا 30 أو 31 كما في الميلادي.</p>
+<p>يُعرض العمر بالميلادي أيضًا بجانب الهجري، والفرق بينهما طبيعي: السنة الهجرية أقصر بنحو 11 يومًا، فيزيد العمر الهجري على الميلادي بنحو سنة كل 33 سنة.</p>
+<h2>عيد الميلاد الهجري</h2>
+<p>يُحسب التاريخ الهجري نفسه في السنة القادمة ويُحوَّل إلى الميلادي، فتعرف متى يوافق عيد ميلادك الهجري في التقويم الميلادي.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+var HMONTH=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var WDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function gregToJDN(y,m,d){var a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;
+ return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;}
+function jdnToGreg(j){
+ var a=j+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),
+ e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);
+ var day=e-Math.floor((153*m+2)/5)+1,month=m+3-12*Math.floor(m/10),year=100*b+d-4800+Math.floor(m/10);
+ return [year,month,day];}
+function jdnToHijri(j){
+ var l=j-1948440+10632,n=Math.floor((l-1)/10631);l=l-10631*n+354;
+ var jj=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);
+ l=l-Math.floor((30-jj)/15)*Math.floor((17719*jj)/50)-Math.floor(jj/16)*Math.floor((15238*jj)/43)+29;
+ var m=Math.floor((24*l)/709),d=l-Math.floor((709*m)/24),y=30*n+jj-30;
+ return [y,m,d];}
+function hijriToJDN(y,m,d){
+ var lo=gregToJDN(600,1,1), hi=gregToJDN(2200,12,31);
+ while(lo<hi){var mid=Math.floor((lo+hi)/2);var h=jdnToHijri(mid);
+   if(h[0]>y||(h[0]===y&&h[1]>=m))hi=mid;else lo=mid+1;}
+ return lo+(d-1);}
+function gToH(y,m,d,adj){var h=jdnToHijri(gregToJDN(y,m,d)+(adj||0));return {y:h[0],m:h[1],d:h[2]};}
+function hToG(y,m,d,adj){return jdnToGreg(hijriToJDN(y,m,d)-(adj||0));}
+function weekdayOf(y,m,d){return WDAYS[(gregToJDN(y,m,d)+1)%7];}
+function isoOf(y,m,d){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}
+function hijriText(h){return h.d+' '+HMONTH[h.m-1]+' '+h.y+' هـ';}
+function gregText(g){return g[2]+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][g[1]-1]+' '+g[0];}
+function todayParts(){var n=new Date();return [n.getFullYear(),n.getMonth()+1,n.getDate()];}
+
+function CORE(v){
+ var ds=(v.bdate||'').split('-');
+ if(ds.length!==3)return [['الحالة','اختر تاريخ الميلاد']];
+ var by=+ds[0],bm=+ds[1],bd=+ds[2];
+ var adj=parseInt(v.adj||'0',10)||0;
+ var t=todayParts();
+ var bj=gregToJDN(by,bm,bd), tj=gregToJDN(t[0],t[1],t[2]);
+ if(bj>tj)return [['الحالة','تاريخ الميلاد بعد اليوم']];
+ var bh=jdnToHijri(bj+adj), th=jdnToHijri(tj+adj);
+ var y=th[0]-bh[0], m=th[1]-bh[1], d=th[2]-bh[2];
+ while(d<0){ m--; var pm=th[1]-1; var py=th[0]; if(pm<1){pm=12;py--;}
+   var len=hijriToJDN(py,pm+1>12?1:pm+1,pm+1>12?1:1)-(pm+1>12?hijriToJDN(py+1,1,1):hijriToJDN(py,pm+1,1));
+   if(pm+1>12)len=hijriToJDN(py+1,1,1)-hijriToJDN(py,12,1);
+   d+=len; }
+ if(m<0){ m+=12; y--; }
+ var gy=t[0]-by, gm=t[1]-bm, gd=t[2]-bd;
+ if(gd<0){ gm--; var dim=new Date(t[0],t[1]-1,0).getDate(); gd+=dim; }
+ if(gm<0){ gm+=12; gy--; }
+ var totalDays=tj-bj;
+ // next hijri birthday
+ var nb=null, ny=th[0];
+ if(th[1]>bh[1]||(th[1]===bh[1]&&th[2]>bh[2]))ny=th[0]+1;
+ var g2=hToG(ny,bh[1],bh[2],adj);
+ var g2j=gregToJDN(g2[0],g2[1],g2[2]);
+ var rows=[];
+ rows.push(['العمر بالهجري',y+' سنة و'+m+' شهرًا و'+d+' يومًا']);
+ rows.push(['العمر بالميلادي',gy+' سنة و'+gm+' شهرًا و'+gd+' يومًا']);
+ rows.push(['إجمالي الأيام',fmt(totalDays,0)+' يومًا']);
+ rows.push(['تاريخ الميلاد الهجري',hijriText({y:bh[0],m:bh[1],d:bh[2]})]);
+ rows.push(['عيد الميلاد الهجري القادم',gregText(g2)]);
+ rows.push(['باقي على عيد ميلادك الهجري',fmt(g2j-tj,0)+' يومًا']);
+ return rows;
+}
+var INPUTS=[["bdate", "adj"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>
