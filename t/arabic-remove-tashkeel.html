@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حذف التشكيل من النص العربي — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احذف التشكيل والتطويل والعلامات القرآنية من أي نص عربي في المتصفح، مع عدّ الحروف قبل وبعد.">
+<link rel="canonical" href="https://adwaty.github.io/t/arabic-remove-tashkeel.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حذف التشكيل من النص العربي — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احذف التشكيل والتطويل والعلامات القرآنية من أي نص عربي في المتصفح، مع عدّ الحروف قبل وبعد.">
+<meta property="og:url" content="https://adwaty.github.io/t/arabic-remove-tashkeel.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حذف التشكيل من النص العربي", "url": "https://adwaty.github.io/t/arabic-remove-tashkeel.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حذف التشكيل من النص العربي</h1><p>نص عربي بلا حركات</p></div>
+<section class="panel">
+<label for="in">النص</label><textarea id="in" rows="6"></textarea>
+<label for="opt">ما يُحذف</label><select id="opt"><option value="all">التشكيل والتطويل والعلامات</option><option value="harakat">التشكيل فقط</option><option value="tatweel">التطويل فقط</option></select>
+<div class="row"><button class="btn" id="run" type="button">حوّل</button><button class="btn ghost" type="button" id="copy">نسخ</button><button class="btn ghost" type="button" id="dl">تنزيل</button></div>
+<label for="out">النتيجة</label><textarea id="out" rows="6" readonly></textarea>
+<div id="stats"></div>
+</section>
+<ul class="rel">{rel}</ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose">{prose}</div></details><footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n){return Number(n).toLocaleString('en-US');};
+
+var HARAKAT=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+var TATWEEL=/\u0640/g;
+function transform(t){
+ var o=$('opt')?$('opt').value:'all';
+ if(o==='harakat')return t.replace(HARAKAT,'');
+ if(o==='tatweel')return t.replace(TATWEEL,'');
+ return t.replace(HARAKAT,'').replace(TATWEEL,'');
+}
+function stats(a,b){
+ var words=a.trim()?a.trim().split(/\s+/).length:0;
+ return '<div class="note">حروف قبل: '+fmt(a.length)+' · بعد: '+fmt(b.length)+' · كلمات: '+fmt(words)+'</div>';
+}
+
+function go(){try{$('out').value=transform($('in').value);}catch(e){$('out').value='';}
+  var st=$('stats'); if(st&&typeof stats==='function')st.innerHTML=stats($('in').value,$('out').value);}
+$('run').addEventListener('click',go);
+$('in').addEventListener('input',go);
+['dir','mode','opt'].forEach(function(id){var e=$(id);if(e){e.addEventListener('change',go);}});
+$('copy').addEventListener('click',function(){copyText($('out').value,this);});
+$('dl').addEventListener('click',function(){downloadText('adwaty.txt',$('out').value,'text/plain;charset=utf-8');});
+go();
+
+</script>
+</body>
+</html>

@@ -311,3 +311,13 @@ footer a{color:var(--muted);text-decoration:underline}
 @media (prefers-reduced-motion:no-preference){.chips{scroll-behavior:smooth}}
 
 .grid--pad{margin-top:var(--s5)}
+
+/* new tools helpers */
+.lbl-head{display:block;margin-top:14px;font-weight:700;color:var(--ink)}
+.grow{flex:1}
+.tasbih-num{font-size:44px;display:block;text-align:center}
+.ta-center{text-align:center}
+.dim{opacity:.5}
+.verse-text{font-size:19px;line-height:2.1}
+.adhkar-item{margin-top:10px}
+.adhkar-text{line-height:1.9}

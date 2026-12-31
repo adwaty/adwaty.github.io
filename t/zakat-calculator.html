@@ -81,7 +81,7 @@ var render=function(o,rows){
     } else if(r&&r.t==='html'){
       h+='<div>'+r.html+'</div>';
     } else if(r&&r.t==='head'){
-      h+='<div class="lbl" style="margin-top:14px;font-weight:700;color:var(--ink)">'+esc(r.text)+'</div>';
+      h+='<div class="lbl lbl-head">'+esc(r.text)+'</div>';
     } else if(r){
       var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
       h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';

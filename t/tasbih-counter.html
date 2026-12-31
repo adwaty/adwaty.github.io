@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عداد التسبيح — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="عداد تسبيح إلكتروني يعمل بلا إنترنت: اضغط لتسبّح، أهداف 33 و34 و100، ويُحفظ العدد في متصفحك.">
+<link rel="canonical" href="https://adwaty.github.io/t/tasbih-counter.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="عداد التسبيح — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="عداد تسبيح إلكتروني يعمل بلا إنترنت: اضغط لتسبّح، أهداف 33 و34 و100، ويُحفظ العدد في متصفحك.">
+<meta property="og:url" content="https://adwaty.github.io/t/tasbih-counter.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "عداد التسبيح", "url": "https://adwaty.github.io/t/tasbih-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>عداد التسبيح</h1><p>عدّاد بلمسة واحدة</p></div>
+<section class="panel">
+<div id="big" class="out ta-center"></div>
+<div class="row"><button class="btn" id="tap" type="button">سبّح</button></div>
+<div class="seg" id="presets"><button type="button" data-n="33" data-t="سبحان الله">سبحان الله ٣٣</button><button type="button" data-n="33" data-t="الحمد لله">الحمد لله ٣٣</button><button type="button" data-n="34" data-t="الله أكبر">الله أكبر ٣٤</button><button type="button" data-n="100" data-t="لا إله إلا الله">لا إله إلا الله ١٠٠</button></div>
+<label for="target">الهدف</label><input id="target" type="number" inputmode="numeric" value="33">
+<div class="row"><button class="btn ghost" id="reset" type="button">تصفير</button></div>
+</section>
+<ul class="rel">{rel}</ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose">{prose}</div></details><footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+
+var $=function(id){return document.getElementById(id);};
+var KEY='adwaty-tasbih-v1';
+var state={count:0,target:33,label:'سبحان الله'};
+try{var s=localStorage.getItem(KEY);if(s)state=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function draw(){
+  $('big').innerHTML='<span class="lbl">'+state.label+'</span><b class="big tasbih-num">'+state.count+'</b><div class="lbl">من '+state.target+'</div>';
+  $('target').value=state.target;
+  var p=state.count/state.target;
+  $('big').classList.toggle('dim',p>=1);
+}
+function tap(){
+  state.count++;
+  if(state.count>state.target)state.count=state.target;
+  if(navigator.vibrate)navigator.vibrate(12);
+  save();draw();
+  if(state.count===state.target)complete();
+}
+function complete(){
+  state.rounds=(state.rounds||0)+1;state.count=0;save();
+  setTimeout(function(){draw();},250);
+}
+$('tap').addEventListener('click',tap);
+$('reset').addEventListener('click',function(){state.count=0;save();draw();});
+$('target').addEventListener('change',function(){var v=parseInt($('target').value,10);state.target=(v>0?v:33);save();draw();});
+Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(b){
+  b.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    state.target=parseInt(b.getAttribute('data-n'),10);state.label=b.getAttribute('data-t');state.count=0;save();draw();
+  });
+});
+draw();
+
+</script>
+</body>
+</html>

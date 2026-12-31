@@ -127,12 +127,14 @@ function render(){
     rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td>'+fmt(r[2])+'</td></tr>';}).join('')+'</tbody></table>')
     :'<div class="note">لا حركات بعد.</div>';
   var st=settle(nets);
-  $('settle').innerHTML=st.length?st.map(function(t){return '<div class="note">'+esc(t.from)+' يدفع لـ'+esc(t.to)+' '+fmt(t.amount)+' جنيه</div>';}).join('')
+  var FEM=['هند','مريم','سعاد','نوال','إيمان','آمنة','أمنة','زينب','رقية','عائشة','خديجة','سمية','أسماء','حفصة','ليلى','سلمى','نجوى','نادية','هدى','ندى','رنا','دينا','جنى','لمار','سارة','نورهان','شيماء','دعاء','رضوى','بسمة','منة','ملك'];
+  function vb(n){var last=n.slice(-1);return (last==='ة'||last==='ى'||last==='ا'||FEM.indexOf(n)>=0)?'تدفع':'يدفع';}
+  $('settle').innerHTML=st.length?st.map(function(t){return '<div class="note">'+esc(t.from)+' '+vb(t.from)+' لـ'+esc(t.to)+' '+fmt(t.amount)+' جنيه</div>';}).join('')
     :(ns.length?'<div class="note">كل الحسابات متساوية.</div>':'');
   var eh='';
   for(i=state.entries.length-1;i>=0;i--){
     var e=state.entries[i];
-    eh+='<div class="row"><span style="flex:1">'+esc(e.payer)+' دفع '+fmt(e.amount)+' عن '+esc(e.beneficiaries.join('، '))+
+    eh+='<div class="row"><span class="grow">'+esc(e.payer)+' دفع '+fmt(e.amount)+' عن '+esc(e.beneficiaries.join('، '))+
         (e.note?' — '+esc(e.note):'')+(e.date?' ('+esc(e.date)+')':'')+'</span><button class="btn ghost" type="button" data-del="'+e.id+'">حذف</button></div>';
   }
   $('entries').innerHTML=eh||'<div class="note">لا حركات بعد.</div>';
@@ -162,7 +164,7 @@ function renderMoney(){
   $('mtotals').innerHTML=h;
   var lh='';
   for(i=0;i<list.length;i++){var x=list[i];
-    lh+='<div class="row"><span style="flex:1">'+esc(x.date)+' · '+(x.type==='in'?'دخل':'مصروف')+' · '+esc(x.cat||'أخرى')+' · '+fmt(x.amount)+(x.note?' — '+esc(x.note):'')+'</span><button class="btn ghost" type="button" data-delm="'+x.id+'">حذف</button></div>';
+    lh+='<div class="row"><span class="grow">'+esc(x.date)+' · '+(x.type==='in'?'دخل':'مصروف')+' · '+esc(x.cat||'أخرى')+' · '+fmt(x.amount)+(x.note?' — '+esc(x.note):'')+'</span><button class="btn ghost" type="button" data-delm="'+x.id+'">حذف</button></div>';
   }
   $('mlist').innerHTML=lh||'<div class="note">لا حركات بعد.</div>';
 }

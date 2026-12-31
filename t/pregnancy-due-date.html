@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة الحمل والولادة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب موعد الولادة المتوقع وعمر الحمل بالأسابيع من آخر دورة أو تاريخ التلقيح أو السونار أو التلقيح المجهري، مع الثلث والمواعيد المهمة.">
+<link rel="canonical" href="https://adwaty.github.io/t/pregnancy-due-date.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="حاسبة الحمل والولادة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب موعد الولادة المتوقع وعمر الحمل بالأسابيع من آخر دورة أو تاريخ التلقيح أو السونار أو التلقيح المجهري، مع الثلث والمواعيد المهمة.">
+<meta property="og:url" content="https://adwaty.github.io/t/pregnancy-due-date.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة الحمل والولادة", "url": "https://adwaty.github.io/t/pregnancy-due-date.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>حاسبة الحمل والولادة</h1><p>الموعد المتوقع وأسبوع الحمل</p></div>
+<section class="panel">
+<label for="method">طريقة الحساب</label><select id="method"><option value="lmp">أول يوم في آخر دورة</option><option value="conception">تاريخ التلقيح</option><option value="us">سونار (عمر الحمل اليوم)</option><option value="ivf3">تلقيح مجهري: يوم السحب</option><option value="ivf5">تلقيح مجهري: يوم الإرجاع (بلستوسيست)</option></select>
+<label for="date">التاريخ</label><input id="date" type="date">
+<label for="weeks">أسابيع السونار</label><input id="weeks" type="number" inputmode="numeric" value="0">
+<label for="days">أيام السونار</label><input id="days" type="number" inputmode="numeric" value="0">
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/due-date.html">موعد الولادة</a></li><li><a href="/t/pregnancy-weeks.html">عمر الحمل</a></li><li><a href="/t/conception-date.html">تاريخ التلقيح</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>موعد الولادة المتوقع = أول يوم في آخر دورة + 280 يومًا (40 أسبوعًا). هذا هو الحساب المعروف بقاعدة نيجيله، ويُعادل إضافة سبعة أيام وطرح ثلاثة أشهر من تاريخ آخر دورة.</p>
+<p>إذا عرفتَ تاريخ التلقيح فاطرح 14 يومًا لتحصل على مكافئ آخر دورة، لأن التبويض يحدث عادة في منتصف الدورة. وفي التلقيح المجهري يُحسب من يوم سحب البويضات (14 يومًا قبلها) أو يوم إرجاع الجنين (19 يومًا قبلها للبلستوسيست).</p>
+<h2>السونار</h2>
+<p>سونار مبكر يقيس الجنين ويعطي عمر حمل أدق من الحساب بالدورة، خصوصًا إذا كانت الدورة غير منتظمة. الأداة تحسب آخر دورة مكافئة من عمر السونار ثم تعرض الموعد.</p>
+<h2>أسابيع الحمل</h2>
+<p>عمر الحمل يُعدّ من أول يوم في آخر دورة، أي قبل حدوث الحمل نفسه بأسبوعين تقريبًا. الثلث الأول حتى الأسبوع 13، والثاني حتى 28، والثالث بعدها. الولادة تُعدّ مكتملة من الأسبوع 37.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl lbl-head">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+function parseD(s){var p=(s||'').split('-');if(p.length!==3)return null;var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return isNaN(d.getTime())?null:d;}
+function addDays(d,n){return new Date(d.getTime()+n*86400000);}
+function fmtD(d){var y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();
+ return dd+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m-1]+' '+y;}
+function CORE(v){
+ var m=v.method||'lmp', d=parseD(v.date);
+ if(!d)return [['الحالة','اختر التاريخ']];
+ var lmp=null, label='';
+ if(m==='lmp'){lmp=d;label='أول يوم في آخر دورة';}
+ else if(m==='conception'){lmp=addDays(d,-14);label='تاريخ التلقيح';}
+ else if(m==='us'){
+   var w=parseInt(v.weeks,10)||0, dd=parseInt(v.days,10)||0;
+   lmp=addDays(d,-(w*7+dd));
+   label='سونار بعمر '+(w)+' أسبوع و'+(dd)+' يوم';
+ } else if(m==='ivf3'){lmp=addDays(d,-(14+3));label='يوم سحب البويضات';}
+ else {lmp=addDays(d,-(14+5));label='يوم إرجاع الجنين';}
+ var due=addDays(lmp,280);
+ var today=new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()));
+ var ga=Math.floor((today-lmp)/86400000);
+ var weeks=Math.floor(ga/7), days=ga%7;
+ var left=Math.ceil((due-today)/86400000);
+ var tri=weeks<13?'الأول':(weeks<28?'الثاني':'الثالث');
+ var rows=[];
+ rows.push(['موعد الولادة المتوقع',fmtD(due)]);
+ rows.push(['عمر الحمل اليوم',weeks+' أسبوع و'+days+' يوم']);
+ rows.push(['الثلث',tri]);
+ if(left>0)rows.push(['باقي على الموعد',fmt(left,0)+' يومًا']);
+ else rows.push(['بعد الموعد',fmt(-left,0)+' يومًا']);
+ rows.push(['تاريخ آخر دورة مقدَّر',fmtD(lmp)]);
+ rows.push(['نهاية الثلث الأول',fmtD(addDays(lmp,13*7))]);
+ rows.push(['بداية الثلث الثالث',fmtD(addDays(lmp,28*7))]);
+ rows.push(['أسبوع الولادة (37)',fmtD(addDays(lmp,37*7))]);
+ rows.push({t:'note',text:'الحساب: 280 يومًا من أول يوم في آخر دورة (قاعدة نيجيله). السونار يعدّل الموعد إذا اختلف عن الحساب أكثر من أسبوع قبل الأسبوع 14. الموعد المتوقع يوم واحد فقط من كل 20 حالة ولادة.'});
+ return rows;
+}
+var INPUTS=[["method", "date", "weeks", "days"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>

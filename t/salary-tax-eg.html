@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صافي الراتب بعد التأمينات والضريبة — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب صافي الراتب في مصر بعد اشتراك التأمينات وضريبة الدخل، بشرائح 2026 و2027 مع الإعفاء الشخصي والشرائح العالية.">
+<link rel="canonical" href="https://adwaty.github.io/t/salary-tax-eg.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="صافي الراتب بعد التأمينات والضريبة — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب صافي الراتب في مصر بعد اشتراك التأمينات وضريبة الدخل، بشرائح 2026 و2027 مع الإعفاء الشخصي والشرائح العالية.">
+<meta property="og:url" content="https://adwaty.github.io/t/salary-tax-eg.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "صافي الراتب بعد التأمينات والضريبة", "url": "https://adwaty.github.io/t/salary-tax-eg.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>صافي الراتب بعد التأمينات والضريبة</h1><p>من الإجمالي إلى الصافي</p></div>
+<section class="panel">
+<label for="gross">الراتب الشهري الإجمالي</label><input id="gross" type="number" inputmode="decimal" value="15000">
+<label for="year">سنة الحساب</label><select id="year"><option value="2027">2027</option><option value="2026">2026</option></select>
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/salary-insurance-eg.html">حاسبة التأمينات</a></li><li><a href="/t/overtime-calculator.html">أجر العمل الإضافي</a></li><li><a href="/t/salary-calculator.html">أجر الساعة والراتب السنوي</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف يعمل</h2>
+<p>يُخصم من الراتب أولًا اشتراك التأمين الاجتماعي: 11% من أجر الاشتراك في 2026 و11.5% في 2027، وأجر الاشتراك لا يقل عن الحد الأدنى (2,700 جنيه في 2026 و3,200 في 2027) ولا يزيد على الحد الأقصى (16,700 و19,300). ثم يُجمع الدخل السنوي، وتُخصم الاشتراكات والإعفاء الشخصي 20,000 جنيه، ويُطبَّق جدول الشرائح على الباقي.</p>
+<p>الشرائح السنوية: حتى 40,000 معفاة، ثم 10% حتى 55,000، و15% حتى 70,000، و20% حتى 200,000، و22.5% حتى 400,000، و25% لما زاد. كل شريحة على الجزء الواقع فيها فقط، لا على الدخل كله.</p>
+<h2>الشرائح العالية</h2>
+<p>إذا تجاوز الدخل الخاضع 600,000 جنيه سنويًا تسقط الشرائح الدنيا تدريجيًا: تُلغى الشريحة المعفاة أولًا، ثم شريحة 10%، ثم 15%، حتى يصل الدخل إلى 1.2 مليون فيُحاسب كله بـ25% وما زاد بـ27.5%. الأداة تطبق هذا الجدول، لا الجدول المبسط.</p>
+<h2>ملاحظات</h2>
+<p>أجر الاشتراك قد يختلف عن الراتب الإجمالي إذا كان العقد يفصل الأساسي عن البدلات، والحساب هنا يفترض أنهما متساويان. البدلات المعفاة وأقساط التأمين على الحياة تخفض الضريبة ولا تدخل في الحساب.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl lbl-head">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+var YR={2026:{min:2700,max:16700,rate:0.11,er:0.1875},2027:{min:3200,max:19300,rate:0.115,er:0.1925}};
+function taxOf(t){
+ t=Math.floor(t/10)*10;
+ if(t<=0)return 0;
+ var br;
+ if(t<=600000)br=[[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1e12,0.25]];
+ else if(t<=700000)br=[[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1e12,0.25]];
+ else if(t<=800000)br=[[70000,0.15],[200000,0.20],[400000,0.225],[1e12,0.25]];
+ else if(t<=900000)br=[[200000,0.20],[400000,0.225],[1e12,0.25]];
+ else if(t<=1200000)br=[[400000,0.225],[1e12,0.25]];
+ else br=[[1200000,0.25],[1e12,0.275]];
+ var prev=0,tax=0;
+ for(var i=0;i<br.length;i++){
+   var cap=Math.min(t,br[i][0]);
+   if(cap>prev){tax+=(cap-prev)*br[i][1];prev=cap;}
+   if(t<=br[i][0])break;
+ }
+ return tax;
+}
+function CORE(v){
+ var g=parseFloat(String(v.gross||'').replace(/,/g,''));
+ if(!isFinite(g)||g<=0)return [['الحالة','أدخل الراتب الشهري']];
+ var y=YR[v.year]||YR[2027];
+ var insured=Math.min(Math.max(g,y.min),y.max);
+ var empIns=insured*y.rate, erIns=insured*y.er;
+ var annual=g*12, annualIns=empIns*12;
+ var taxable=Math.max(0,Math.round((annual-annualIns-20000)/10)*10);
+ var tax=taxOf(taxable);
+ var monthlyTax=tax/12;
+ var net=g-empIns-monthlyTax;
+ var rows=[];
+ rows.push(['أجر الاشتراك التأميني',fmt(insured)]);
+ rows.push(['تأمينات العامل ('+(y.rate*100)+'%)',fmt(empIns)]);
+ rows.push(['الضريبة الشهرية',fmt(monthlyTax)]);
+ rows.push(['صافي الراتب الشهري',fmt(net)]);
+ rows.push(['الإجمالي السنوي',fmt(annual)]);
+ rows.push(['الدخل الخاضع للضريبة سنويًا',fmt(taxable)]);
+ rows.push(['الضريبة السنوية',fmt(tax)]);
+ rows.push(['تكلفة صاحب العمل الشهرية',fmt(g+erIns)]);
+ var eff=(tax/annual*100);
+ rows.push(['نسبة الضريبة من الإجمالي',eff.toFixed(2)+'%']);
+ rows.push({t:'note',text:'الحساب على أجر الاشتراك التأميني بين '+fmt(y.min,0)+' و'+fmt(y.max,0)+' جنيهًا، ونسب التأمينات '+(y.rate*100)+'% على العامل في '+v.year+'. الإعفاء الشخصي 20,000 جنيه سنويًا. لا يشمل الحساب بدلات معفاة أو أقساط تأمين على الحياة أو صناديق خاصة.'});
+ return rows;
+}
+var INPUTS=[["gross", "year"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>

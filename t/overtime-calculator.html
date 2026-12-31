@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أجر العمل الإضافي — أداة مجانية في متصفحك | أدواتي</title>
+<meta name="description" content="احسب أجر العمل الإضافي في مصر: 35% زيادة للساعة النهارية و70% للليلية، وأجر أيام الراحة، من الراتب الشهري.">
+<link rel="canonical" href="https://adwaty.github.io/t/overtime-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131022">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أدواتي">
+<meta property="og:title" content="أجر العمل الإضافي — أداة مجانية في متصفحك | أدواتي">
+<meta property="og:description" content="احسب أجر العمل الإضافي في مصر: 35% زيادة للساعة النهارية و70% للليلية، وأجر أيام الراحة، من الراتب الشهري.">
+<meta property="og:url" content="https://adwaty.github.io/t/overtime-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "أجر العمل الإضافي", "url": "https://adwaty.github.io/t/overtime-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+</head>
+<body>
+<header class="site-head"><div class="bar">
+<a class="brand" href="/"><span class="mark">أ</span> أدواتي</a>
+<span class="spacer"></span>
+<a class="icon-btn" href="/index.html" aria-label="كل الأدوات" title="كل الأدوات">☰</a>
+<button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">☾</button>
+</div></header>
+<div class="wrap">
+<a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
+<div class="tool-head"><h1>أجر العمل الإضافي</h1><p>الإضافي 35% نهارًا و70% ليلًا</p></div>
+<section class="panel">
+<label for="salary">الراتب الشهري</label><input id="salary" type="number" inputmode="decimal" value="12000">
+<label for="dayHours">ساعات إضافية نهارًا</label><input id="dayHours" type="number" inputmode="decimal" value="0">
+<label for="nightHours">ساعات إضافية ليلًا</label><input id="nightHours" type="number" inputmode="decimal" value="0">
+<label for="restDays">أيام راحة عملت فيها</label><input id="restDays" type="number" inputmode="decimal" value="0">
+<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="out" id="out"></div>
+<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+</section>
+<ul class="rel"><li><a href="/t/salary-tax-eg.html">صافي الراتب</a></li><li><a href="/t/salary-insurance-eg.html">حاسبة التأمينات</a></li><li><a href="/t/time-calculator.html">حاسبة الوقت</a></li></ul>
+<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2>
+<p>قانون العمل المصري الجديد (14 لسنة 2025) يجعل أجر الساعة الإضافية النهارية أجر الساعة العادية مضافًا إليه 35%، والليلية مضافًا إليه 70%. أجر اليوم = الراتب الشهري ÷ 30، وأجر الساعة = أجر اليوم ÷ 8.</p>
+<p>ساعات العمل الأصلية لا تزيد على 8 ساعات يوميًا أو 48 ساعة أسبوعيًا، ولا تدخل فيها فترات الطعام والراحة، ولا يجوز أن يزيد وجود العامل في المنشأة على 12 ساعة في اليوم.</p>
+<h2>يوم الراحة</h2>
+<p>العمل في يوم الراحة الأسبوعية يستحق أجر يوم كامل إضافي، مع يوم راحة بديل خلال الأسبوع التالي. الأداة تحسب أجر اليوم، ولا تحسب قيمة اليوم البديل لأنه راحة لا نقد.</p>
+<h2>حدود الحساب</h2>
+<p>الأجر هنا هو الأجر الأساسي في العقد. كثير من العقود تفصل الأساسي عن البدلات، والإضافي يُحسب على الأساسي عند كثير من جهات العمل. راجع عقدك ولوائح شركتك.</p></div></details>
+<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var S=function(id){var e=$(id);return e?String(e.value):'';};
+var N=function(id){var e=$(id);if(!e)return 0;var s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));});var n=parseFloat(s);return isFinite(n)?n:0;};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n,d){if(typeof n!=='number'||!isFinite(n))return String(n);if(d===undefined){d=Math.abs(n-Math.round(n))>1e-9?2:0;}return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});};
+var render=function(o,rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r&&r.t==='table'){
+      h+='<table class="tb"><thead><tr>'+r.head.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+         r.rows.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    } else if(r&&r.t==='note'){
+      h+='<div class="note">'+esc(r.text)+'</div>';
+    } else if(r&&r.t==='html'){
+      h+='<div>'+r.html+'</div>';
+    } else if(r&&r.t==='head'){
+      h+='<div class="lbl lbl-head">'+esc(r.text)+'</div>';
+    } else if(r){
+      var v=(typeof r[1]==='number')?fmt(r[1]):String(r[1]);
+      h+='<div><span class="lbl">'+esc(r[0])+'</span><b class="big">'+esc(v)+'</b></div>';
+    }
+  }
+  o.innerHTML=h;
+};
+
+function CORE(v){
+ var s=parseFloat(String(v.salary||'').replace(/,/g,''));
+ if(!isFinite(s)||s<=0)return [['الحالة','أدخل الراتب الشهري']];
+ var dh=parseFloat(v.dayHours)||0, nh=parseFloat(v.nightHours)||0, rd=parseFloat(v.restDays)||0;
+ var daily=s/30, hourly=daily/8;
+ var dayPay=hourly*1.35*dh, nightPay=hourly*1.70*nh, restPay=daily*rd;
+ var rows=[];
+ rows.push(['أجر اليوم',fmt(daily)]);
+ rows.push(['أجر الساعة',fmt(hourly)]);
+ rows.push(['ساعات نهارية إضافية ('+fmt(dh,1)+' س)',fmt(dayPay)]);
+ rows.push(['ساعات ليلية إضافية ('+fmt(nh,1)+' س)',fmt(nightPay)]);
+ if(rd>0)rows.push(['أجر أيام الراحة ('+fmt(rd,1)+' يوم)',fmt(restPay)]);
+ rows.push(['إجمالي الإضافي',fmt(dayPay+nightPay+restPay)]);
+ rows.push(['الراتب مع الإضافي',fmt(s+dayPay+nightPay+restPay)]);
+ if(rd>0)rows.push({t:'note',text:'العمل في يوم الراحة يستحق أجر يوم كامل، ويُمنح العامل يومًا آخر عوضًا عنه خلال الأسبوع التالي، ولا يُحوَّل التعويض إلى نقد إلا باتفاق.'});
+ rows.push({t:'note',text:'نسب قانون العمل 14 لسنة 2025: لا تقل ساعة العمل الإضافي النهارية عن أجر الساعة مضافًا إليه 35%، والليلية عن أجر الساعة مضافًا إليه 70%. أجر اليوم = الراتب ÷ 30، وأجر الساعة = أجر اليوم ÷ 8.'});
+ return rows;
+}
+var INPUTS=[["salary", "dayHours", "nightHours", "restDays"]];
+function go(){
+  var v={},i;
+  for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
+  var o=$('out'); if(!o)return;
+  var rows;
+  try{ rows=CORE(v); }catch(e){ rows=[['الحالة','تعذر الحساب'],['السبب',String((e&&e.message)||e)]]; }
+  if(!rows||!rows.length){ o.innerHTML=''; return; }
+  render(o,rows);
+}
+function __init(){
+  var b=$('run'); if(b) b.addEventListener('click',go);
+  for(var i=0;i<INPUTS.length;i++){var e=$(INPUTS[i]); if(e){e.addEventListener('input',go);e.addEventListener('change',go);}}
+  go();
+}
+__init();
+</script>
+</body>
+</html>
