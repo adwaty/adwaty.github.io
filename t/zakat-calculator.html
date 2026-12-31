@@ -115,7 +115,7 @@ function CORE(v){
  rows.push({t:'note',text:'الشرط: مرور سنة هجرية كاملة (الحول) على المال البالغ النصاب. تُخصم الديون الحالة، ولا تُخصم الديون المؤجلة إن كانت مقابل أصول معروضة للبيع. الذهب المحمول المستعمل يُزكَّى عند جمهور الفقهاء.'});
  return rows;
 }
-var INPUTS=[["cash", "gold24", "gold21", "gold18", "silver", "business", "stocks", "receivable", "debt", "goldPrice", "silverPrice", "basis", "fitrPeople", "fitrPrice"]];
+var INPUTS=["cash", "gold24", "gold21", "gold18", "silver", "business", "stocks", "receivable", "debt", "goldPrice", "silverPrice", "basis", "fitrPeople", "fitrPrice"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

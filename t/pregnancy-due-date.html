@@ -113,7 +113,7 @@ function CORE(v){
  rows.push({t:'note',text:'الحساب: 280 يومًا من أول يوم في آخر دورة (قاعدة نيجيله). السونار يعدّل الموعد إذا اختلف عن الحساب أكثر من أسبوع قبل الأسبوع 14. الموعد المتوقع يوم واحد فقط من كل 20 حالة ولادة.'});
  return rows;
 }
-var INPUTS=[["method", "date", "weeks", "days"]];
+var INPUTS=["method", "date", "weeks", "days"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

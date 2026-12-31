@@ -245,7 +245,7 @@ function CORE(v){
  rows.push({t:'note',text:'حساب على مذهب الجمهور (المالكية والشافعية والحنابلة) في مسائل الجد مع الإخوة: الجد يحجب الإخوة. الحنفية يقاسمون الجد الإخوة، فتختلف النتيجة. هذه الأداة للاسترشاد، والتركات الكبيرة أو المركبة تُعرض على مختص شرعي أو دار إفتاء قبل التوزيع.'});
  return rows;
 }
-var INPUTS=[["estate", "husband", "wives", "father", "mother", "gfather", "gmother", "sons", "daughters", "gsons", "gdaughters", "brothers", "sisters", "pbrothers", "psisters", "usibs"]];
+var INPUTS=["estate", "husband", "wives", "father", "mother", "gfather", "gmother", "sons", "daughters", "gsons", "gdaughters", "brothers", "sisters", "pbrothers", "psisters", "usibs"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

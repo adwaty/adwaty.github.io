@@ -158,7 +158,7 @@ function CORE(v){
  rows.push({t:'note',text:'قِس الزاوية من الشمال الحقيقي (لا من شمال البوصلة المغناطيسية)، أو استخدم تطبيق قبلة يعتمد على حساس الهاتف.'});
  return rows;
 }
-var INPUTS=[["city", "lat", "lon"]];
+var INPUTS=["city", "lat", "lon"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

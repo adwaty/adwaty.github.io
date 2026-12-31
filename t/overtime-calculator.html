@@ -96,7 +96,7 @@ function CORE(v){
  rows.push({t:'note',text:'نسب قانون العمل 14 لسنة 2025: لا تقل ساعة العمل الإضافي النهارية عن أجر الساعة مضافًا إليه 35%، والليلية عن أجر الساعة مضافًا إليه 70%. أجر اليوم = الراتب ÷ 30، وأجر الساعة = أجر اليوم ÷ 8.'});
  return rows;
 }
-var INPUTS=[["salary", "dayHours", "nightHours", "restDays"]];
+var INPUTS=["salary", "dayHours", "nightHours", "restDays"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

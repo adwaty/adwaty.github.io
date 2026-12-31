@@ -119,7 +119,7 @@ function CORE(v){
  rows.push({t:'note',text:'الأسعار هي تعريفة الجهاز التنظيمي السارية من أغسطس 2026 للاستخدام المنزلي. الفاتورة الفعلية قد تضيف رسوم تمغة ونظافة وضريبة قيمة مضافة وفرق قراءات، وقد تختلف باختلاف شركة التوزيع.'});
  return rows;
 }
-var INPUTS=[["kwh", "type"]];
+var INPUTS=["kwh", "type"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

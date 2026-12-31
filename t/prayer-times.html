@@ -208,7 +208,7 @@ function CORE(v){
  rows.push({t:'note',text:'الحساب فلكي بالطريقة المختارة. تختلف التقاويم المحلية بدقيقة أو دقيقتين، فاتبع تقويم مسجدك عند الاختلاف.'});
  return rows;
 }
-var INPUTS=[["city", "lat", "lon", "date", "method", "asr"]];
+var INPUTS=["city", "lat", "lon", "date", "method", "asr"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

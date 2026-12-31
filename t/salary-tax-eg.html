@@ -120,7 +120,7 @@ function CORE(v){
  rows.push({t:'note',text:'الحساب على أجر الاشتراك التأميني بين '+fmt(y.min,0)+' و'+fmt(y.max,0)+' جنيهًا، ونسب التأمينات '+(y.rate*100)+'% على العامل في '+v.year+'. الإعفاء الشخصي 20,000 جنيه سنويًا. لا يشمل الحساب بدلات معفاة أو أقساط تأمين على الحياة أو صناديق خاصة.'});
  return rows;
 }
-var INPUTS=[["gross", "year"]];
+var INPUTS=["gross", "year"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}

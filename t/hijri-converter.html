@@ -142,7 +142,7 @@ function CORE(v){
  rows.push({t:'note',text:'التقويم الهجري حسابي (اصطلاح فلكي)، وقد يسبق أو يتأخر يومًا عن الرؤية في بلدك. استخدم «تعديل الأيام» لمطابقة تقويمك المحلي.'});
  return rows;
 }
-var INPUTS=[["gdate", "hy", "hm", "hd", "adj"]];
+var INPUTS=["gdate", "hy", "hm", "hd", "adj"];
 function go(){
   var v={},i;
   for(i=0;i<INPUTS.length;i++){v[INPUTS[i]]=S(INPUTS[i]);}
