@@ -93,17 +93,19 @@ function settle(nets,names){
 }
 function renderPeople(){
   var h='',i,j;
+  h+='<div class="pgrid">';
   for(i=0;i<state.people.length;i++){
     var p=state.people[i];
-    h+='<div class="panel" data-p="'+i+'">';
-    h+='<div class="row"><input class="pname grow" type="text" value="'+esc(p.name)+'" data-p="'+i+'"><button class="btn ghost" type="button" data-delperson="'+i+'">حذف</button></div>';
+    h+='<div class="pcard" data-p="'+i+'">';
+    h+='<div class="amtrow"><input class="pname grow" type="text" value="'+esc(p.name)+'" data-p="'+i+'" aria-label="الاسم"><button class="btn ghost xbtn" type="button" data-delperson="'+i+'" aria-label="حذف الشخص">✕</button></div>';
     for(j=0;j<p.amounts.length;j++){
-      h+='<div class="row"><input class="amt grow" type="number" inputmode="decimal" value="'+(p.amounts[j]===0?'':esc(p.amounts[j]))+'" data-p="'+i+'" data-a="'+j+'"><button class="btn ghost" type="button" data-delamt="'+i+','+j+'">×</button></div>';
+      h+='<div class="amtrow"><input class="amt grow" type="number" inputmode="decimal" value="'+(p.amounts[j]===0?'':esc(p.amounts[j]))+'" data-p="'+i+'" data-a="'+j+'" aria-label="مبلغ"><button class="btn ghost xbtn" type="button" data-delamt="'+i+','+j+'" aria-label="حذف المبلغ">−</button></div>';
     }
-    h+='<div class="row"><button class="btn ghost" type="button" data-addamt="'+i+'">+</button></div>';
+    h+='<button class="btn ghost addbtn" type="button" data-addamt="'+i+'" aria-label="أضف مبلغًا">+</button>';
     h+='</div>';
   }
-  $('people').innerHTML=h||'<div class="note">لا أحد بعد.</div>';
+  h+='</div>';
+  $('people').innerHTML=state.people.length?h:'<div class="note">لا أحد بعد.</div>';
 }
 function renderTotals(){
   var t=totals(),rows='',i;

@@ -325,3 +325,10 @@ footer a{color:var(--muted);text-decoration:underline}
   table.tb{font-size:12.5px}
   table.tb th,table.tb td{padding:6px 4px;white-space:nowrap}
 }
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pcard{background:var(--card-2);border-radius:var(--r-sm);padding:10px;min-width:0}
+.amtrow{display:flex;gap:6px;margin-top:6px;align-items:center;min-width:0}
+.amtrow input{min-width:0;flex:1;font-size:14px;padding:6px 8px}
+.pcard .pname{font-weight:700}
+.xbtn{padding:4px 8px;line-height:1;font-size:13px;flex:0 0 auto}
+.addbtn{width:100%;margin-top:8px}
