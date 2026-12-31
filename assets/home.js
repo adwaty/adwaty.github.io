@@ -8,10 +8,14 @@ var norm=function(s){
 };
 var grid=document.getElementById('grid'), empty=document.getElementById('empty'), countEl=document.getElementById('count');
 var chips=document.getElementById('chips');
+var all=document.createElement('button');all.className='chip on';all.type='button';
+all.innerHTML='الكل<span class="n">\u00a0'+tools.length+'</span>';
+all.onclick=function(){cat=-1;render();};
+chips.appendChild(all);
 cats.forEach(function(c,i){
   var b=document.createElement('button');b.className='chip';b.type='button';
   b.innerHTML=c.n+'<span class="n">\u00a0'+tools.filter(function(t){return t[4]===i}).length+'</span>';
-  b.onclick=function(){cat=(cat===i?-1:i);render();};
+  b.onclick=function(){cat=i;render();};
   b.dataset.i=i;chips.appendChild(b);
 });
 function card(t){
@@ -26,24 +30,23 @@ function render(){
   var nq=norm(q), shown=0;
   grid.innerHTML='';
   var frag=document.createDocumentFragment();
-  cats.forEach(function(c,i){
-    if(cat>-1&&i!==cat)return;
-    var list=tools.filter(function(t){
-      if(t[4]!==i)return false;
-      if(!nq)return true;
-      return norm(t[1]).indexOf(nq)>-1||norm(t[2]).indexOf(nq)>-1||norm(t[3]).indexOf(nq)>-1;
-    });
-    if(!list.length)return;
-    var sec=document.createElement('section');sec.className='cat';sec.id='c'+i;
-    sec.innerHTML='<h2>'+c.n+'<span class="n">'+list.length+'</span></h2>';
-    var g=document.createElement('div');g.className='grid';
-    list.forEach(function(t){g.appendChild(card(t));});
-    sec.appendChild(g);frag.appendChild(sec);shown+=list.length;
+  var pool=tools.filter(function(t){
+    if(cat>-1&&t[4]!==cat)return false;
+    if(!nq)return true;
+    return norm(t[1]).indexOf(nq)>-1||norm(t[2]).indexOf(nq)>-1||norm(t[3]).indexOf(nq)>-1;
   });
+  if(pool.length){
+    var sec=document.createElement('section');sec.className='cat';
+    var head=cat>-1?('<h2>'+cats[cat].n+'<span class="n">'+pool.length+'</span></h2>'):'';
+    sec.innerHTML=head;
+    var g=document.createElement('div');g.className='grid';
+    pool.forEach(function(t){g.appendChild(card(t));});
+    sec.appendChild(g);frag.appendChild(sec);shown=pool.length;
+  }
   grid.appendChild(frag);
   empty.hidden=shown>0;
   countEl.textContent=shown;
-  Array.prototype.forEach.call(chips.children,function(b,idx){b.classList.toggle('on',idx===cat);});
+  Array.prototype.forEach.call(chips.children,function(b,idx){b.classList.toggle('on',idx-1===cat);});
 }
 var inp=document.getElementById('q');
 inp.addEventListener('input',function(){q=inp.value.trim();render();});
