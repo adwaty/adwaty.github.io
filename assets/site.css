@@ -431,3 +431,5 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 .acts label.btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .acts #dl{flex:1 1 auto;width:auto}
 .panel:not(.has-file) .acts{display:none}
+.panel:not(.has-file) > *:not(.fld):not(.acts){display:none}
+.panel:not(.has-file) > .acts{display:none}
