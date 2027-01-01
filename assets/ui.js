@@ -167,4 +167,19 @@
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+
+  /* textareas start small and grow with what is typed */
+  function grow(t){
+    if(!t||t.tagName!=='TEXTAREA'||t.dataset.noGrow) return;
+    var h=t.scrollHeight;
+    t.style.height='auto';
+    t.style.height=Math.min(Math.max(h+2,84),460)+'px';
+  }
+  document.addEventListener('input',function(e){ grow(e.target); },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    [].forEach.call(document.querySelectorAll('textarea'),grow);
+  });
+  window.addEventListener('load',function(){
+    [].forEach.call(document.querySelectorAll('textarea'),grow);
+  });
 })();

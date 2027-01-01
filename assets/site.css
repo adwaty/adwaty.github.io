@@ -464,3 +464,15 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 @media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;inset:0;border-radius:0;padding:24px}}
 
 .panel > canvas{display:block;max-width:100%;height:auto;margin:12px auto}
+
+/* mobile: tighter chrome so a tool fits one phone screen */
+@media (max-width:520px){
+  .wrap{padding-bottom:28px}
+  .back-btn{margin-top:8px;padding:5px 10px;font-size:13px}
+  .tool-head{padding:10px 0 2px}
+  .tool-head h1{font-size:22px;margin:0 0 2px}
+  .tool-head p{font-size:12.5px;line-height:1.45;margin-top:2px}
+  .panel{padding:14px;margin-top:10px}
+  footer.site{margin-top:18px;padding-top:12px}
+  textarea{min-height:84px}
+}
