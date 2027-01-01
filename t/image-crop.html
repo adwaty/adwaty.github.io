@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8f650961">
+<link rel="stylesheet" href="/assets/site.css?v=29124917">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قص الصور", "url": "https://adwaty.github.io/t/image-crop.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -35,9 +35,11 @@
 <label for="f">ارفع صورة</label><input id="f" type="file" accept="image/*">
 <div class="pv" id="pv"><canvas id="cv"></canvas></div>
 <div class="tchips" id="asp"></div>
-<a class="btn fit" id="dl" hidden download="cropped.png">تنزيل</a>
+<div class="acts" id="acts" hidden>
+<label class="btn ghost fit" for="f">تغيير الصورة</label>
+<a class="btn fit" id="dl" download="cropped.png">تنزيل</a>
+</div>
 <div class="tiny" id="meta"></div>
-<label class="chg" for="f">تغيير الصورة</label>
 </section>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
@@ -56,7 +58,7 @@ function apply(){
   out.width=p.w; out.height=p.h;
   out.getContext('2d').drawImage(img,p.x,p.y,p.w,p.h,0,0,p.w,p.h);
   $('meta').textContent=p.w+' × '+p.h;
-  $('dl').hidden=false;
+  $('acts').hidden=false;
 }
 function fit(){
   if(!img||!aspect) return;
