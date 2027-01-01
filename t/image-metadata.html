@@ -36,7 +36,7 @@
 
 <div class="acts" id="acts">
 <label class="btn ghost fit" for="f">تغيير الملف</label>
-<a class="btn ghost fit" id="dl" download>تنزيل PNG</a>
+<button class="btn ghost fit" id="dl" type="button">تنزيل EXIF كـJSON</button>
 </div>
 <span id="run" hidden></span>
 </section>
@@ -82,16 +82,33 @@ function scan(u){
   }
   return out;
 }
+var lastRows=null;
 function run(){
   var f=$('f').files[0];
   if(!f){out('اختر صورة أولًا.');return;}
-  f.arrayBuffer().then(function(b){
-    var rows=scan(new Uint8Array(b));
-    var extra=[['الاسم',f.name],['الحجم',f.size]];
-    if(!rows){res(extra.concat([['بيانات EXIF','لا توجد']]));return;}
-    res(extra.concat([['بيانات EXIF','موجودة']]).concat(rows));
-  });
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight,cv=$('cv');
+    if(cv){cv.width=w;cv.height=h;var g=cv.getContext('2d');if(g)g.drawImage(img,0,0);}
+    URL.revokeObjectURL(url);
+    f.arrayBuffer().then(function(b){
+      var rows=scan(new Uint8Array(b));
+      var extra=[['الاسم',f.name],['النوع',f.type||'غير معروف'],['الأبعاد',w+' × '+h],['الحجم',f.size]];
+      lastRows={file:{name:f.name,type:f.type,size:f.size,width:w,height:h},exif:rows||[]};
+      if(!rows){res(extra.concat([['بيانات EXIF','لا توجد']]));return;}
+      res(extra.concat([['بيانات EXIF','موجودة']]).concat(rows));
+    });
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);out('تعذّر قراءة هذه الصورة.');};
+  img.src=url;
 }
+if(!window._imdl){window._imdl=1;var _d=$('dl');if(_d)_d.addEventListener('click',function(){
+  if(!lastRows)return;
+  var blob=new Blob([JSON.stringify(lastRows,null,2)],{type:'application/json'});
+  var u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download='exif.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u);},3000);
+});}
 if(!window._r12){window._r12=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
 
 }

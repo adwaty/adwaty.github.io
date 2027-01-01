@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>اختبار JSONPath</h1><p>الاستعلام عن JSON بصيغ مثل $.store.book[*].title</p></div>
 <section class="panel">
-<label for="t">JSON</label><textarea id="t" spellcheck="false" class="ltr">{"a":{"b":[10,20]}}</textarea><label for="p">المسار</label><input id="p" type="text" value="a.b.1" placeholder="" class="ltr">
+<label for="t">JSON</label><textarea id="t" spellcheck="false" class="ltr">{"a":{"b":[10,20]}}</textarea><label for="p">المسار</label><input id="p" type="text" value="$.a.b[0]" placeholder="$.store.book[*].title" class="ltr">
 <div class="row"><span id="run" hidden></span></div>
 <div class="out ltr" id="out"></div>
 </section>
@@ -53,7 +53,28 @@ const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function go(){
-var o=JSON.parse(txt('t'));var cur=o;var parts=txt('p').split('.');for(var i=0;i<parts.length;i++){var k=parts[i];if(k==='')continue;if(Array.isArray(cur)){cur=cur[+k];}else if(cur&&typeof cur==='object'&&k in cur){cur=cur[k];}else{cur=undefined;break;}}res([['القيمة',cur===undefined?'غير موجود':JSON.stringify(cur)]]);
+var o=JSON.parse(txt('t'));
+var path=txt('p').trim(),parts=[],i=0;
+if(path.charAt(0)==='$')i=1;
+while(i<path.length){
+  var c=path.charAt(i),name='';
+  if(c==='.'||(c!=='['&&i===0)){ if(c==='.')i++; while(i<path.length&&path.charAt(i)!=='.'&&path.charAt(i)!=='['){name+=path.charAt(i);i++;} if(name)parts.push({k:name}); }
+  else if(c==='['){ var j=path.indexOf(']',i); if(j<0){parts.push({bad:1});break;} var inner=path.slice(i+1,j).trim();
+    if(inner==='*')parts.push({star:1}); else if(/^\d+$/.test(inner))parts.push({idx:+inner}); else if(/^['"].*['"]$/.test(inner))parts.push({k:inner.slice(1,-1)}); else parts.push({bad:1});
+    i=j+1; }
+  else { while(i<path.length&&path.charAt(i)!=='.'&&path.charAt(i)!=='['){name+=path.charAt(i);i++;} if(name)parts.push({k:name}); }
+}
+function get(v,k){
+  if(k>=parts.length)return v;
+  var p=parts[k];
+  if(p.bad)return undefined;
+  if(p.star){ if(!Array.isArray(v))return undefined; var r=[]; for(var q=0;q<v.length;q++){var x=get(v[q],k+1); if(x!==undefined)r.push(x);} return r; }
+  if(p.idx!==undefined)return Array.isArray(v)?get(v[p.idx],k+1):undefined;
+  if(p.k!==undefined)return (v&&typeof v==='object'&&p.k in v)?get(v[p.k],k+1):undefined;
+  return undefined;
+}
+var cur=parts.length?get(o,0):o;
+res([['القيمة',cur===undefined?'غير موجود':JSON.stringify(cur)]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
