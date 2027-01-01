@@ -103,26 +103,58 @@ $('play').addEventListener('click',function(){
 $('dl').addEventListener('click',function(){
   if(!v.duration) return;
   var self=this;
-  if(!v.captureStream || !window.MediaRecorder){ fail('هذا المتصفح لا يسمح بالتسجيل من الصفحة. شغّل المقطع ثم استخدم تسجيل الشاشة.'); return; }
+  if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+    fail('هذا المتصفح لا يستطيع إنشاء ملف فيديو من داخل الصفحة. يمكنك معاينة المقطع هنا، وتنزيل الفيديو الأصلي ثم قصّه بتطبيق الجهاز.');
+    self.hidden=true;
+    return;
+  }
   var r=sel.get(), d=v.duration, a=r.a*d, b=r.b*d;
+  var w=v.videoWidth||640, h=v.videoHeight||360;
+  var work=document.createElement('canvas'); work.width=w; work.height=h;
+  var g2=work.getContext('2d');
+  var stream;
+  try{ stream=work.captureStream(30); }catch(e){ fail('تعذّر بدء التسجيل في هذا المتصفح.'); return; }
+  var dest=null;
+  try{
+    var ac=UI.audio.ctx();
+    if(!v._node){ v._node=ac.createMediaElementSource(v); v._node.connect(ac.destination); }
+    dest=ac.createMediaStreamDestination();
+    v._node.connect(dest);
+    dest.stream.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+  }catch(e){}
+  var mimes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+  var mime=null;
+  for(var i=0;i<mimes.length;i++){ if(MediaRecorder.isTypeSupported(mimes[i])){ mime=mimes[i]; break; } }
+  if(!mime){ fail('هذا المتصفح لا يدعم صيغة فيديو قابلة للتسجيل.'); self.hidden=true; return; }
   chunks=[];
-  var stream=v.captureStream(30);
-  var mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});
-  recorder.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000});
+  recorder.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
   recorder.onstop=function(){
-    var blob=new Blob(chunks,{type:'video/webm'});
+    try{ if(dest&&v._node) v._node.disconnect(dest); }catch(e){}
+    var blob=new Blob(chunks,{type:mime.split(';')[0]});
     var u=URL.createObjectURL(blob);
-    var link=document.createElement('a'); link.href=u; link.download='trimmed.webm';
+    var link=document.createElement('a'); link.href=u;
+    link.download='trimmed.'+(mime.indexOf('mp4')>-1?'mp4':'webm');
     document.body.appendChild(link); link.click(); link.remove();
-    setTimeout(function(){ URL.revokeObjectURL(u); },5000);
+    setTimeout(function(){ URL.revokeObjectURL(u); },6000);
     self.textContent='تنزيل المقطع'; self.disabled=false;
+    stats([[UI.audio.time(b-a),'طول المقطع'],[w+'×'+h,'الدقة'],[UI.bytes(blob.size),'حجم الملف']]);
   };
   self.textContent='جاري التسجيل…'; self.disabled=true;
-  v.currentTime=a; v.muted=false; v.play();
-  recorder.start();
+  v.muted=false; v.currentTime=a;
+  var drawing=true;
+  function pump(){
+    if(!drawing) return;
+    if(v.readyState>=2){ try{ g2.drawImage(v,0,0,w,h); }catch(e){} }
+    requestAnimationFrame(pump);
+  }
+  var playP=null;
+  try{ playP=v.play(); }catch(e){}
+  if(playP&&playP.catch) playP.catch(function(){});
+  recorder.start(200);
+  pump();
   var tick=function(){
-    if(v.currentTime>=b-0.05){ v.pause(); recorder.stop(); v.ontimeupdate=null; return; }
+    if(v.currentTime>=b-0.03 || v.ended){ drawing=false; v.pause(); try{ recorder.stop(); }catch(e){} v.ontimeupdate=null; return; }
     requestAnimationFrame(tick);
   };
   v.ontimeupdate=null;
