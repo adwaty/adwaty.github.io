@@ -53,7 +53,7 @@ function draw(){
   for(i=0;i<items.length;i++){
     var k=TAB+'_'+i, left=items[i].c-(done[k]||0); if(left<0)left=0; if(left===0)n++;
     h+='<div class="panel adhkar-item"><p class="adhkar-text">'+esc(items[i].t)+'</p>'+
-       '<div class="row"><button class="btn'+(left===0?' ghost':'')+'" type="button" data-k="'+k+'">'+(left>0?('باقي '+left):'تم')+'</button></div></div>';
+       '<div class="acts"><button class="btn'+(left===0?' ghost':'')+'" type="button" data-k="'+k+'">'+(left>0?('باقي '+left):'تم')+'</button></div></div>';
   }
   $('list').innerHTML=h;
   $('prog').textContent='أتممت '+n+' من '+items.length;

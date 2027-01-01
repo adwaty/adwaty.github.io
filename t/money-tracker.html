@@ -37,7 +37,7 @@
 <label for="mcat">البند</label><input id="mcat" type="text" list="cats" autocomplete="off">
 <label for="mamount">المبلغ</label><input id="mamount" type="number" inputmode="decimal">
 <label for="mnote">ملاحظة</label><input id="mnote" type="text">
-<div class="row"><button class="btn" id="addMoney" type="button">سجّل</button></div>
+<div class="acts"><button class="btn" id="addMoney" type="button">سجّل</button></div>
 <datalist id="cats"><option value="طعام"></option><option value="مواصلات"></option><option value="فواتير"></option><option value="سكن"></option><option value="صحة"></option><option value="تعليم"></option><option value="تسوق"></option><option value="راتب"></option><option value="أخرى"></option></datalist>
 </section>
 
@@ -49,8 +49,8 @@
 </section>
 
 <section class="panel">
-<div class="row"><button class="btn ghost" id="expJson" type="button">تنزيل JSON</button><button class="btn ghost" id="expCsv" type="button">تنزيل CSV</button></div>
-<div class="row"><button class="btn ghost" id="clearAll" type="button">مسح الكل</button></div>
+<div class="acts"><button class="btn ghost" id="expJson" type="button">تنزيل JSON</button><button class="btn ghost" id="expCsv" type="button">تنزيل CSV</button></div>
+<div class="acts"><button class="btn ghost" id="clearAll" type="button">مسح الكل</button></div>
 </section>
 <input id="impFile" type="file" accept=".json" hidden>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
@@ -86,7 +86,7 @@ function draw(){
   $('totals').innerHTML=h;
   var lh='';
   for(i=0;i<list.length;i++){var x=list[i];
-    lh+='<div class="row"><span class="grow">'+esc(x.date)+' · '+(x.type==='in'?'دخل':'مصروف')+' · '+esc(x.cat||'أخرى')+' · '+fmt(x.amount)+(x.note?' — '+esc(x.note):'')+'</span><button class="btn ghost" type="button" data-delm="'+x.id+'">حذف</button></div>';
+    lh+='<div class="acts"><span class="grow">'+esc(x.date)+' · '+(x.type==='in'?'دخل':'مصروف')+' · '+esc(x.cat||'أخرى')+' · '+fmt(x.amount)+(x.note?' — '+esc(x.note):'')+'</span><button class="btn ghost" type="button" data-delm="'+x.id+'">حذف</button></div>';
   }
   $('list').innerHTML=lh||'<div class="note">لا حركات بعد.</div>';
 }
