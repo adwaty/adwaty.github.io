@@ -32,58 +32,72 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>إضافة تعليق للصورة</h1><p>شريط تعليق نظيف أعلى الصورة أو أسفلها</p></div>
 <section class="panel">
-<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><label for="t">نص التعليق</label><input id="t" type="text" value="تعليق على الصورة" placeholder=""><label for="h">ارتفاع الشريط</label><input id="h" type="number" inputmode="decimal" value="80"><label for="b">لون الشريط</label><input id="b" type="text" value="#131022" placeholder=""><label for="f2">لون النص</label><input id="f2" type="text" value="#ffffff" placeholder=""><label for="p">الموضع</label><select id="p"><option value="b">أسفل</option><option value="t">أعلى</option></select><div class="row"><button class="btn fit" type="button" id="run">إضافة</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PNG</a><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*">
+<label for="t">نص التعليق</label><input id="t" type="text" value="تعليق على الصورة" placeholder="">
+<label for="h">ارتفاع الشريط</label>
+<input id="h" type="range" min="6" max="40" step="1" value="14">
+<label for="b">لون الشريط</label>
+<div id="b"></div>
+<label for="pos">الموضع</label>
+<div id="pos"></div>
+<label for="fc">لون النص</label>
+<div id="fc"></div>
+<div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="out"></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="captioned.png">تنزيل PNG</a>
+<button class="btn ghost fit" type="button" id="sh">مشاركة</button>
+<button class="btn ghost fit" type="button" id="ex">مثال</button>
+<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
 </section>
+
 <ul class="rel"><li><a href="/t/image-compress.html">ضغط الصور</a></li><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يضيف شريطًا بلون من اختيارك أعلى الصورة أو أسفلها ويكتب فيه النص، فيصبح التعليق جزءًا من الصورة.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=ee06c1e7"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-
-var cv=$('cv'),g=cv.getContext('2d');
-function run(){
-  var f=$('f').files[0];
-  if(!f){out('اختر صورة أولًا.');return;}
-  var img=new Image();
-  img.onload=function(){
-    var band=Math.max(0,Math.floor(num('h')))||0;
-    cv.width=img.width; cv.height=img.height+band;
-    g.fillStyle=txt('b')||'#131022'; g.fillRect(0,0,cv.width,cv.height);
-    var top=txt('p')==='t';
-    g.drawImage(img,0,top?band:0);
-    g.fillStyle=txt('f2')||'#ffffff';
-    var size=Math.max(12,Math.round(band*0.42));
-    g.font='bold '+size+'px Cairo, system-ui, sans-serif';
-    g.textAlign='center'; g.textBaseline='middle';
-    g.fillText(txt('t'),cv.width/2,top?band/2:img.height+band/2);
-    var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
-    res([['العرض',cv.width],['الارتفاع',cv.height],['الحالة','تمت الإضافة']]);
-  };
-  img.onerror=function(){out('تعذر فك ترميز الصورة.');};
-  img.src=URL.createObjectURL(f);
+var $=function(id){return document.getElementById(id);};
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div class="stat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
+function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
+var img=null, cv=$('cv'), band=14, bar='#131022', ink='#ffffff', side='b';
+var pv=UI.preview(cv,function(g,c){ render(g,c.width,c.height); });
+function render(g,w,h){
+  g.clearRect(0,0,w,h);
+  var bh=Math.round(h*band/100), ty;
+  g.drawImage(img,0, side==='b'?0:bh, w, h-bh);
+  g.fillStyle=bar; g.fillRect(0, side==='b'? h-bh : 0, w, bh);
+  g.fillStyle=ink; g.textAlign='center'; g.textBaseline='middle';
+  var fs=Math.max(9, Math.round(bh*0.45));
+  g.font='700 '+fs+'px Cairo, sans-serif';
+  g.fillText($('t').value||'', w/2, side==='b'? h-bh/2 : bh/2);
+  stats([[w+'×'+h,'المقاس'],[bh+' px','ارتفاع الشريط']]);
 }
-if(!window._cap){window._cap=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
-
+function draw(){
+  if(!img) return;
+  var max=1000, w=img.width, h=img.height;
+  if(w>max){ h=Math.round(h*max/w); w=max; }
+  cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
+  $('empty').style.display='none';
+  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
 }
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
-go();
+$('f').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  UI.readImage(f).then(function(im){ img=im; ok(); draw(); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
+});
+$('t').addEventListener('input',function(){ pv.schedule(); });
+UI.slider($('h'),{format:function(v){return v+'%';}, onInput:function(v){ band=v; pv.schedule(); }});
+UI.swatches($('b'),['#131022','#ffffff','#f4c542','#e8503a','#111827'],function(c){ bar=c; pv.schedule(); });
+UI.swatches($('fc'),['#ffffff','#131022','#f4c542'],function(c){ ink=c; pv.schedule(); });
+UI.chips($('pos'),[{label:'أسفل',value:'b'},{label:'أعلى',value:'t'}],function(v){ side=v; pv.schedule(); });
+
+var P=UI.persist('add-caption');
+$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
+$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
+$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'add-caption.png',this); });
+if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
 
 </script>
 </body>
