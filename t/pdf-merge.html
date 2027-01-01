@@ -114,6 +114,7 @@ async function run(){
   }catch(e){fail(e);}
 }
 if(!window._pm2){window._pm2=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
+if($('f').files[0]&&$('f2').files[0]) run();
 
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);

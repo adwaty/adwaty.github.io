@@ -103,8 +103,13 @@ async function run(){
     var u=await bytesOf($('f').files[0]);
     var doc=await PDFLibRef.PDFDocument.load(u,{updateMetadata:false});
     var out=await doc.save({useObjectStreams:true});
-    var size=savePdf(out,'compressed.pdf');
-    res([['قبل',u.length],['بعد',out.length],['الحالة',out.length<=u.length?'أصغر أو مساوٍ':'أكبر من الأصل']]);
+    if(out.length>=u.length){
+      var _d=$('dl'); if(_d){ _d.hidden=true; _d.removeAttribute('href'); }
+      res([['قبل',u.length],['بعد',out.length],['الحالة','هذا الملف مضغوط بالفعل']]);
+    }else{
+      savePdf(out,'compressed.pdf');
+      res([['قبل',u.length],['بعد',out.length],['الحالة','أصغر من الأصل']]);
+    }
   }catch(e){fail(e);}
 }
 if(!window._pcp){window._pcp=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}

@@ -98,7 +98,7 @@ function totp(secret,period,digits,ts){
  var s=String(code);while(s.length<digits)s='0'+s;
  return s;
 }
-var s=txt('s').trim(),p=Math.floor(num('p'))||30,d=Math.floor(num('d'))||6;var raw=txt('t').trim();var ts=raw?parseInt(raw,10):Math.floor(Date.now()/1000);var code=totp(s,p,d,ts);var left=p-(ts%p);res([['الكود',code],['الثواني المتبقية',left],['الفترة',p],['الوقت المستخدم',String(ts)]]);
+var s=txt('s').trim(),p=Math.floor(num('p'))||30,d=Math.floor(num('d'))||6;var raw=txt('t').trim();var ts0=raw?parseInt(raw,10):NaN;var ts=isFinite(ts0)?ts0:Math.floor(Date.now()/1000);var code=totp(s,p,d,ts);var left=p-(ts%p);res([['الكود',code],['الثواني المتبقية',left],['الفترة',p],['الوقت المستخدم',String(ts)]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
