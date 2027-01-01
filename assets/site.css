@@ -412,3 +412,5 @@ footer a{color:var(--muted);text-decoration:underline}
 .ah.a-end:after{left:-9px}
 .aud{display:flex;gap:8px;align-items:center;margin-top:10px}
 .aud .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);direction:ltr}
+.pv video{display:block;width:100%;height:auto;background:#000}
+.pv.tl{min-height:64px}

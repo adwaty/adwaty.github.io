@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8e5af4e0">
+<link rel="stylesheet" href="/assets/site.css?v=6cad85bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قص الفيديو", "url": "https://adwaty.github.io/t/video-trim.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -32,157 +32,110 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>قص الفيديو</h1><p>اقتطاع مقطع من فيديو وحفظه</p></div>
 <section class="panel">
-<label for="f">اختر ملف فيديو</label><input id="f" type="file" accept="video/*"><label for="st">من الثانية</label><input id="st" type="number" inputmode="decimal" value="0"><label for="en">إلى الثانية (0 = النهاية)</label><input id="en" type="number" inputmode="decimal" value="0"><div class="row"><button class="btn fit" type="button" id="run">معالجة الفيديو</button></div><a class="btn ghost fit" id="dl" hidden download="output.webm">تنزيل الفيديو</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="f">اختر ملف فيديو</label><input id="f" type="file" accept="video/*">
+<div class="pv" id="pv"><video id="v" playsinline muted></video><div class="pv-empty" id="empty">لا ملف بعد</div></div>
+<div class="pv tl" id="tl"><canvas id="cv"></canvas></div>
+<div class="aud"><button class="btn ghost fit" type="button" id="play">تشغيل المقطع</button><span class="t" id="tc">0:00 / 0:00</span></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="out"></div>
+<button class="btn fit" id="dl" hidden type="button">تنزيل المقطع</button>
+<div class="row"><button class="btn ghost fit" type="button" id="ex">مثال</button>
+<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
+<label class="chg" for="f">تغيير الملف</label>
 </section>
+
 <ul class="rel"><li><a href="/t/audio-inspector.html">فاحص الصوت</a></li><li><a href="/t/audio-waveform.html">عارض الموجة الصوتية</a></li><li><a href="/t/audio-trimmer.html">قص الصوت</a></li><li><a href="/t/video-inspector.html">بيانات الفيديو</a></li><li><a href="/t/video-frames.html">مستخرج إطارات الفيديو</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تقص الأداة جزءًا محددًا من الفيديو وتنزّله ملفًا جديدًا. الفيديو يُعالج داخل متصفحك ولا يُرفع إلى أي خادم، والناتج بصيغة WebM.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
+<script src="/assets/audio.js?v=507252c8"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-
-function saveBlob(blob,name){
-  var a=$('dl');
-  if(a){a.href=URL.createObjectURL(blob);a.download=name;a.hidden=false;}
-  return blob.size;
+var $=function(id){return document.getElementById(id);};
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
+function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
+var v=$('v'), cv=$('cv'), sel=null, playing=false, recorder=null, chunks=[], srcUrl=null;
+cv.width=Math.max(280, Math.min(900, (window.innerWidth||360)-70)); cv.height=64;
+function draw(){
+  var g=cv.getContext('2d'), w=cv.width, h=cv.height, r=sel.get();
+  g.clearRect(0,0,w,h);
+  g.fillStyle='rgba(255,255,255,.06)'; g.fillRect(0,0,w,h);
+  g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(0,0,r.a*w,h); g.fillRect(r.b*w,0,w-r.b*w,h);
+  var grad=g.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0,'#8b7bff'); grad.addColorStop(1,'#4ad6b6');
+  g.fillStyle=grad; g.fillRect(r.a*w, h*0.30, (r.b-r.a)*w, h*0.40);
+  update();
 }
-function secs(x){return Math.round(x*100)/100;}
-function loadVideo(file){
-  return new Promise(function(res,rej){
-    if(!file){rej(new Error('اختر ملف فيديو أولًا.'));return;}
-    var v=document.createElement('video');
-    v.preload='auto'; v.muted=true; v.playsInline=true;
-    v.src=URL.createObjectURL(file);
-    v.onloadedmetadata=function(){ res(v); };
-    v.onerror=function(){ rej(new Error('تعذر قراءة الفيديو. جرّب MP4 أو WebM.')); };
-  });
+function update(){
+  var r=sel.get(), d=v.duration||0, a=r.a*d, b=r.b*d;
+  $('tc').textContent=UI.audio.time(a)+' — '+UI.audio.time(b)+' / '+UI.audio.time(d);
+  stats([[UI.audio.time(b-a),'طول المقطع'],[Math.round((r.b-r.a)*100)+'%','من الفيديو'],[v.videoWidth+'×'+v.videoHeight,'الدقة']]);
+  $('dl').hidden=false;
 }
-function seekTo(v,t){
-  return new Promise(function(res,rej){
-    var done=false;
-    function ok(){ if(done) return; done=true; v.removeEventListener('seeked',ok); res(); }
-    v.addEventListener('seeked',ok);
-    setTimeout(function(){ if(!done){ done=true; res(); } },3000);
-    try{ v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||0)-0.05)); }catch(e){ rej(e); }
-  });
-}
-function frameCanvas(v,w){
-  var vw=v.videoWidth||w||320, vh=v.videoHeight||240;
-  var scale=w?Math.min(1,w/vw):1;
-  var c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(vw*scale));
-  c.height=Math.max(1,Math.round(vh*scale));
-  var g=c.getContext('2d');
-  g.drawImage(v,0,0,c.width,c.height);
-  return c;
-}
-function canvasBlob(c,mime,q){
-  return new Promise(function(res){ c.toBlob(res,mime,q||0.92); });
-}
-function fail(e){
-  res([['الحالة','تعذر التنفيذ'],['السبب',String((e&&e.message)||e)]]);
-}
-
-async function recode(file,opt){
-  var v=await loadVideo(file);
-  v.muted=true;
-  var vw=v.videoWidth||320, vh=v.videoHeight||240;
-  var crop=opt.crop||{x:0,y:0,w:vw,h:vh};
-  var rot=opt.rotate||0, scale=opt.scale||1;
-  var dw=Math.max(2,Math.round(crop.w*scale)), dh=Math.max(2,Math.round(crop.h*scale));
-  var ow=dw, oh=dh;
-  if(rot%180!==0){ ow=dh; oh=dw; }
-  if(ow%2) ow++;
-  if(oh%2) oh++;
-  var c=document.createElement('canvas');
-  c.width=ow; c.height=oh;
-  var ctx=c.getContext('2d');
-  function draw(){
-    ctx.save();
-    ctx.fillStyle='#000';
-    ctx.fillRect(0,0,ow,oh);
-    ctx.translate(ow/2,oh/2);
-    ctx.rotate(rot*Math.PI/180);
-    if(opt.flip==='h') ctx.scale(-1,1);
-    if(opt.flip==='v') ctx.scale(1,-1);
-    ctx.drawImage(v,crop.x,crop.y,crop.w,crop.h,-dw/2,-dh/2,dw,dh);
-    ctx.restore();
-  }
-  var stream=c.captureStream(30);
-  if(!opt.mute){
-    try{
-      if(v.captureStream){
-        var vs=v.captureStream();
-        vs.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
-      }
-    }catch(e){}
-  }
-  var mime='video/webm';
-  var rec;
-  try{ rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:opt.bitrate||2500000}); }
-  catch(e){ rec=new MediaRecorder(stream); }
-  var chunks=[];
-  rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
-  var done=new Promise(function(res){ rec.onstop=function(){ res(new Blob(chunks,{type:mime})); }; });
-  var speed=opt.speed||1;
-  var start=opt.start||0;
-  var end=Math.min(opt.end||v.duration||1,(v.duration||1));
-  var span=Math.max(0.1,end-start);
-  if(start>0) await seekTo(v,start);
-  v.playbackRate=speed;
-  rec.start(100);
-  try{ await v.play(); }catch(e){}
-  var t0=performance.now();
-  var limit=span/speed*1000+4000;
-  await new Promise(function(res){
-    function tick(){
-      if(v.ended||v.paused||performance.now()-t0>limit){ draw(); res(); return; }
-      draw();
-      requestAnimationFrame(tick);
-    }
-    tick();
-  });
-  rec.stop();
-  var blob=await done;
-  try{ v.pause(); }catch(e){}
-  return {blob:blob,w:ow,h:oh};
-}
-
-async function run(){
-  try{
-    var v0=await loadVideo($('f').files[0]);
-    var dur=v0.duration||1;
-    var st=Math.max(0,Math.min(dur,parseFloat($('st').value||'0')));
-    var en=parseFloat($('en').value||'0');
-    if(!en||en>dur) en=dur;
-    if(en<=st) throw new Error('وقت النهاية يجب أن يكون بعد البداية.');
-    var r=await recode($('f').files[0],{start:st,end:en});
-    saveBlob(r.blob,'trimmed.webm');
-    res([['المقاس',r.w+'×'+r.h],['مدة المصدر (ثانية)',secs(dur)],['تم التسجيل',r.blob?'نعم':'لا'],['حجم الملف (كيلوبايت)',Math.round(r.blob.size/1024)]].concat([['من (ثانية)',secs(st)],['إلى (ثانية)',secs(en)],['المدة الجديدة (ثانية)',secs(en-st)]]));
-  }catch(e){fail(e);}
-}
-
-if(!window._v2){window._v2=1;var _vb2=$('run');if(_vb2)_vb2.addEventListener('click',run);}
-
-}
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
-go();
+$('f').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  document.querySelector('.panel').classList.add('has-file');
+  if(srcUrl) URL.revokeObjectURL(srcUrl);
+  srcUrl=URL.createObjectURL(f);
+  v.src=srcUrl; v.load();
+  v.onloadedmetadata=function(){
+    ok(); $('empty').style.display='none';
+    var box=v.parentNode;
+    box.style.maxWidth='100%';
+    if(!sel) sel=UI.audio.select($('tl'),cv,function(){ draw(); });
+    else sel.reset();
+    draw();
+  };
+  v.onerror=function(){ fail('تعذّر قراءة هذا الفيديو في المتصفح.'); };
+});
+$('play').addEventListener('click',function(){
+  if(!v.duration) return;
+  if(playing){ v.pause(); playing=false; this.textContent='تشغيل المقطع'; return; }
+  var r=sel.get(), d=v.duration;
+  v.currentTime=r.a*d; playing=true; this.textContent='إيقاف';
+  v.play();
+  var stopAt=r.b*d;
+  v.ontimeupdate=function(){ if(v.currentTime>=stopAt){ v.pause(); playing=false; $('play').textContent='تشغيل المقطع'; v.ontimeupdate=null; } };
+});
+$('dl').addEventListener('click',function(){
+  if(!v.duration) return;
+  var self=this;
+  if(!v.captureStream || !window.MediaRecorder){ fail('هذا المتصفح لا يسمح بالتسجيل من الصفحة. شغّل المقطع ثم استخدم تسجيل الشاشة.'); return; }
+  var r=sel.get(), d=v.duration, a=r.a*d, b=r.b*d;
+  chunks=[];
+  var stream=v.captureStream(30);
+  var mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});
+  recorder.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+  recorder.onstop=function(){
+    var blob=new Blob(chunks,{type:'video/webm'});
+    var u=URL.createObjectURL(blob);
+    var link=document.createElement('a'); link.href=u; link.download='trimmed.webm';
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },5000);
+    self.textContent='تنزيل المقطع'; self.disabled=false;
+  };
+  self.textContent='جاري التسجيل…'; self.disabled=true;
+  v.currentTime=a; v.muted=false; v.play();
+  recorder.start();
+  var tick=function(){
+    if(v.currentTime>=b-0.05){ v.pause(); recorder.stop(); v.ontimeupdate=null; return; }
+    requestAnimationFrame(tick);
+  };
+  v.ontimeupdate=null;
+  requestAnimationFrame(tick);
+});
+$('ex').addEventListener('click',function(){
+  fetch('/assets/sample.webm').then(function(r){ return r.blob(); }).then(function(b){
+    var f=new File([b],'sample.webm',{type:'video/webm'});
+    var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }).catch(function(){ fail('تعذّر تحميل المثال.'); });
+});
+if(!$('f').files.length){ $('ex').click(); }
+$('un').addEventListener('click',function(){ if(sel) sel.reset(); });
 
 </script>
 </body>
