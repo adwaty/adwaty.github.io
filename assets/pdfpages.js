@@ -13,6 +13,9 @@
 
   /* render thumbnails into host; returns the page order array */
   P.thumbs = function(doc, host, onChange){
+    if(host._abort) host._abort.abort();
+    host._abort = new AbortController();
+    var sig = host._abort.signal;
     host.innerHTML = '';
     var order = [], items = [], selected = {};
     var chain = Promise.resolve();
@@ -44,14 +47,14 @@
       if(!card || card._moved) return;
       card.classList.toggle('sel');
       if(onChange) onChange(P.state(host));
-    });
+    }, {signal: sig});
     /* pointer drag to reorder */
     var dragEl = null, startX = 0, startY = 0;
     host.addEventListener('pointerdown', function(e){
       var card = e.target.closest ? e.target.closest('.pthumb') : null;
       if(!card) return;
       dragEl = card; startX = e.clientX; startY = e.clientY; card._moved = false;
-    });
+    }, {signal: sig});
     host.addEventListener('pointermove', function(e){
       if(!dragEl) return;
       if(!dragEl._moved && (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8)){
@@ -64,7 +67,7 @@
       var kids = [].slice.call(host.children);
       if(kids.indexOf(over) < kids.indexOf(dragEl)) host.insertBefore(dragEl, over);
       else host.insertBefore(dragEl, over.nextSibling);
-    });
+    }, {signal: sig});
     host.addEventListener('pointerup', function(){
       if(!dragEl) return;
       dragEl.classList.remove('drag');
@@ -74,7 +77,7 @@
       setTimeout(function(){
         if(moved && onChange) onChange(P.state(host));
       }, 30);
-    });
+    }, {signal: sig});
     return chain.then(function(){ return P.state(host); });
   };
 
