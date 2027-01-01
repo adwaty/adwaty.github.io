@@ -55,7 +55,7 @@
 <script src="/assets/controls.js?v=ee06c1e7"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div class="stat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, cv=$('cv'), fs=64, col='#ffffff', box=null, rect={x:0.12,y:0.42,w:0.4,h:0.16};
