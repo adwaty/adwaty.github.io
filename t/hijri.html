@@ -55,7 +55,7 @@ const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
 const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
 
 function go(){
-var RUN=v=>v.d?new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full',timeZone:'UTC'}).format(new Date(v.d)):'';
+var RUN=v=>v.d?new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full',timeZone:'UTC'}).format(new Date(v.d)).replace(/[\u0660-\u0669]/g,function(d){return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));}):'';
 
 function calc(){
   var v={};
@@ -63,7 +63,7 @@ function calc(){
   var out;
   try{ out=RUN(v); }
   catch(err){ res([['الحالة','تعذر الحساب'],['السبب',String((err&&err.message)||err)]]); return; }
-  if(out==null||out===''){ res([['الحالة','أدخل القيم أولًا'],['ملاحظة','تحتاج الأداة كل الحقول المطلوبة']]); return; }
+  if(out==null||out===''){ res([['الحالة','اختر التاريخ الميلادي']]); return; }
   var rows=String(out).split('\n').filter(function(l){return l.trim();}).map(function(line){
     var i=line.indexOf(': ');
     if(i>0) return [line.slice(0,i),line.slice(i+2)];
