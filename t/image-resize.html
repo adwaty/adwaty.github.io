@@ -83,7 +83,6 @@ UI.slider($('pct'),{format:function(v){return v+'%';}});
 
 
 
-if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
 
 function resetForNewFile(){
   document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;

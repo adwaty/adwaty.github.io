@@ -93,7 +93,6 @@ UI.chips($('o'),[{label:'JPEG',value:'image/jpeg'},{label:'WebP',value:'image/we
 
 
 
-if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
 
 function resetForNewFile(){
   document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;
