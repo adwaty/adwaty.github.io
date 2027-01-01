@@ -433,7 +433,7 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 .panel.has-upload:not(.has-file) .acts{display:none}
 .panel.has-upload:not(.has-file) > *:not(.fld):not(.acts){display:none}
 .panel.has-upload:not(.has-file) > .acts{display:none}
-.tool-head p{display:none}
+.tool-head p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .tool-head h1{font-size:20px;margin:16px 0 10px}
 .tchips{gap:6px;margin-top:8px}
 .tchips button{padding:5px 9px;font-size:12px}
