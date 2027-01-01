@@ -39,7 +39,7 @@
 <input id="s" type="range" min="0" max="100" step="1" value="100">
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="filtered.png">تنزيل PNG</a></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="filtered.png">تنزيل</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
 </section>
 
 <ul class="rel"><li><a href="/t/image-compress.html">ضغط الصور</a></li><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li></ul>
@@ -54,7 +54,8 @@ function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div c
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, cur='noir', str=1, cv=$('cv');
-var pv=UI.preview(cv,function(g,c){ render(g,c.width,c.height); });
+var cmp=UI.compare($('pv'),cv,function(g,w,h){ g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h); },function(g,w,h){ render(g,w,h); });
+var pv=UI.preview(cv,function(g,c){ if(cmp.enabled()) return; render(g,c.width,c.height); });
 function render(g,w,h){
   g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h);
   if(cur==='none') return;
@@ -75,15 +76,21 @@ function draw(){
   var max=1000, w=img.width, h=img.height;
   if(w>max){ h=Math.round(h*max/w); w=max; }
   cv.width=w; cv.height=h; pv.schedule();
+  if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
   var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
-  UI.readImage(f).then(function(im){ img=im; ok(); draw(); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
+  UI.readImage(f).then(function(im){ img=im; ok(); draw(); cmp.show(true); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
 });
-UI.chips($('p'),[{label:'بدون',value:'none'},{label:'نوار',value:'noir'},{label:'دافئ',value:'warm'},{label:'بارد',value:'cool'},{label:'مطفي',value:'matte'},{label:'باهت',value:'fade'}],function(v){ cur=v; pv.schedule(); });
-UI.slider($('s'),{format:function(v){return v+'%';}, onInput:function(v){ str=v/100; pv.schedule(); }});
+UI.chips($('p'),[{label:'بدون',value:'none'},{label:'نوار',value:'noir'},{label:'دافئ',value:'warm'},{label:'بارد',value:'cool'},{label:'مطفي',value:'matte'},{label:'باهت',value:'fade'}],function(v){ cur=v; pv.schedule(); if(cmp.enabled()) cmp.paint(); });
+UI.slider($('s'),{format:function(v){return v+'%';}, onInput:function(v){ str=v/100; pv.schedule(); if(cmp.enabled()) cmp.paint(); }});
+
+var P=UI.persist('image-filters');
+$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
+$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
+$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-filters.png',this); });
 
 </script>
 </body>

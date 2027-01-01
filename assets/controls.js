@@ -69,7 +69,7 @@
     function down(e){
       var t = e.target, mode = (t.dataset && t.dataset.h) ? t.dataset.h : 'move';
       drag = { mode: mode, start: point(e), r0: {x:rect.x,y:rect.y,w:rect.w,h:rect.h} };
-      box.setPointerCapture && box.setPointerCapture(e.pointerId);
+      try{ box.setPointerCapture && box.setPointerCapture(e.pointerId); }catch(err){}
       e.preventDefault();
     }
     function move(e){
@@ -140,6 +140,108 @@
       img.onerror = function(){ rej(new Error('decode')); };
       img.src = URL.createObjectURL(file);
     });
+  };
+
+
+  /* ---- before/after divider drawn on the preview canvas ---- */
+  UI.compare = function(host, canvas, drawBefore, drawAfter){
+    var bar = document.createElement('div'); bar.className = 'cmp';
+    var knob = document.createElement('span'); knob.className = 'cmp-k'; bar.appendChild(knob);
+    host.appendChild(bar);
+    var frac = 0.5, on = false, drag = false;
+    function paint(){
+      if(!on) return;
+      var w = canvas.width, h = canvas.height, g = canvas.getContext('2d');
+      if(!w || !h) return;
+      g.save(); g.beginPath(); g.rect(0, 0, w * frac, h); g.clip(); drawAfter(g, w, h); g.restore();
+      g.save(); g.beginPath(); g.rect(w * frac, 0, w * (1 - frac), h); g.clip(); drawBefore(g, w, h); g.restore();
+      bar.style.left = (frac * 100) + '%';
+    }
+    function pt(e){
+      var r = host.getBoundingClientRect();
+      return Math.max(0.02, Math.min(0.98, (e.clientX - r.left) / r.width));
+    }
+    bar.addEventListener('pointerdown', function(e){ drag = true; try{ bar.setPointerCapture && bar.setPointerCapture(e.pointerId); }catch(err){} e.preventDefault(); e.stopPropagation(); });
+    window.addEventListener('pointermove', function(e){ if(!drag) return; frac = pt(e); paint(); });
+    window.addEventListener('pointerup', function(){ drag = false; });
+    return {
+      show: function(v){ on = v; bar.style.display = v ? '' : 'none'; if(v) paint(); },
+      enabled: function(){ return on; },
+      paint: paint
+    };
+  };
+
+  /* ---- autosave + undo of form state (localStorage) ---- */
+  UI.persist = function(key, scope, opts){
+    opts = opts || {};
+    var K = 'adwaty:' + key, MAX = 20;
+    var stack = [], last = null;
+    function fields(){
+      return [].slice.call((scope || document).querySelectorAll('input[id],select[id],textarea[id]')).filter(function(e){
+        return e.type !== 'file' && e.type !== 'range' && e.type !== 'button' && e.type !== 'submit';
+      });
+    }
+    function snap(){
+      var o = {};
+      fields().forEach(function(e){ o[e.id] = e.value; });
+      return o;
+    }
+    function apply(state){
+      if(!state) return;
+      fields().forEach(function(e){
+        if(state[e.id] === undefined) return;
+        if(e.value !== state[e.id]){ e.value = state[e.id]; e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); }
+      });
+    }
+    function save(){
+      var s = snap();
+      var json = JSON.stringify(s);
+      if(json === last) return;
+      if(last) stack.push(JSON.parse(last));
+      if(stack.length > MAX) stack.shift();
+      last = json;
+      try { localStorage.setItem(K, json); } catch(e){}
+    }
+    function undo(){
+      if(!stack.length) return false;
+      var prev = stack.pop();
+      last = JSON.stringify(prev);
+      try { localStorage.setItem(K, last); } catch(e){}
+      apply(prev);
+      if(opts.onRestore) opts.onRestore(prev);
+      return true;
+    }
+    try {
+      var stored = localStorage.getItem(K);
+      if(stored){ last = stored; var s = JSON.parse(stored); setTimeout(function(){ apply(s); if(opts.onRestore) opts.onRestore(s); }, 0); }
+    } catch(e){}
+    document.addEventListener('input', save, true);
+    document.addEventListener('change', save, true);
+    return { save: save, undo: undo, clear: function(){ stack = []; last = null; try{ localStorage.removeItem(K); }catch(e){} } };
+  };
+
+  /* ---- load a bundled example image into a file input ---- */
+  UI.example = function(sel, name){
+    var inp = typeof sel === 'string' ? document.querySelector(sel) : sel;
+    return fetch('/assets/sample.jpg').then(function(r){ return r.blob(); }).then(function(b){
+      var f = new File([b], name || 'sample.jpg', {type: 'image/jpeg'});
+      var dt = new DataTransfer(); dt.items.add(f);
+      inp.files = dt.files;
+      inp.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  };
+
+  /* ---- one-tap share of a canvas result, falls back to download ---- */
+  UI.share = function(canvas, filename, btn){
+    var done = function(){ if(btn){ btn.textContent = 'تم'; setTimeout(function(){ btn.textContent = 'مشاركة'; }, 1500); } };
+    canvas.toBlob(function(blob){
+      var file = new File([blob], filename, {type: 'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file]}).then(done).catch(function(){});
+      } else {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); done();
+      }
+    }, 'image/png');
   };
 
   /* format bytes */

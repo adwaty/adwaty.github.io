@@ -39,7 +39,7 @@
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="resized.png">تنزيل PNG</a></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="resized.png">تنزيل</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
 </section>
 
 <ul class="rel"><li><a href="/t/grayscale-image.html">أبيض وأسود</a></li><li><a href="/t/sepia-filter.html">فلتر سيبيا</a></li><li><a href="/t/invert-image.html">عكس الألوان</a></li><li><a href="/t/duotone-generator.html">تأثير دوتون</a></li><li><a href="/t/posterize-image.html">تقليل الألوان</a></li></ul>
@@ -79,6 +79,11 @@ $('wpx').addEventListener('input',function(){
   $('pct').value=Math.min(100,Math.max(5,Math.round(w/img.width*100))); draw();
 });
 UI.slider($('pct'),{format:function(v){return v+'%';}});
+
+var P=UI.persist('image-resize');
+$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
+$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
+$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-resize.png',this); });
 
 </script>
 </body>

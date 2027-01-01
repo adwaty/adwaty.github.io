@@ -40,7 +40,7 @@
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="compressed.jpg">تنزيل النسخة المضغوطة</a></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="compressed.jpg">تنزيل</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
 </section>
 
 <ul class="rel"><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li><li><a href="/t/image-metadata.html">بيانات الصورة الوصفية</a></li></ul>
@@ -89,6 +89,11 @@ $('f').addEventListener('change',function(e){
 UI.slider($('q'),{format:function(v){return v+'%';}});
 $('q').addEventListener('input',redraw);
 UI.chips($('o'),[{label:'JPEG',value:'image/jpeg'},{label:'WebP',value:'image/webp'}],function(v){ mime=v; redraw(); });
+
+var P=UI.persist('image-compress');
+$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
+$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
+$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-compress.png',this); });
 
 </script>
 </body>

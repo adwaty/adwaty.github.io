@@ -38,7 +38,7 @@
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="cropped.png">تنزيل القصاصة</a><button class="btn ghost fit" type="button" id="reset">إعادة التحديد</button></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="cropped.png">تنزيل القصاصة</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button><button class="btn ghost fit" type="button" id="reset">إعادة التحديد</button></div>
 </section>
 
 <ul class="rel"><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/grayscale-image.html">أبيض وأسود</a></li><li><a href="/t/sepia-filter.html">فلتر سيبيا</a></li><li><a href="/t/invert-image.html">عكس الألوان</a></li><li><a href="/t/duotone-generator.html">تأثير دوتون</a></li></ul>
@@ -86,6 +86,11 @@ $('f').addEventListener('change',function(e){
 });
 UI.chips($('asp'),[{label:'حر',value:'0'},{label:'مربع',value:'1'},{label:'4:3',value:'1.3333'},{label:'16:9',value:'1.7778'},{label:'9:16',value:'0.5625'}],function(v){ aspect=parseFloat(v); fit(); apply(); });
 $('reset').addEventListener('click',function(){ if(box){ box.reset(); apply(); } });
+
+var P=UI.persist('image-crop');
+$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
+$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
+$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-crop.png',this); });
 
 </script>
 </body>
