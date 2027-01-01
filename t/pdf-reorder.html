@@ -112,7 +112,7 @@ $('dl').addEventListener('click',function(){
   }).catch(function(e){ self.disabled=false; self.textContent='تنزيل PDF'; fail('تعذّر إنشاء الملف: '+(e&&e.message?e.message:'خطأ')); });
 });
 $('ex').addEventListener('click',function(){
-  fetch('/assets/sample.pdf').then(function(r){ return r.blob(); }).then(function(b){
+  fetch('/assets/sample.pdf?v=af4deddb').then(function(r){ return r.blob(); }).then(function(b){
     var f=new File([b],'sample.pdf',{type:'application/pdf'});
     var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
     inp.dispatchEvent(new Event('change',{bubbles:true}));

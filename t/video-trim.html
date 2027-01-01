@@ -172,7 +172,7 @@ $('dl').addEventListener('click',function(){
   requestAnimationFrame(tick);
 });
 $('ex').addEventListener('click',function(){
-  fetch('/assets/sample.webm').then(function(r){ return r.blob(); }).then(function(b){
+  fetch('/assets/sample.webm?v=1f93598f').then(function(r){ return r.blob(); }).then(function(b){
     var f=new File([b],'sample.webm',{type:'video/webm'});
     var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
     inp.dispatchEvent(new Event('change',{bubbles:true}));

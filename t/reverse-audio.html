@@ -84,7 +84,7 @@ $('play').addEventListener('click',function(){
   UI.audio.play(o,0,o.duration,function(){ playing=false; $('play').textContent='تشغيل'; });
 });
 $('ex').addEventListener('click',function(){
-  fetch('/assets/sample.mp3').then(function(r){ return r.blob(); }).then(function(b){
+  fetch('/assets/sample.mp3?v=36f55495').then(function(r){ return r.blob(); }).then(function(b){
     var f=new File([b],'sample.mp3',{type:'audio/mpeg'});
     var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
     inp.dispatchEvent(new Event('change',{bubbles:true}));
