@@ -55,9 +55,10 @@ function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){re
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var v=$('v'), cv=$('cv'), sel=null, playing=false, recorder=null, chunks=[], srcUrl=null;
+function vdur(){var d=v.duration;if(isFinite(d)&&d>0)return d;try{if(v.seekable&&v.seekable.length)return v.seekable.end(v.seekable.length-1);}catch(e){}return 0;}
 cv.width=Math.max(280, Math.min(900, (window.innerWidth||360)-70)); cv.height=64;
 function draw(){
-  if(!v.duration||!sel) return;
+  if(!vdur()||!sel) return;
   var g=cv.getContext('2d'), w=cv.width, h=cv.height, r=sel.get();
   g.clearRect(0,0,w,h);
   g.fillStyle='rgba(255,255,255,.06)'; g.fillRect(0,0,w,h);
@@ -68,7 +69,7 @@ function draw(){
   update();
 }
 function update(){
-  var r=sel.get(), d=v.duration||0, a=r.a*d, b=r.b*d;
+  var r=sel.get(), d=vdur(), a=r.a*d, b=r.b*d;
   $('tc').textContent=UI.audio.time(a)+' — '+UI.audio.time(b)+' / '+UI.audio.time(d);
   stats([[UI.audio.time(b-a),'طول المقطع'],[Math.round((r.b-r.a)*100)+'%','من الفيديو'],[v.videoWidth+'×'+v.videoHeight,'الدقة']]);
   $('dl').hidden=false;
@@ -79,34 +80,50 @@ $('f').addEventListener('change',function(e){
   if(srcUrl) URL.revokeObjectURL(srcUrl);
   srcUrl=URL.createObjectURL(f);
   v.src=srcUrl; v.load();
-  v.onloadedmetadata=function(){
+  function startTrim(){
     ok(); $('empty').style.display='none';
     var box=v.parentNode;
     box.style.maxWidth='100%';
     if(!sel) sel=UI.audio.select($('tl'),cv,function(){ draw(); });
     else sel.reset();
     draw();
+  }
+  v.onloadedmetadata=function(){
+    if(!vdur()){
+      /* بعض الملفات (تسجيلات الشاشة بصيغة webm) لا تُعلن المدة: نشغّل البحث ليجبرها المتصفح على حسابها */
+      try{
+        v.ontimeupdate=function(){
+          v.ontimeupdate=null;
+          if(vdur()){ v.currentTime=0; startTrim(); }
+          else { fail('هذا الملف لا يكشف طوله للمتصفح، فلا يمكن قصّه هنا. جرّب تحويله إلى MP4 أولًا.'); }
+        };
+        v.currentTime=1e7;
+        setTimeout(function(){ if(!vdur() && !sel){ fail('هذا الملف لا يكشف طوله للمتصفح، فلا يمكن قصّه هنا. جرّب تحويله إلى MP4 أولًا.'); } },2500);
+        return;
+      }catch(e){}
+    }
+    startTrim();
   };
   v.onerror=function(){ fail('تعذّر قراءة هذا الفيديو في المتصفح.'); };
 });
 $('play').addEventListener('click',function(){
-  if(!v.duration) return;
+  if(!vdur()||!sel) return;
   if(playing){ v.pause(); playing=false; this.textContent='تشغيل المقطع'; return; }
-  var r=sel.get(), d=v.duration;
+  var r=sel.get(), d=vdur();
   v.currentTime=r.a*d; playing=true; this.textContent='إيقاف';
   v.play();
   var stopAt=r.b*d;
   v.ontimeupdate=function(){ if(v.currentTime>=stopAt){ v.pause(); playing=false; $('play').textContent='تشغيل المقطع'; v.ontimeupdate=null; } };
 });
 $('dl').addEventListener('click',function(){
-  if(!v.duration) return;
+  if(!vdur()||!sel) return;
   var self=this;
   if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
     fail('هذا المتصفح لا يستطيع إنشاء ملف فيديو من داخل الصفحة. يمكنك معاينة المقطع هنا، وتنزيل الفيديو الأصلي ثم قصّه بتطبيق الجهاز.');
     self.hidden=true;
     return;
   }
-  var r=sel.get(), d=v.duration, a=r.a*d, b=r.b*d;
+  var r=sel.get(), d=vdur(), a=r.a*d, b=r.b*d;
   var w=v.videoWidth||640, h=v.videoHeight||360;
   var work=document.createElement('canvas'); work.width=w; work.height=h;
   var g2=work.getContext('2d');
