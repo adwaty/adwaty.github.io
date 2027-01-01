@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "علامة مائية للصور", "url": "https://adwaty.github.io/t/image-watermark.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -47,8 +47,8 @@
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يختم نصًا بشفافية على صورتك بحجم يتناسب مع أبعادها، ويحفظ الناتج PNG داخل متصفحك.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
-<script src="/assets/ui.js?v=3"></script>
-<script src="/assets/controls.js?v=3"></script>
+<script src="/assets/ui.js?v=4"></script>
+<script src="/assets/controls.js?v=4"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div class="stat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -70,7 +70,7 @@ function redraw(){
   if(!img) return;
   var max=1000, w=img.width, h=img.height;
   if(w>max){ h=Math.round(h*max/w); w=max; }
-  cv.width=w; cv.height=h; pv.schedule();
+  cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
   var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
@@ -79,7 +79,7 @@ $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
   UI.readImage(f).then(function(im){
     img=im; ok(); $('empty').style.display='none'; cmp.show(true);
-    cv.width=im.width>1000?1000:im.width; cv.height=Math.round(im.height*cv.width/im.width);
+    cv.width=im.width>1000?1000:im.width; cv.height=Math.round(im.height*cv.width/im.width); UI.fitPreview($('pv'),cv.width,cv.height);
     if(!box){ box=UI.dragBox($('pv'),cv,function(r){ rect=r; pv.schedule(); if(cmp.enabled()) cmp.paint(); }); }
     redraw();
   }).catch(function(){ fail('تعذّر قراءة الصورة.'); });

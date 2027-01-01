@@ -388,3 +388,4 @@ footer a{color:var(--muted);text-decoration:underline}
 .cmp{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none;display:none}
 .cmp-k{position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .cmp-k:before{content:"";position:absolute;inset:8px 9px;border-left:2px solid #131022;border-right:2px solid #131022}
+.pv{max-width:100%;margin-left:auto;margin-right:auto}

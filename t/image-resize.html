@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "تغيير مقاس الصور", "url": "https://adwaty.github.io/t/image-resize.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -46,8 +46,8 @@
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يغيّر المقاس إلى العرض المطلوب ويحسب الارتفاع تلقائيًا بنفس النسبة إن تركته صفرًا. كل العمل يحدث داخل متصفحك ولا تُرفع الصورة.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
-<script src="/assets/ui.js?v=3"></script>
-<script src="/assets/controls.js?v=3"></script>
+<script src="/assets/ui.js?v=4"></script>
+<script src="/assets/controls.js?v=4"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div class="stat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -59,7 +59,7 @@ var pv=UI.preview(cv,function(g,c){ g.clearRect(0,0,c.width,c.height); g.drawIma
 function draw(){
   var w=Math.max(1,Math.round(parseFloat($('wpx').value)||img.width));
   var h=Math.max(1,Math.round(w*ratio));
-  cv.width=w; cv.height=h; pv.schedule();
+  cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   $('empty').style.display='none';
   stats([[img.width+'×'+img.height,'الأصل'],[w+'×'+h,'بعد التغيير'],[Math.round(w*h/(img.width*img.height)*100)+'%','من عدد البكسلات']]);
   var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
