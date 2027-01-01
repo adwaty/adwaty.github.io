@@ -33,19 +33,19 @@
 <div class="tool-head"><h1>حاسبة الزكاة الشاملة</h1><p>النصاب والزكاة على كل أموالك</p></div>
 <section class="panel">
 <label for="cash">النقد والأرصدة البنكية</label><input id="cash" type="number" inputmode="decimal">
-<label for="gold24">ذهب عيار 24 (جرام)</label><input id="gold24" type="number" inputmode="decimal">
+<details class="more"><summary>تفاصيل إضافية: ذهب وفضة وبضاعة وأسهم وديون</summary><label for="gold24">ذهب عيار 24 (جرام)</label><input id="gold24" type="number" inputmode="decimal">
 <label for="gold21">ذهب عيار 21 (جرام)</label><input id="gold21" type="number" inputmode="decimal">
 <label for="gold18">ذهب عيار 18 (جرام)</label><input id="gold18" type="number" inputmode="decimal">
 <label for="silver">فضة (جرام)</label><input id="silver" type="number" inputmode="decimal">
 <label for="business">بضاعة وعروض تجارة</label><input id="business" type="number" inputmode="decimal">
 <label for="stocks">أسهم وصناديق واستثمارات</label><input id="stocks" type="number" inputmode="decimal">
 <label for="receivable">ديون لك عند الناس</label><input id="receivable" type="number" inputmode="decimal">
-<label for="debt">ديون عليك تُخصم</label><input id="debt" type="number" inputmode="decimal">
-<label for="goldPrice">سعر جرام الذهب عيار 24</label><input id="goldPrice" type="number" inputmode="decimal" value="175">
-<label for="silverPrice">سعر جرام الفضة</label><input id="silverPrice" type="number" inputmode="decimal" value="10">
+<label for="debt">ديون عليك تُخصم</label><input id="debt" type="number" inputmode="decimal"></details>
+<label for="goldPrice">سعر جرام الذهب عيار 24</label><input id="goldPrice" type="number" inputmode="decimal" placeholder="مثال: 4500">
+<label for="silverPrice">سعر جرام الفضة</label><input id="silverPrice" type="number" inputmode="decimal" placeholder="مثال: 55">
 <label for="basis">أساس النصاب</label><select id="basis"><option value="gold">الذهب (85 جرامًا)</option><option value="silver">الفضة (595 جرامًا)</option></select>
-<label for="fitrPeople">زكاة الفطر: عدد الأفراد</label><input id="fitrPeople" type="number" inputmode="numeric">
-<label for="fitrPrice">قيمة الصاع للفرد</label><input id="fitrPrice" type="number" inputmode="decimal" value="15">
+<details class="more"><summary>زكاة الفطر (اختياري)</summary><label for="fitrPeople">زكاة الفطر: عدد الأفراد</label><input id="fitrPeople" type="number" inputmode="numeric">
+<label for="fitrPrice">قيمة الصاع للفرد</label><input id="fitrPrice" type="number" inputmode="decimal" placeholder="مثال: 35"></details>
 <div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 
@@ -98,7 +98,7 @@ function CORE(v){
  rows.push(['النصاب',fmt(nisab)+(basis==='silver'?' (فضة)':' (ذهب)')]);
  var due=0;
  if(total>=nisab&&nisab>0){due=total*0.025;rows.push(['الزكاة الواجبة (2.5%)',fmt(due)]);}
- else if(nisab<=0){rows.push(['الحالة','أدخل سعر الذهب أو الفضة لحساب النصاب']);}
+ else if(nisab<=0){rows.push(['الحالة','أدخل سعر الذهب اليوم لحساب النصاب']);}
  else {rows.push(['الحالة','لم يبلغ المال النصاب، فلا زكاة فيه']);rows.push(['الفرق عن النصاب',fmt(nisab-total)]);}
  var fp=n('fitrPeople'), fv=n('fitrPrice');
  if(fp>0&&fv>0)rows.push(['زكاة الفطر',fmt(fp*fv)+' لـ'+fmt(fp,0)+' أفراد']);
