@@ -32,119 +32,67 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>تلاشي الصوت</h1><p>إضافة تلاشي ناعم في البداية والنهاية</p></div>
 <section class="panel">
-<label for="f">اختر ملف صوت</label><input id="f" type="file" accept="audio/*"><label for="fin">تلاشي الدخول (ثانية)</label><input id="fin" type="number" inputmode="decimal" value="0.5"><label for="fout">تلاشي الخروج (ثانية)</label><input id="fout" type="number" inputmode="decimal" value="0.5"><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل WAV</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="f">اختر ملفًا صوتيًا</label><input id="f" type="file" accept="audio/*">
+<div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا ملف بعد</div></div>
+<label for="p">مدة التلاشي</label>
+<input id="p" type="range" min="0" max="10" step="1" value="2">
+<div class="aud"><button class="btn ghost fit" type="button" id="play">تشغيل</button><span class="t" id="tc">0:00</span></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="out"></div>
+<a class="btn fit" id="dl" hidden download="audio-fade.wav">تنزيل WAV</a>
+<div class="row"><button class="btn ghost fit" type="button" id="ex">مثال</button>
+<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
+<label class="chg" for="f">تغيير الملف</label>
 </section>
+
 <ul class="rel"><li><a href="/t/audio-inspector.html">فاحص الصوت</a></li><li><a href="/t/audio-waveform.html">عارض الموجة الصوتية</a></li><li><a href="/t/audio-trimmer.html">قص الصوت</a></li><li><a href="/t/audio-volume.html">تغيير مستوى الصوت</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تضيف الأداة تلاشيًا ناعمًا في بداية الصوت ونهايته. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
+<script src="/assets/audio.js?v=507252c8"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-
-function saveBlob(blob,name){
-  var a=$('dl');
-  if(a){a.href=URL.createObjectURL(blob);a.download=name;a.hidden=false;}
-  return blob.size;
+var $=function(id){return document.getElementById(id);};
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
+function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
+var cv=$('cv'), buf=null, playing=false, p=2;
+cv.width=Math.max(280, Math.min(900, (window.innerWidth||360)-70)); cv.height=130;
+function out(){ var f=Math.min(p, buf.duration/2), sr=buf.sampleRate, n=Math.floor(f*sr);
+  return UI.audio.process(buf,function(s,i,ch,len){ var g=1; if(i<n) g=i/Math.max(1,n); if(i>len-n) g=Math.min(g,(len-i)/Math.max(1,n)); return s*g; }); }
+function paint(){
+  if(!buf) return;
+  var o=out();
+  UI.audio.drawWave(cv,o,null);
+  stats([[v+' ث','مدة التلاشي'],[UI.audio.time(o.duration),'المدة'],[Math.round(o.sampleRate/1000)+' kHz','معدل العينة']]);
+  var blob=UI.audio.wav(o,0,o.duration,1,1);
+  var a=$('dl'); if(a._u) URL.revokeObjectURL(a._u);
+  a._u=URL.createObjectURL(blob); a.href=a._u; a.hidden=false;
 }
-function decodeAudio(file){
-  return new Promise(function(res,rej){
-    if(!file){rej(new Error('اختر ملف صوت أولًا.'));return;}
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC){rej(new Error('المتصفح لا يدعم معالجة الصوت.'));return;}
-    var ctx=new AC();
-    var fr=new FileReader();
-    fr.onload=function(){
-      ctx.decodeAudioData(fr.result).then(function(buf){try{ctx.close();}catch(e){}res(buf);})
-        .catch(function(){try{ctx.close();}catch(e){}rej(new Error('تعذر قراءة الملف الصوتي. جرّب WAV أو MP3 أو M4A.'));});
-    };
-    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
-    fr.readAsArrayBuffer(file);
-  });
-}
-function channelsOf(buf){
-  var ch=[];
-  for(var i=0;i<buf.numberOfChannels;i++) ch.push(buf.getChannelData(i));
-  return ch;
-}
-function peakOf(chs){
-  var p=0;
-  for(var c=0;c<chs.length;c++){
-    var d=chs[c];
-    for(var i=0;i<d.length;i++){ var v=Math.abs(d[i]); if(v>p) p=v; }
-  }
-  return p;
-}
-function wavBlob(chs,sr){
-  var ch=chs.length, len=chs[0]?chs[0].length:0;
-  var buf=new ArrayBuffer(44+len*ch*2);
-  var v=new DataView(buf);
-  function str(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
-  str(0,'RIFF'); v.setUint32(4,36+len*ch*2,true); str(8,'WAVE'); str(12,'fmt ');
-  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,ch,true);
-  v.setUint32(24,sr,true); v.setUint32(28,sr*ch*2,true); v.setUint16(32,ch*2,true); v.setUint16(34,16,true);
-  str(36,'data'); v.setUint32(40,len*ch*2,true);
-  var off=44;
-  for(var i=0;i<len;i++){
-    for(var c=0;c<ch;c++){
-      var s=Math.max(-1,Math.min(1,chs[c][i]));
-      v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true); off+=2;
-    }
-  }
-  return new Blob([buf],{type:'audio/wav'});
-}
-function sliceChs(chs,a,b){
-  return chs.map(function(d){return d.slice(a,b);});
-}
-function fail(e){
-  res([['الحالة','تعذر التنفيذ'],['السبب',String((e&&e.message)||e)]]);
-}
-function secs(x){return Math.round(x*100)/100;}
-
-async function run(){
-  try{
-    var buf=await decodeAudio($('f').files[0]);
-    var chs=channelsOf(buf);
-    var sr=buf.sampleRate, len=chs[0].length;
-    var fin=Math.max(0,parseFloat($('fin').value||'0'))*sr;
-    var fout=Math.max(0,parseFloat($('fout').value||'0'))*sr;
-    var out=chs.map(function(d){
-      var n=new Float32Array(d.length);
-      for(var i=0;i<d.length;i++){
-        var g=1;
-        if(fin>0&&i<fin) g*=i/fin;
-        if(fout>0&&i>len-fout) g*=Math.max(0,(len-i)/fout);
-        n[i]=d[i]*g;
-      }
-      return n;
-    });
-    var blob=wavBlob(out,sr);
-    saveBlob(blob,'fade.wav');
-    res([['تلاشي الدخول (ثانية)',secs(fin/sr)],['تلاشي الخروج (ثانية)',secs(fout/sr)],
-         ['المدة (ثانية)',secs(buf.duration)]]);
-  }catch(e){fail(e);}
-}
-
-if(!window._a1){window._a1=1;var _ab=$('run');if(_ab)_ab.addEventListener('click',run);}
-
-}
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
-go();
+$('f').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  document.querySelector('.panel').classList.add('has-file');
+  UI.audio.stop(); playing=false; $('play').textContent='تشغيل';
+  UI.audio.load(f).then(function(b){ buf=b; ok(); $('empty').style.display='none'; paint(); })
+  .catch(function(){ fail('تعذّر قراءة الملف الصوتي. جرّب WAV أو MP3.'); });
+});
+$('play').addEventListener('click',function(){
+  if(!buf) return;
+  if(playing){ UI.audio.stop(); playing=false; this.textContent='تشغيل'; return; }
+  var o=out(); playing=true; this.textContent='إيقاف';
+  UI.audio.play(o,0,o.duration,function(){ playing=false; $('play').textContent='تشغيل'; });
+});
+$('ex').addEventListener('click',function(){
+  fetch('/assets/sample.mp3').then(function(r){ return r.blob(); }).then(function(b){
+    var f=new File([b],'sample.mp3',{type:'audio/mpeg'});
+    var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }).catch(function(){ fail('تعذّر تحميل المثال.'); });
+});
+UI.slider($('p'),{format:function(v){return v+' ث';}, onInput:function(v){ p=v; paint(); }});
+$('un').addEventListener('click',function(){ var r=$('p'); r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true})); });
+if(!$('f').files.length){ $('ex').click(); }
 
 </script>
 </body>

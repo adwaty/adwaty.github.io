@@ -96,6 +96,18 @@
     };
   };
 
+
+  /* sample-level transform into a new buffer */
+  A.process = function(buffer, fn){
+    var c = A.ctx();
+    var out = c.createBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+    for(var ch = 0; ch < buffer.numberOfChannels; ch++){
+      var src = buffer.getChannelData(ch), dst = out.getChannelData(ch);
+      for(var i = 0; i < src.length; i++) dst[i] = fn(src[i], i, ch, src.length, buffer.sampleRate);
+    }
+    return out;
+  };
+
   A.stop = function(){
     if(src){ try{ src.onended = null; src.stop(); }catch(e){} src = null; }
   };
