@@ -390,18 +390,18 @@ footer a{color:var(--muted);text-decoration:underline}
 .cmp-k:before{content:"";position:absolute;inset:8px 9px;border-left:2px solid #131022;border-right:2px solid #131022}
 .pv{max-width:100%;margin-left:auto;margin-right:auto}
 /* tool layout: work area first, controls under it, action last */
-.panel{display:flex;flex-direction:column}
-.panel>*{order:4}
-.panel .pv{order:1;margin-top:0}
-.panel .stats{order:2}
-.panel .out{order:3}
-.panel label{order:3;margin-top:12px}
-.panel input[type=range],.panel .sl{order:3}
-.panel .sws,.panel .tchips{order:3}
-.panel #dl{order:5;width:100%;margin-top:14px}
-.panel .row{order:6;margin-top:10px}
-.panel .row #dl{width:auto}
-.panel .fld{order:7}
+.panel.has-upload{display:flex;flex-direction:column}
+.panel.has-upload>*{order:4}
+.panel.has-upload .pv{order:1;margin-top:0}
+.panel.has-upload .stats{order:2}
+.panel.has-upload .out{order:3}
+.panel.has-upload label{order:3;margin-top:12px}
+.panel.has-upload input[type=range],.panel.has-upload .sl{order:3}
+.panel.has-upload .sws,.panel.has-upload .tchips{order:3}
+.panel.has-upload #dl{order:5;width:100%;margin-top:14px}
+.panel.has-upload .row{order:6;margin-top:10px}
+.panel.has-upload .row #dl{width:auto}
+.panel.has-upload .fld{order:7}
 .panel.has-file .fld{display:none}
 .panel.has-upload:not(.has-file) .pv{display:none}
 .panel .chg,.chg{display:none;order:9;margin-top:14px;text-align:center;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
