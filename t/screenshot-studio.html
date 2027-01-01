@@ -32,12 +32,13 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>استوديو لقطات الشاشة</h1><p>إحاطة اللقطات بخلفيات وظلال وتعليقات</p></div>
 <section class="panel">
-<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><label for="p">الحشو</label><input id="p" type="number" inputmode="decimal" value="64"><label for="b">لون الخلفية</label><input id="b" type="text" value="#131022" placeholder=""><label for="r">استدارة الزوايا</label><input id="r" type="number" inputmode="decimal" value="24"><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PNG</a><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><label for="p">الحشو</label><input id="p" type="number" inputmode="decimal" value="64"><label for="b">لون الخلفية</label><input id="b" type="text" value="#131022" placeholder=""><label for="r">استدارة الزوايا</label><input id="r" type="number" inputmode="decimal" value="24"><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="acts" id="acts">
+<label class="btn ghost fit" for="f">تغيير الملف</label>
+<a class="btn ghost fit" id="dl" download>تنزيل PNG</a>
+</div>
 </section>
-<ul class="rel"><li><a href="/t/photo-editor.html">محرر الصور</a></li><li><a href="/t/image-compress.html">ضغط الصور</a></li><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يحيط لقطتك بحشو بلون تختاره وزوايا مستديرة، فتبدو كصورة عرض جاهزة للنشر. كل المعالجة داخل متصفحك.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
@@ -98,6 +99,26 @@ var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
 go();
 
+</script>
+
+<script>
+/* autorun */
+(function(){
+  var panel=document.querySelector('.panel'), f=document.getElementById('f');
+  if(!panel||!f) return;
+  function fire(){
+    var b=document.getElementById('run');
+    if(b) b.click();
+  }
+  f.addEventListener('change',function(){
+    if(f.files&&f.files.length) panel.classList.add('has-file');
+    setTimeout(fire,30);
+  });
+  [].forEach.call(panel.querySelectorAll('input:not([type=file]),select,textarea'),function(el){
+    el.addEventListener('input',fire);
+    el.addEventListener('change',fire);
+  });
+})();
 </script>
 </body>
 </html>

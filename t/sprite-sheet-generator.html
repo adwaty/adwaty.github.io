@@ -33,16 +33,16 @@
 <div class="tool-head"><h1>مولد السبريت</h1><p>تجميع الأيقونات في PNG واحد مع CSS وJSON</p></div>
 <section class="panel">
 <label for="f">اختر صورًا</label><input id="f" type="file" multiple accept="image/*"><label for="c">عدد الأعمدة</label><input id="c" type="number" inputmode="decimal" value="4"><label for="t">مقاس الخلية</label><input id="t" type="number" inputmode="decimal" value="64">
-<div class="row"><button class="btn fit" type="button" id="run">توليد</button></div>
-<a class="btn ghost fit" id="dl" hidden download="sprite.png">تنزيل PNG</a>
+
 <canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas>
 <div class="out" id="out">لم يتم اختيار صور بعد.</div>
 <label for="list">CSS</label><textarea id="list" readonly spellcheck="false" class="ta--code"></textarea>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="acts" id="acts">
+<label class="btn ghost fit" for="f">تغيير الملف</label>
+<a class="btn ghost fit" id="dl" download="sprite.png">تنزيل PNG</a>
+</div>
 </section>
-<ul class="rel"><li><a href="/t/image-compress.html">ضغط الصور</a></li><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يجمّع الأيقونات في شبكة واحدة ويولّد كود CSS بخلفية موحدة جاهزة للاستخدام. كل المعالجة داخل متصفحك ولا تُرفع أي صورة.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
@@ -102,6 +102,26 @@ var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
 go();
 
+</script>
+
+<script>
+/* autorun */
+(function(){
+  var panel=document.querySelector('.panel'), f=document.getElementById('f');
+  if(!panel||!f) return;
+  function fire(){
+    var b=document.getElementById('run');
+    if(b) b.click();
+  }
+  f.addEventListener('change',function(){
+    if(f.files&&f.files.length) panel.classList.add('has-file');
+    setTimeout(fire,30);
+  });
+  [].forEach.call(panel.querySelectorAll('input:not([type=file]),select,textarea'),function(el){
+    el.addEventListener('input',fire);
+    el.addEventListener('change',fire);
+  });
+})();
 </script>
 </body>
 </html>

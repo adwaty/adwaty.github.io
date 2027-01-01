@@ -433,3 +433,7 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 .panel:not(.has-file) .acts{display:none}
 .panel:not(.has-file) > *:not(.fld):not(.acts){display:none}
 .panel:not(.has-file) > .acts{display:none}
+.tool-head p{display:none}
+.tool-head h1{font-size:20px;margin:16px 0 10px}
+.tchips{gap:6px;margin-top:8px}
+.tchips button{padding:5px 9px;font-size:12px}

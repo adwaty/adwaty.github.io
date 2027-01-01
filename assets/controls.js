@@ -248,7 +248,7 @@
   /* fit a preview so the whole picture stays visible and the box maps 1:1 */
   UI.fitPreview = function(host, w, h){
     if(!host || !w || !h) return;
-    var vh = (window.innerHeight || 800) * 0.45;
+    var vh = (window.innerHeight || 800) * 0.38;
     var max = Math.round(vh * (w / h));
     host.style.maxWidth = Math.min(max, host.parentNode.clientWidth || max) + 'px';
     host.style.margin = '10px auto 0';
