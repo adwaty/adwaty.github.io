@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>الحصى والرمل والتربة</h1><p>الحجم والوزن المطلوب لمساحة</p></div>
 <section class="panel">
 <label for="l">الطول (م)</label><input id="l" type="number" inputmode="decimal"><label for="w">العرض (م)</label><input id="w" type="number" inputmode="decimal"><label for="d">العمق (سم)</label><input id="d" type="number" inputmode="decimal"><label for="m">المادة</label><select id="m"><option value="1.6">حصى</option><option value="1.5">رمل</option><option value="1.3">تربة</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

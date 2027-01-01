@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محول أنظمة الأعداد</h1><p>ثنائي وثماني وعشري وست عشري وأي أساس من 2 إلى 36</p></div>
 <section class="panel">
 <label for="v">الرقم</label><input id="v" type="text" value="255" placeholder="" class="ltr"><label for="f">من نظام</label><select id="f"><option value="10">عشري</option><option value="2">ثنائي</option><option value="8">ثماني</option><option value="16">ست عشري</option></select><label for="t">إلى نظام</label><select id="t"><option value="2">ثنائي</option><option value="8">ثماني</option><option value="10">عشري</option><option value="16">ست عشري</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

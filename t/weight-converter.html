@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محول الأوزان</h1><p>تحويل وحدات الوزن فوراً</p></div>
 <section class="panel">
 <label for="v">القيمة</label><input id="v" type="number" inputmode="decimal" value="1"><label for="f">من</label><select id="f"><option value="kg" selected>كيلوجرام</option><option value="g">جرام</option><option value="mg">مليجرام</option><option value="t">طن</option><option value="lb">رطل</option><option value="oz">أونصة</option></select><label for="t">إلى</label><select id="t"><option value="kg">كيلوجرام</option><option value="g">جرام</option><option value="mg">مليجرام</option><option value="t">طن</option><option value="lb" selected>رطل</option><option value="oz">أونصة</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

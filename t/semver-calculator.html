@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>حاسبة SemVer</h1><p>قراءة ومقارنة ورفع الإصدارات وفحص نطاقات npm</p></div>
 <section class="panel">
 <label for="v">الإصدار</label><input id="v" type="text" value="1.4.2" placeholder="" class="ltr"><label for="k">الزيادة</label><select id="k"><option value="patch">إصلاح</option><option value="minor">ميزة</option><option value="major">تغيير كبير</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

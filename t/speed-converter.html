@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محول السرعة</h1><p>تحويل وحدات السرعة فوراً</p></div>
 <section class="panel">
 <label for="v">القيمة</label><input id="v" type="number" inputmode="decimal" value="1"><label for="f">من</label><select id="f"><option value="kmh" selected>كم/ساعة</option><option value="ms">متر/ثانية</option><option value="mph">ميل/ساعة</option><option value="kn">عقدة</option></select><label for="t">إلى</label><select id="t"><option value="kmh">كم/ساعة</option><option value="ms" selected>متر/ثانية</option><option value="mph">ميل/ساعة</option><option value="kn">عقدة</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

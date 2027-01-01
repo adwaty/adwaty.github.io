@@ -34,7 +34,7 @@
 <section class="panel">
 <label for="bdate">تاريخ الميلاد (ميلادي)</label><input id="bdate" type="date" value="2000-08-19">
 <label for="adj">تعديل الأيام</label><select id="adj"><option value="0">بدون تعديل</option><option value="1">+1 يوم</option><option value="2">+2 يوم</option><option value="-1">−1 يوم</option><option value="-2">−2 يوم</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 
 </section>

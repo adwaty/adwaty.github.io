@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>مولد نصوص عشوائية</h1><p>نصوص عشوائية من أي مجموعة حروف</p></div>
 <section class="panel">
 <label for="n">الطول</label><input id="n" type="number" inputmode="decimal" value="20"><label for="c">الحروف المسموحة</label><input id="c" type="text" value="abcdefghijklmnopqrstuvwxyz0123456789" placeholder="" class="ltr">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

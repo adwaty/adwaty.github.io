@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>حاسبة الإيرادات</h1><p>الإيراد الحالي والمتوقع بنمو شهري</p></div>
 <section class="panel">
 <label for="p">سعر الوحدة</label><input id="p" type="number" inputmode="decimal" value="200"><label for="u">عدد الوحدات شهريًا</label><input id="u" type="number" inputmode="decimal" value="50"><label for="g">النمو الشهري %</label><input id="g" type="number" inputmode="decimal" value="5"><label for="m">عدد الأشهر</label><input id="m" type="number" inputmode="decimal" value="12">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

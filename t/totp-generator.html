@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>مولد أكواد 2FA</h1><p>أكواد متجددة من سر أو رابط otpauth مع QR للإعداد</p></div>
 <section class="panel">
 <label for="s">السر (Base32)</label><input id="s" type="text" value="GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" placeholder="" class="ltr"><label for="p">الفترة بالثواني</label><input id="p" type="number" inputmode="decimal" value="30"><label for="d">عدد الأرقام</label><input id="d" type="number" inputmode="decimal" value="6"><label for="t">الوقت (ثواني UNIX، فارغ = الآن)</label><input id="t" type="text" value="" placeholder="">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

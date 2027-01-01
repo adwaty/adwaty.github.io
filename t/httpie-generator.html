@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>مولد أوامر HTTPie</h1><p>أوامر HTTPie لأي طلب</p></div>
 <section class="panel">
 <label for="m">الطريقة</label><input id="m" type="text" value="POST" placeholder="" class="ltr"><label for="u">الرابط</label><input id="u" type="text" value="https://api.example.com/users" placeholder="" class="ltr"><label for="c">نوع المحتوى</label><input id="c" type="text" value="application/json" placeholder="" class="ltr"><label for="b">الجسم</label><div class="tiny">الجسم بصيغة JSON ويُرسل كما هو</div><textarea id="b" spellcheck="false" placeholder="{&quot;name&quot;:&quot;Ali&quot;,&quot;age&quot;:30}" class="ltr">{"name":"Ali"}</textarea>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>تشفير نص</h1><p>تحويل رسالة إلى Base64 محمي بكلمة مرور</p></div>
 <section class="panel">
 <label for="p">كلمة المرور</label><input id="p" type="text" value="pass" placeholder="" class="ltr"><label for="s">الملح (hex اختياري)</label><input id="s" type="text" value="000102030405060708090a0b0c0d0e0f" placeholder="" class="ltr"><label for="t">النص</label><textarea id="t" spellcheck="false">رسالة سرية للاختبار</textarea><label for="ct">النص المشفر (انسخه كما هو)</label><textarea id="ct" readonly spellcheck="false"></textarea>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

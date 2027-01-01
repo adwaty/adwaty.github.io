@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>تنسيق JSON</h1><p>تجميل أو تصغير JSON بمسافة بادئة تختارها</p></div>
 <section class="panel">
 <label for="t">JSON</label><textarea id="t" spellcheck="false" class="ltr">{"a":1,"b":[1,2],"c":{"d":true}}</textarea><label for="n">المسافة البادئة</label><select id="n"><option value="2">مسافتان</option><option value="4">أربع مسافات</option><option value="0">تصغير</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out ltr" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>حاسبة تكلفة الكهرباء</h1><p>تكلفة تشغيل جهاز يومياً وشهرياً وسنوياً</p></div>
 <section class="panel">
 <label for="w">القدرة بالواط</label><input id="w" type="number" inputmode="decimal" value="2000"><label for="h">ساعات التشغيل يوميًا</label><input id="h" type="number" inputmode="decimal" value="4"><label for="d">عدد الأيام</label><input id="d" type="number" inputmode="decimal" value="30"><label for="p">سعر الكيلوواط/ساعة</label><input id="p" type="number" inputmode="decimal" value="2.5">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

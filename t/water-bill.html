@@ -34,7 +34,7 @@
 <section class="panel">
 <label for="m3">الاستهلاك الشهري (متر مكعب)</label><input id="m3" type="number" inputmode="decimal">
 <label for="sewage">الصرف الصحي</label><select id="sewage"><option value="1">مشترك في الصرف</option><option value="0">بدون صرف صحي</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 
 </section>

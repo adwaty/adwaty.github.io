@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>السعرات المحروقة</h1><p>حسب النشاط والوزن والمدة</p></div>
 <section class="panel">
 <label for="m">النشاط</label><select id="m"><option value="3.5">مشي</option><option value="9.8">جري</option><option value="7.5">دراجة</option><option value="6">سباحة</option><option value="4">تمارين أثقال</option><option value="8">كرة قدم</option><option value="7">حبل قفز</option></select><label for="w">الوزن (كجم)</label><input id="w" type="number" inputmode="decimal"><label for="t">المدة (دقائق)</label><input id="t" type="number" inputmode="decimal">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

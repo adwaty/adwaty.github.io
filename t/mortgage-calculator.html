@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>حاسبة الرهن العقاري</h1><p>القسط الشهري وإجمالي الفائدة والسداد</p></div>
 <section class="panel">
 <label for="p">مبلغ التمويل</label><input id="p" type="number" inputmode="decimal" value="800000"><label for="r">الفائدة السنوية %</label><input id="r" type="number" inputmode="decimal" value="11"><label for="y">عدد السنوات</label><input id="y" type="number" inputmode="decimal" value="20">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

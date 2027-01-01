@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>وقت التنزيل</h1><p>كم يستغرق تنزيل ملف</p></div>
 <section class="panel">
 <label for="s">حجم الملف</label><input id="s" type="number" inputmode="decimal" placeholder="مثال: 1.5"><label for="u">الوحدة</label><select id="u"><option value="1">ميغابايت</option><option value="1024">غيغابايت</option><option value="1048576">تيرابايت</option></select><label for="v">سرعة الإنترنت (ميغابت/ث)</label><input id="v" type="number" inputmode="decimal" placeholder="مثال: 20">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

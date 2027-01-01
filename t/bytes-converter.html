@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محول البايتات</h1><p>تحويل وحدات البيانات فوراً</p></div>
 <section class="panel">
 <label for="v">القيمة</label><input id="v" type="number" inputmode="decimal" value="1"><label for="f">من</label><select id="f"><option value="b">بايت</option><option value="kb">كيلوبايت</option><option value="mb" selected>ميجابايت</option><option value="gb">جيجابايت</option><option value="tb">تيرابايت</option></select><label for="t">إلى</label><select id="t"><option value="b">بايت</option><option value="kb">كيلوبايت</option><option value="mb">ميجابايت</option><option value="gb" selected>جيجابايت</option><option value="tb">تيرابايت</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

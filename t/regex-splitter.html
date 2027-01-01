@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>تقسيم بـRegex</h1><p>تقسيم النص بتعبير نمطي</p></div>
 <section class="panel">
 <label for="t">النص</label><div class="tiny">النص الذي تبحث فيه، والنمط في الحقل الثاني</div><textarea id="t" spellcheck="false" placeholder="أحمد, سارة; محمد | ليلى">أحمد, سارة; محمد | ليلى</textarea><label for="p">النمط</label><input id="p" type="text" value="[,;|]" placeholder="" class="ltr">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

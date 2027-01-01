@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>استخراج مطابقات Regex</h1><p>سحب كل مطابقة أو مجموعة التقاط في قائمة</p></div>
 <section class="panel">
 <label for="p">التعبير النمطي</label><input id="p" type="text" value="[a-z]+@[a-z.]+" placeholder="" class="ltr"><label for="t">النص</label><div class="tiny">النص الذي تبحث فيه، والتعبير النمطي في الحقل الأول</div><textarea id="t" spellcheck="false" placeholder="ali@site.com و sara@mail.org">ali@site.com و sara@mail.org</textarea>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

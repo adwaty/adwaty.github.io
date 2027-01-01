@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>ملعب JavaScript</h1><p>تشغيل JavaScript مع طرفية وبدون شبكة</p></div>
 <section class="panel">
 <label for="code">JavaScript</label><textarea id="code" spellcheck="false" rows="8" class="ltr">console.log(2 + 2);
-console.log([1,2,3].map(x => x * 2));</textarea><div class="row"><span id="run" hidden></span></div><div class="out ltr" id="out">الخرج يظهر هنا.</div>
+console.log([1,2,3].map(x => x * 2));</textarea><div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div><div class="out ltr" id="out">الخرج يظهر هنا.</div>
 <div class="row"><span id="run" hidden></span></div>
 
 </section>

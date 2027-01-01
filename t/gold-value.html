@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>قيمة الذهب</h1><p>قيمة ذهب حسب الوزن والعيار</p></div>
 <section class="panel">
 <label for="w">الوزن (غرام)</label><input id="w" type="number" inputmode="decimal"><label for="k">العيار</label><select id="k"><option value="24">24</option><option value="22">22</option><option value="21">21</option><option value="18">18</option></select><label for="p">سعر غرام عيار 24</label><input id="p" type="number" inputmode="decimal">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

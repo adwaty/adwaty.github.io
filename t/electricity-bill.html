@@ -34,7 +34,7 @@
 <section class="panel">
 <label for="kwh">الاستهلاك الشهري (كيلووات ساعة)</label><input id="kwh" type="number" inputmode="decimal">
 <label for="type">نوع الاستخدام</label><select id="type"><option value="home">منزلي</option><option value="shop">محل تجاري</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 
 </section>

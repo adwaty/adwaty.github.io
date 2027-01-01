@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>مولد بيانات وهمية</h1><p>مستخدمون وطلبات اصطناعية بصيغ JSON وCSV وSQL</p></div>
 <section class="panel">
 <label for="n">عدد الصفوف</label><input id="n" type="number" inputmode="decimal" value="3"><label for="s">البذرة</label><input id="s" type="number" inputmode="decimal" value="7"><label for="f">الصيغة</label><select id="f"><option value="json">JSON</option><option value="csv">CSV</option><option value="sql">SQL INSERT</option></select>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out ltr" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

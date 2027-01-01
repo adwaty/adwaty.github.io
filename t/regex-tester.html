@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>اختبار التعبيرات النمطية</h1><p>مطابقة حية ومجموعات التقاط واستبدال</p></div>
 <section class="panel">
 <label for="p">التعبير النمطي</label><input id="p" type="text" value="\d+" placeholder="" class="ltr"><label for="f">الأعلام</label><input id="f" type="text" value="g" placeholder="" class="ltr"><label for="t">النص</label><div class="tiny">النص الذي تبحث فيه، والتعبير النمطي في الحقل الأول</div><textarea id="t" spellcheck="false" placeholder="رقم 12 ورقم 34">رقم 12 ورقم 34</textarea>
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

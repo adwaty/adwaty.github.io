@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>تهريب Regex</h1><p>تهريب الحروف الخاصة ليطابق النص حرفياً</p></div>
 <section class="panel">
 <label for="s">النص</label><input id="s" type="text" value="file.name+1 (copy)" placeholder="" class="ltr">
-<div class="row"><span id="run" hidden></span></div>
+<div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
 <ul class="rel"><li><a href="/t/regex-tester.html">اختبار التعبيرات النمطية</a></li><li><a href="/t/diff-checker.html">مقارنة الفروق</a></li><li><a href="/t/jwt-decoder.html">فك JWT</a></li><li><a href="/t/base64.html">ترميز Base64</a></li><li><a href="/t/base64-decode.html">فك Base64</a></li></ul>
