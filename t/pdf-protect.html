@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=ec2d2305">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حماية PDF", "url": "https://adwaty.github.io/t/pdf-protect.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حماية PDF</h1><p>تشفير الملف بكلمة مرور AES-256</p></div>
 <section class="panel">
-<script src="/assets/vendor/pdf-lib-secure.min.js"></script><script src="/assets/vendor/pdf.min.js"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><label for="pw">كلمة مرور لفتح الملف</label><input id="pw" type="text" value="" placeholder=""><label for="ow">كلمة مرور المالك (اختياري)</label><input id="ow" type="text" value="" placeholder=""><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PDF</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
+<script src="/assets/vendor/pdf-lib-secure.min.js?v=874d4260"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><label for="pw">كلمة مرور لفتح الملف</label><input id="pw" type="text" value="" placeholder=""><label for="ow">كلمة مرور المالك (اختياري)</label><input id="ow" type="text" value="" placeholder=""><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PDF</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
 </section>
@@ -40,7 +40,7 @@
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تشفّر الأداة الملف بكلمة مرور قوية AES-256 فلا يفتحه إلا من يعرفها. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
-<script src="/assets/ui.js?v=3"></script>
+<script src="/assets/ui.js?v=8cabd62c"></script>
 <script>
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
