@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9084ac95">
+<link rel="stylesheet" href="/assets/site.css?v=8f01395f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "تغيير مقاس دفعة صور", "url": "https://adwaty.github.io/t/batch-resize.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -34,6 +34,7 @@
 <section class="panel">
 <label for="f">اختر صورًا</label><input id="f" type="file" multiple accept="image/*"><label for="w">العرض</label><input id="w" type="number" inputmode="decimal" value="800"><div class="out" id="out">لم يتم اختيار صور بعد.</div><label for="list">النتائج</label><textarea id="list" readonly spellcheck="false"></textarea>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<span id="run" hidden></span>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

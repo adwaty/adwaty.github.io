@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9084ac95">
+<link rel="stylesheet" href="/assets/site.css?v=8f01395f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "عدّ كلمات PDF", "url": "https://adwaty.github.io/t/pdf-word-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -34,6 +34,7 @@
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<span id="run" hidden></span>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

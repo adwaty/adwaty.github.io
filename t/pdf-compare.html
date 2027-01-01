@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9084ac95">
+<link rel="stylesheet" href="/assets/site.css?v=8f01395f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مقارنة PDF", "url": "https://adwaty.github.io/t/pdf-compare.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -34,6 +34,7 @@
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><label for="f">الملف الأول</label><input id="f" type="file" accept="application/pdf"><label for="f2">الملف الثاني</label><input id="f2" type="file" accept="application/pdf"><div class="out" id="out">لم يتم اختيار ملفين بعد.</div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<span id="run" hidden></span>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
