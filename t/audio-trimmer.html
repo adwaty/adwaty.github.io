@@ -58,7 +58,7 @@ function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var cv=$('cv'), buf=null, sel=null, playing=false;
 var W=Math.max(280, Math.min(900, (window.innerWidth||360)-70));
 cv.width=W; cv.height=140;
-function paint(){ if(!buf) return; UI.audio.drawWave(cv,buf,{a:sel.get().a,b:sel.get().b}); update(); }
+function paint(){ if(!buf||!sel) return; UI.audio.drawWave(cv,buf,{a:sel.get().a,b:sel.get().b}); update(); }
 function update(){
   var r=sel.get(), d=buf.duration, a=r.a*d, b=r.b*d;
   $('tc').textContent=UI.audio.time(a)+' — '+UI.audio.time(b)+' / '+UI.audio.time(d);
