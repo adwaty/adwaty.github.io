@@ -32,9 +32,6 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حاسبة النوم</h1><p>أوقات النوم المناسبة حسب دورات 90 دقيقة</p></div>
 <section class="panel">
-function fmt(x,d){d=(d===undefined)?2:d;return (+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});}
-const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
-const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
 <label for="w">وقت الاستيقاظ</label><input id="w" type="text">
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
@@ -54,11 +51,10 @@ const txt=id=>{const e=$(id);return e?String(e.value):'';};
 const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
 const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-function fmt(x,d){d=(d===undefined)?2:d;return (+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});}
 const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
 const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
+
+function go(){
 var RUN=v=>{if(!v.w)return '';const [h,m]=v.w.split(':').map(Number),t=h*60+m,f=x=>{x=((x%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');};
       return [6,5,4].map(c=>`${f(t-c*90-15)}  (${c} دورات = ${c*1.5} ساعات)`).join('\n')+'\n(مع احتساب 15 دقيقة للنوم)';};
 

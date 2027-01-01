@@ -32,9 +32,6 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حجم الأشكال ومساحتها السطحية</h1><p>مكعب، متوازي مستطيلات، أسطوانة، كرة، مخروط</p></div>
 <section class="panel">
-function fmt(x,d){d=(d===undefined)?2:d;return (+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});}
-const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
-const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
 <label for="s">الشكل</label><select id="s"><option value="cube">مكعب (أ = الضلع)</option><option value="box">متوازي مستطيلات (أ، ب، ج)</option><option value="cyl">أسطوانة (أ = نصف القطر، ب = الارتفاع)</option><option value="sph">كرة (أ = نصف القطر)</option><option value="cone">مخروط (أ = نصف القطر، ب = الارتفاع)</option></select><label for="a">أ</label><input id="a" type="number" inputmode="decimal"><label for="b">ب</label><input id="b" type="number" inputmode="decimal"><label for="c">ج</label><input id="c" type="number" inputmode="decimal">
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
@@ -54,11 +51,10 @@ const txt=id=>{const e=$(id);return e?String(e.value):'';};
 const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
 const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-function fmt(x,d){d=(d===undefined)?2:d;return (+x.toFixed(d)).toLocaleString('en',{maximumFractionDigits:d});}
 const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
 const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
+
+function go(){
 var RUN=v=>{const a=+v.a,b=+v.b,c=+v.c;if(!a)return '';const P=Math.PI,r={cube:[a**3,6*a*a],box:[a*b*c,2*(a*b+b*c+a*c)],cyl:[P*a*a*b,2*P*a*(a+b)],sph:[4/3*P*a**3,4*P*a*a],cone:[P*a*a*b/3,P*a*(a+Math.hypot(a,b))]}[v.s];if(r.some(x=>!x))return '';return `الحجم: ${fmt(r[0],4)}\nالمساحة السطحية: ${fmt(r[1],4)}`;};
 
 function calc(){
