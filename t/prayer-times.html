@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=e3995129">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مواقيت الصلاة", "url": "https://adwaty.github.io/t/prayer-times.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
+<style>.nextp{font-weight:700;font-size:16px;color:var(--ink);background:var(--card-2);border-radius:12px;padding:10px 12px;margin-bottom:12px}</style>
 </head>
 <body>
 <header class="site-head"><div class="bar">
@@ -32,6 +33,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>مواقيت الصلاة</h1><p>مواقيت الصلاة فلكيًا لأي مدينة</p></div>
 <section class="panel">
+<div id="nextp" class="nextp">الصلاة القادمة: —</div>
 <label for="city">المدينة</label><select id="city"><option value="cairo">القاهرة</option>
 <option value="giza">الجيزة</option>
 <option value="alex">الإسكندرية</option>
@@ -167,6 +169,7 @@ function CORE(v){
  var method=v.method||'egypt', school=parseFloat(v.asr)||1;
  var t=dayTimes(lat,lon,y,mo,da,method,school,tzH);
  var now=v.now?new Date(v.now):new Date();
+ function setNext(v){var el=$('nextp');if(el)el.textContent='الصلاة القادمة: '+v;}
  var names=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
  var rows=[];
  for(var i=0;i<names.length;i++)rows.push([names[i][1],hhmm(t[names[i][0]])]);
@@ -178,15 +181,15 @@ function CORE(v){
  var label={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
  var nowLocal=new Date(now.getTime()+tzH*3600000);
  var isToday=(nowLocal.getUTCFullYear()===y&&nowLocal.getUTCMonth()+1===mo&&nowLocal.getUTCDate()===da);
- if(!isToday){next=null;rows.push(['الصلاة القادمة','—']);}
+ if(!isToday){next=null;setNext('—');}
  else if(next){
    var diff=Math.round((next.at-cur)/60000), h=Math.floor(diff/60), mi=diff%60;
-   rows.push(['الصلاة القادمة',label[next.k]+' بعد '+(h>0?h+' س و ':'')+mi+' د']);
+   setNext(label[next.k]+' بعد '+(h>0?h+' س و ':'')+mi+' د');
  } else if(isToday){
    var tomorrow=dayTimes(lat,lon,y,mo,da+1,method,school,tzH);
    var at2=baseUTC+86400000+tomorrow.fajr*3600000;
    var diff2=Math.round((at2-cur)/60000);
-   rows.push(['الصلاة القادمة','الفجر بعد '+Math.floor(diff2/60)+' س و '+(diff2%60)+' د']);
+   setNext('الفجر بعد '+Math.floor(diff2/60)+' س و '+(diff2%60)+' د');
  }
  // 7 day table
  var th=['التاريخ','الفجر','الظهر','العصر','المغرب','العشاء'], tr=[];

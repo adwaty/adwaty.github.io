@@ -32,25 +32,13 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حاسبة الميراث</h1><p>توزيع التركة على الورثة</p></div>
 <section class="panel">
-<label for="estate">قيمة التركة بعد الديون والوصية</label><input id="estate" type="number" inputmode="decimal" value="100000">
-<label for="husband">الزوج</label><select id="husband"><option value="0">لا</option><option value="1">نعم</option></select>
-<label for="wives">عدد الزوجات</label><input id="wives" type="number" inputmode="numeric" value="0">
-<label for="father">الأب</label><select id="father"><option value="0">لا</option><option value="1">نعم</option></select>
-<label for="mother">الأم</label><select id="mother"><option value="0">لا</option><option value="1">نعم</option></select>
-<label for="gfather">الجد (أب الأب)</label><select id="gfather"><option value="0">لا</option><option value="1">نعم</option></select>
-<label for="gmother">الجدة</label><select id="gmother"><option value="0">لا</option><option value="1">نعم</option></select>
-<label for="sons">عدد الأبناء</label><input id="sons" type="number" inputmode="numeric" value="0">
-<label for="daughters">عدد البنات</label><input id="daughters" type="number" inputmode="numeric" value="0">
-<label for="gsons">عدد أبناء الابن</label><input id="gsons" type="number" inputmode="numeric" value="0">
-<label for="gdaughters">عدد بنات الابن</label><input id="gdaughters" type="number" inputmode="numeric" value="0">
-<label for="brothers">الإخوة الأشقاء</label><input id="brothers" type="number" inputmode="numeric" value="0">
-<label for="sisters">الأخوات الشقيقات</label><input id="sisters" type="number" inputmode="numeric" value="0">
-<label for="pbrothers">الإخوة لأب</label><input id="pbrothers" type="number" inputmode="numeric" value="0">
-<label for="psisters">الأخوات لأب</label><input id="psisters" type="number" inputmode="numeric" value="0">
-<label for="usibs">الإخوة لأم (ذكور وإناث)</label><input id="usibs" type="number" inputmode="numeric" value="0">
+<label for="estate">قيمة التركة بعد الديون والوصية</label> <input id="estate" type="number" inputmode="decimal" value="100000">
+<details class="more"><summary>الزوج أو الزوجة</summary><label for="husband">الزوج</label> <select id="husband"><option value="0">لا</option><option value="1">نعم</option></select> <label for="wives">عدد الزوجات</label> <input id="wives" type="number" inputmode="numeric" value="0"></details>
+<details class="more"><summary>الأصول: الأب والأم والأجداد</summary><label for="father">الأب</label> <select id="father"><option value="0">لا</option><option value="1">نعم</option></select> <label for="mother">الأم</label> <select id="mother"><option value="0">لا</option><option value="1">نعم</option></select> <label for="gfather">الجد (أب الأب)</label> <select id="gfather"><option value="0">لا</option><option value="1">نعم</option></select> <label for="gmother">الجدة</label> <select id="gmother"><option value="0">لا</option><option value="1">نعم</option></select></details>
+<details class="more"><summary>الأبناء والأحفاد</summary><label for="sons">عدد الأبناء</label> <input id="sons" type="number" inputmode="numeric" value="0"> <label for="daughters">عدد البنات</label> <input id="daughters" type="number" inputmode="numeric" value="0"> <label for="gsons">عدد أبناء الابن</label> <input id="gsons" type="number" inputmode="numeric" value="0"> <label for="gdaughters">عدد بنات الابن</label> <input id="gdaughters" type="number" inputmode="numeric" value="0"></details>
+<details class="more"><summary>الإخوة والأخوات</summary><label for="brothers">الإخوة الأشقاء</label> <input id="brothers" type="number" inputmode="numeric" value="0"> <label for="sisters">الأخوات الشقيقات</label> <input id="sisters" type="number" inputmode="numeric" value="0"> <label for="pbrothers">الإخوة لأب</label> <input id="pbrothers" type="number" inputmode="numeric" value="0"> <label for="psisters">الأخوات لأب</label> <input id="psisters" type="number" inputmode="numeric" value="0"> <label for="usibs">الإخوة لأم (ذكور وإناث)</label> <input id="usibs" type="number" inputmode="numeric" value="0"></details>
 <div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
-
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
