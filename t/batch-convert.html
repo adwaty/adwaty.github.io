@@ -34,6 +34,7 @@
 <section class="panel">
 <label for="f">اختر صورًا</label><input id="f" type="file" multiple accept="image/*"><label for="o">الصيغة</label><select id="o"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select><label for="q">الجودة</label><input id="q" type="number" inputmode="decimal" value="0.85">
 <div class="out" id="out">لم يتم اختيار صور بعد.</div>
+<div class="acts" id="acts" hidden><a class="btn fit" id="dl" download="adwaty-batch.zip">تنزيل الكل (ZIP)</a></div>
 <label for="list">النتائج</label><textarea id="list" readonly spellcheck="false"></textarea>
 
 <span id="run" hidden></span>
@@ -41,6 +42,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=f18f6379"></script>
+<script src="/assets/zip.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
@@ -72,7 +74,7 @@ function loadAll(){
 async function run(){
   try{
     var items=await loadAll();
-    var mime=txt('o'), q=Math.min(1,Math.max(0.3,num('q')||0.85)), lines=[];
+    var mime=txt('o'), q=Math.min(1,Math.max(0.3,num('q')||0.85)), lines=[], files=[];
     for(var i=0;i<items.length;i++){
       var c=document.createElement('canvas');
       c.width=items[i].img.width; c.height=items[i].img.height;
@@ -80,8 +82,11 @@ async function run(){
       if(mime==='image/jpeg'){g2.fillStyle='#ffffff';g2.fillRect(0,0,c.width,c.height);}
       g2.drawImage(items[i].img,0,0);
       var blob=await new Promise(function(res){c.toBlob(res,mime,q);});
+      var ext=(mime==='image/jpeg')?'.jpg':((mime==='image/webp')?'.webp':'.png');
+      files.push({name:items[i].file.name.replace(/\.[^.]+$/,'')+ext, blob:blob});
       lines.push(items[i].file.name+' → '+Math.round(blob.size/1024)+' كيلوبايت');
     }
+    await UI.batchReady(files);
     var t=$('list'); if(t) t.value=lines.join(String.fromCharCode(10));
     res([['عدد الصور',items.length],['الصيغة',mime],['الحالة','تم التحويل']]);
   }catch(e){out(e.message);}

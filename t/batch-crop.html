@@ -34,6 +34,7 @@
 <section class="panel">
 <label for="f">اختر صورًا</label><input id="f" type="file" multiple accept="image/*"><label for="r">النسبة</label><select id="r"><option value="1:1">1:1</option><option value="4:5">4:5</option><option value="16:9">16:9</option><option value="9:16">9:16</option></select>
 <div class="out" id="out">لم يتم اختيار صور بعد.</div>
+<div class="acts" id="acts" hidden><a class="btn fit" id="dl" download="adwaty-batch.zip">تنزيل الكل (ZIP)</a></div>
 <label for="list">النتائج</label><textarea id="list" readonly spellcheck="false"></textarea>
 
 <span id="run" hidden></span>
@@ -41,6 +42,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=f18f6379"></script>
+<script src="/assets/zip.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
@@ -74,7 +76,7 @@ async function run(){
     var items=await loadAll();
     var r=txt('r').split(':');
     var rw=parseFloat(r[0]),rh=parseFloat(r[1]);
-    var lines=[];
+    var lines=[], files=[];
     for(var i=0;i<items.length;i++){
       var img=items[i].img;
       var targetW=img.width, targetH=Math.round(img.width*rh/rw);
@@ -82,8 +84,11 @@ async function run(){
       var x=Math.round((img.width-targetW)/2), y=Math.round((img.height-targetH)/2);
       var c=document.createElement('canvas'); c.width=targetW; c.height=targetH;
       c.getContext('2d').drawImage(img,x,y,targetW,targetH,0,0,targetW,targetH);
+      var blob=await new Promise(function(r){c.toBlob(r,'image/png');});
+      files.push({name:items[i].file.name.replace(/\.[^.]+$/,'')+'.png', blob:blob});
       lines.push(items[i].file.name+' → '+targetW+'×'+targetH);
     }
+    await UI.batchReady(files);
     var t=$('list'); if(t) t.value=lines.join(String.fromCharCode(10));
     res([['عدد الصور',items.length],['النسبة',txt('r')],['الحالة','تم القص']]);
   }catch(e){out(e.message);}
