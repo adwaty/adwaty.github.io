@@ -32,7 +32,8 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>مستخرج ZIP</h1><p>تصفح ملف ZIP واستخراج ملفات مختارة</p></div>
 <section class="panel">
-<label for="f">اختر ملف ZIP</label><input id="f" type="file"><label for="n">اسم الملف المطلوب (فارغ = الكل)</label><input id="n" type="text" value="" placeholder=""><div class="out" id="out">لم يتم اختيار ملف بعد.</div><label for="txt">نص الملف المستخرج</label><textarea id="txt" readonly spellcheck="false"></textarea>
+<label for="f">اختر ملف ZIP</label><input id="f" type="file"><label for="n">اسم الملف المطلوب (فارغ = الكل)</label><input id="n" type="text" value="" placeholder=""><div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="out" id="out">لم يتم اختيار ملف بعد.</div><label for="txt">نص الملف المستخرج</label><textarea id="txt" readonly spellcheck="false"></textarea>
 
 <span id="run" hidden></span>
 </section>
