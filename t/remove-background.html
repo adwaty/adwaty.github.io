@@ -38,7 +38,8 @@
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="no-bg.png">تنزيل PNG</a>
+<a class="btn fit" id="dl" hidden download="no-bg.png">تنزيل PNG</a>
+<div class="row">
 <button class="btn ghost fit" type="button" id="sh">مشاركة</button>
 <button class="btn ghost fit" type="button" id="ex">مثال</button>
 <button class="btn ghost fit" type="button" id="un">تراجع</button></div>
@@ -86,12 +87,13 @@ function draw(){
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
   var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
+  stats([[tol,'الحساسية'],[w+'×'+h,'المقاس']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
   UI.readImage(f).then(function(im){ img=im; ok(); draw(); cmp.show(true); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
 });
-UI.slider($('t'),{format:function(v){return v;}, onInput:function(v){ tol=v; pv.schedule(); if(cmp.enabled()) cmp.paint(); }});
+UI.slider($('t'),{format:function(v){return v;}, onInput:function(v){ tol=v; draw(); }});
 
 var P=UI.persist('remove-background');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
@@ -101,7 +103,17 @@ $('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'remove-
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
 
-$('f').addEventListener('change',function(){ if(this.files&&this.files.length){ document.querySelector('.panel').classList.add('has-file'); } });
+function resetForNewFile(){
+  document.querySelector('.panel').classList.add('has-file');
+  P.clear();
+  var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
+  [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){
+    r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  [].forEach.call(document.querySelectorAll('.tchips,.sws'),function(g){ if(g.firstChild) g.firstChild.click(); });
+  if(typeof box!=='undefined' && box && box.reset) box.reset();
+}
+$('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
 </script>
 </body>
 </html>

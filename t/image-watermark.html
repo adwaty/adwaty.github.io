@@ -40,7 +40,8 @@
 <div id="c"></div>
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="watermark.png">تنزيل</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
+<a class="btn fit" id="dl" hidden download="watermark.png">تنزيل</a>
+<div class="row"><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
 <label class="chg" for="f">تغيير الصورة</label>
 </section>
 
@@ -97,7 +98,17 @@ $('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-w
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
 
-$('f').addEventListener('change',function(){ if(this.files&&this.files.length){ document.querySelector('.panel').classList.add('has-file'); } });
+function resetForNewFile(){
+  document.querySelector('.panel').classList.add('has-file');
+  P.clear();
+  var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
+  [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){
+    r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  [].forEach.call(document.querySelectorAll('.tchips,.sws'),function(g){ if(g.firstChild) g.firstChild.click(); });
+  if(typeof box!=='undefined' && box && box.reset) box.reset();
+}
+$('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
 </script>
 </body>
 </html>

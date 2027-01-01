@@ -41,7 +41,8 @@
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<div class="row"><a class="btn fit" id="dl" hidden download="text.png">تنزيل PNG</a>
+<a class="btn fit" id="dl" hidden download="text.png">تنزيل PNG</a>
+<div class="row">
 <button class="btn ghost fit" type="button" id="sh">مشاركة</button>
 <button class="btn ghost fit" type="button" id="ex">مثال</button>
 <button class="btn ghost fit" type="button" id="un">تراجع</button></div>
@@ -69,7 +70,6 @@ function render(g,w,h){
   g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=size*0.15;
   g.fillText($('t').value||'', (rect.x+rect.w/2)*w, (rect.y+rect.h/2)*h);
   g.restore();
-  stats([[Math.round(size)+' px','حجم الخط على الصورة'],[w+'×'+h,'المقاس']]);
 }
 function draw(){
   if(!img) return;
@@ -78,6 +78,7 @@ function draw(){
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   $('empty').style.display='none';
   var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
+  stats([[fs+' px','حجم الخط'],[w+'×'+h,'المقاس']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -90,7 +91,7 @@ $('f').addEventListener('change',function(e){
   }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
 });
 $('t').addEventListener('input',function(){ pv.schedule(); });
-UI.slider($('s'),{format:function(v){return v+' px';}, onInput:function(v){ fs=v; pv.schedule(); }});
+UI.slider($('s'),{format:function(v){return v+' px';}, onInput:function(v){ fs=v; draw(); }});
 UI.swatches($('c'),['#ffffff','#131022','#f4c542','#e8503a','#3aa0e8'],function(c){ col=c; pv.schedule(); });
 
 var P=UI.persist('add-text-to-image');
@@ -100,7 +101,17 @@ $('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'add-tex
 if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
 
 
-$('f').addEventListener('change',function(){ if(this.files&&this.files.length){ document.querySelector('.panel').classList.add('has-file'); } });
+function resetForNewFile(){
+  document.querySelector('.panel').classList.add('has-file');
+  P.clear();
+  var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
+  [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){
+    r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  [].forEach.call(document.querySelectorAll('.tchips,.sws'),function(g){ if(g.firstChild) g.firstChild.click(); });
+  if(typeof box!=='undefined' && box && box.reset) box.reset();
+}
+$('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
 </script>
 </body>
 </html>
