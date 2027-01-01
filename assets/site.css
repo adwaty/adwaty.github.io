@@ -414,3 +414,9 @@ footer a{color:var(--muted);text-decoration:underline}
 .aud .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);direction:ltr}
 .pv video{display:block;width:100%;height:auto;background:#000}
 .pv.tl{min-height:64px}
+.pthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.pthumb{position:relative;background:var(--card-2);border:2px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;cursor:grab}
+.pthumb canvas{display:block;width:100%;height:auto}
+.pthumb .pnum{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:999px}
+.pthumb.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.pthumb.drag{opacity:.6;transform:scale(.96)}
