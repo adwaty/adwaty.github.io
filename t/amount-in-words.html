@@ -56,10 +56,11 @@ function go(){
 var S=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
 var T=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
 var H=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+function hud(w){return w.replace(/^مئتان/,'مئتا');}
 function w3(n){var h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(H[h]);if(r){if(r<20)p.push(S[r]);else if(r%10===0)p.push(T[Math.floor(r/10)]);else p.push(S[r%10]+' و'+T[Math.floor(r/10)]);}return p.join(' و');}
-function sc(k,a,b,c,d){if(k===1)return a;if(k===2)return b;if(k>=3&&k<=10)return w3(k)+' '+c;return w3(k)+' '+d;}
-function words(n){n=Math.floor(n);if(n===0)return 'صفر';var m=Math.floor(n/1000000),rest=n%1000000,th=Math.floor(rest/1000),u=rest%1000,p=[];if(m)p.push(sc(m,'مليون','مليونان','ملايين','مليون'));if(th)p.push(sc(th,'ألف','ألفان','آلاف','ألف'));if(u)p.push(w3(u));return p.join(' و');}
-var n=Math.floor(num('n'));res([['المبلغ بالحروف','فقط '+words(n)+' جنيهًا مصريًا لا غير'],['بالأرقام',n]]);
+function sc(k,a,b,c,d,e){if(k===1)return a;if(k===2)return b;var w=w3(k);if(k>=3&&k<=10)return w+' '+c;var last=k%100;var noun=(last>=11)?e:d;if(last===0&&k>=200)w=hud(w);return w+' '+noun;}
+function words(n){n=Math.floor(n);if(n===0)return 'صفر';var m=Math.floor(n/1000000),rest=n%1000000,th=Math.floor(rest/1000),u=rest%1000,p=[];if(m)p.push(sc(m,'مليون','مليونان','ملايين','مليون','مليونًا'));if(th)p.push(sc(th,'ألف','ألفان','آلاف','ألف','ألفًا'));if(u)p.push(w3(u));return p.join(' و');}
+var n=Math.floor(num('n'));var last=n%100;var tail=n===1?'جنيه واحد':(n===2?'جنيهان':(words(n)+' '+(last===1?'جنيه':(last===2?'جنيهان':(last>=3&&last<=10?'جنيهات':(last>=11?'جنيهًا':'جنيه'))))));var adj=(n===1||last===1||last===0)?'مصري':(n===2||last===2?'مصريان':(last>=3&&last<=10?'مصرية':'مصريًا'));res([['المبلغ بالحروف','فقط '+tail+' '+adj+' لا غير'],['بالأرقام',n]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});

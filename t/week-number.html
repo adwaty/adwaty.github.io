@@ -53,7 +53,7 @@ const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function go(){
-var d=new Date(txt('d')+'T00:00:00Z');var t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));var dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);var f=new Date(Date.UTC(t.getUTCFullYear(),0,4));var fn=(f.getUTCDay()+6)%7;f.setUTCDate(f.getUTCDate()-fn+3);res([['رقم الأسبوع',1+Math.round((t-f)/604800000)],['السنة',t.getUTCFullYear()]]);
+var d=new Date(txt('d')+'T00:00:00Z');var t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));var dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);var f=new Date(Date.UTC(t.getUTCFullYear(),0,4));var fn=(f.getUTCDay()+6)%7;f.setUTCDate(f.getUTCDate()-fn+3);res([['رقم الأسبوع',1+Math.round((t-f)/604800000)],['السنة',String(t.getUTCFullYear())]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
