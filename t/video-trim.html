@@ -153,6 +153,17 @@ $('dl').addEventListener('click',function(){
   if(playP&&playP.catch) playP.catch(function(){});
   recorder.start(200);
   pump();
+  var startAt=v.currentTime;
+  setTimeout(function(){
+    if(!recorder || recorder.state!=='recording') return;
+    if(Math.abs(v.currentTime-startAt)<0.05 && v.paused){
+      drawing=false;
+      try{ recorder.onstop=null; recorder.stop(); }catch(e){}
+      recorder=null; chunks=[];
+      self.textContent='تنزيل المقطع'; self.disabled=false;
+      fail('المتصفح منع تشغيل الفيديو تلقائيًا. اضغط «تشغيل المقطع» أولًا، ثم اضغط تنزيل المقطع مرة أخرى.');
+    }
+  },1500);
   var tick=function(){
     if(v.currentTime>=b-0.03 || v.ended){ drawing=false; v.pause(); try{ recorder.stop(); }catch(e){} v.ontimeupdate=null; return; }
     requestAnimationFrame(tick);
