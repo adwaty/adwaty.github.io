@@ -406,3 +406,9 @@ footer a{color:var(--muted);text-decoration:underline}
 .panel:not(.has-file) .pv{display:none}
 .chg{display:none;order:7;margin-top:14px;text-align:center;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 .panel.has-file .chg{display:block}
+.ah{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);cursor:ew-resize;touch-action:none}
+.ah:before{content:"";position:absolute;top:0;bottom:0;left:-9px;right:-9px}
+.ah:after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;left:-7px;border-radius:50%;background:var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.ah.a-end:after{left:-9px}
+.aud{display:flex;gap:8px;align-items:center;margin-top:10px}
+.aud .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);direction:ltr}

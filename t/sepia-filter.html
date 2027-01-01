@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
+<link rel="stylesheet" href="/assets/site.css?v=4f5651bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "فلتر سيبيا", "url": "https://adwaty.github.io/t/sepia-filter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -49,8 +49,8 @@
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>لمسة بنية دافئة تحاكي الصور القديمة عبر مصفوفة ألوان ثابتة. تتم المعالجة بكسل بكسل داخل متصفحك، والصورة لا تُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
-<script src="/assets/ui.js"></script>
-<script src="/assets/controls.js"></script>
+<script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -79,18 +79,24 @@ function draw(){
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
-  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
-  stats([[(function(v){return v+'%';})(p),'قوة السيبيا'],[w+'×'+h,'المقاس']]);
+  $('dl').hidden=false;
+  var ex=UI.exportDims(img);
+  stats([[(function(v){return v+'%';})(p),'قوة السيبيا'],[ex.w+'×'+ex.h,'مقاس التنزيل']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
   UI.readImage(f).then(function(im){ img=im; ok(); draw(); cmp.show(true); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
 });
 UI.slider($('p'),{format:function(v){return v+'%';}, onInput:function(v){ p=v; draw(); }});
+$('dl').addEventListener('click',function(e){
+  e.preventDefault(); if(!img) return;
+  var c=UI.exportFull(img,fx);
+  UI.save(c,'sepia-filter.png',function(size){ stats([[(function(v){return v+'%';})(p),'قوة السيبيا'],[c.width+'×'+c.height,'مقاس التنزيل'],[UI.bytes(size),'الحجم']]); });
+});
 var P=UI.persist('sepia-filter');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
 $('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'sepia-filter.png',this); });
+$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,fx),'sepia-filter.png',this); });
 function resetForNewFile(){
   document.querySelector('.panel').classList.add('has-file');
   P.clear();

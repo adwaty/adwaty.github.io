@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
+<link rel="stylesheet" href="/assets/site.css?v=4f5651bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كتابة نص على صورة", "url": "https://adwaty.github.io/t/add-text-to-image.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -54,7 +54,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
-<script src="/assets/controls.js?v=ee06c1e7"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -64,7 +64,7 @@ var img=null, cv=$('cv'), fs=64, col='#ffffff', box=null, rect={x:0.12,y:0.42,w:
 var pv=UI.preview(cv,function(g,c){ render(g,c.width,c.height); });
 function render(g,w,h){
   g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h);
-  var size=Math.max(6, fs*Math.min(w/1000,1) + (w/1000)*0);
+  var size=Math.max(6, fs*(w/Math.min(1000,img.width)));
   g.save(); g.fillStyle=col; g.textAlign='center'; g.textBaseline='middle';
   g.font='700 '+size+'px Cairo, sans-serif';
   g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=size*0.15;
@@ -77,8 +77,8 @@ function draw(){
   if(w>max){ h=Math.round(h*max/w); w=max; }
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   $('empty').style.display='none';
-  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
-  stats([[fs+' px','حجم الخط'],[w+'×'+h,'المقاس']]);
+  $('dl').hidden=false;
+  stats([[fs+' px','حجم الخط'],[UI.exportDims(img).w+'×'+UI.exportDims(img).h,'مقاس التنزيل']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -97,7 +97,7 @@ UI.swatches($('c'),['#ffffff','#131022','#f4c542','#e8503a','#3aa0e8'],function(
 var P=UI.persist('add-text-to-image');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
 $('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'add-text-to-image.png',this); });
+$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,render),'add-text-to-image.png',this); });
 if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
 
 
@@ -112,6 +112,12 @@ function resetForNewFile(){
   if(typeof box!=='undefined' && box && box.reset) box.reset();
 }
 $('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
+
+$('dl').addEventListener('click',function(e){
+  e.preventDefault(); if(!img) return;
+  var c=UI.exportFull(img,render);
+  UI.save(c,'text.png');
+});
 </script>
 </body>
 </html>

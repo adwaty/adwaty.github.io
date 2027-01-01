@@ -254,6 +254,31 @@
     host.style.margin = '10px auto 0';
   };
 
+
+  /* full-resolution export: preview stays capped, the download is rendered again at source size */
+  UI.exportDims = function(img, maxSide){
+    maxSide = maxSide || 4096;
+    var s = Math.min(1, maxSide / Math.max(img.width, img.height));
+    return {w: Math.max(1, Math.round(img.width * s)), h: Math.max(1, Math.round(img.height * s)), capped: s < 1};
+  };
+  UI.exportFull = function(img, render, maxSide){
+    var d = UI.exportDims(img, maxSide);
+    var c = document.createElement('canvas');
+    c.width = d.w; c.height = d.h;
+    render(c.getContext('2d'), d.w, d.h);
+    return c;
+  };
+  UI.save = function(canvas, filename, cb){
+    canvas.toBlob(function(blob){
+      var u = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = u; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
+      if(cb) cb(blob.size);
+    }, 'image/png');
+  };
+
   /* format bytes */
   UI.bytes = function(n){
     if(n < 1024) return n + ' بايت';

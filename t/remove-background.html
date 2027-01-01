@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
+<link rel="stylesheet" href="/assets/site.css?v=4f5651bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "إزالة الخلفية الصلبة", "url": "https://adwaty.github.io/t/remove-background.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
-<script src="/assets/controls.js?v=ee06c1e7"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -76,7 +76,7 @@ function render(g,w,h){
   }
   g.putImageData(d,0,0);
   cleared=n;
-  stats([[tol,'الحساسية'],[Math.round(n/(w*h)*100)+'%','مساحة أُزيلت'],[w+'×'+h,'المقاس']]);
+  stats([[tol,'الحساسية'],[Math.round(n/(w*h)*100)+'%','مساحة أُزيلت'],[UI.exportDims(img).w+'×'+UI.exportDims(img).h,'مقاس التنزيل']]);
   return n;
 }
 function draw(){
@@ -86,8 +86,8 @@ function draw(){
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
-  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
-  stats([[tol,'الحساسية'],[w+'×'+h,'المقاس']]);
+  $('dl').hidden=false;
+  stats([[tol,'الحساسية'],[UI.exportDims(img).w+'×'+UI.exportDims(img).h,'مقاس التنزيل']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -98,7 +98,7 @@ UI.slider($('t'),{format:function(v){return v;}, onInput:function(v){ tol=v; dra
 var P=UI.persist('remove-background');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
 $('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'remove-background.png',this); });
+$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,render),'remove-background.png',this); });
 
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
@@ -114,6 +114,12 @@ function resetForNewFile(){
   if(typeof box!=='undefined' && box && box.reset) box.reset();
 }
 $('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
+
+$('dl').addEventListener('click',function(e){
+  e.preventDefault(); if(!img) return;
+  var c=UI.exportFull(img,render);
+  UI.save(c,'no-bg.png');
+});
 </script>
 </body>
 </html>

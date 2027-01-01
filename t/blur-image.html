@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
+<link rel="stylesheet" href="/assets/site.css?v=4f5651bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "تمييع الصورة", "url": "https://adwaty.github.io/t/blur-image.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
-<script src="/assets/controls.js?v=ee06c1e7"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -67,10 +67,12 @@ var cmp=UI.compare($('pv'),cv,function(g,w,h){ g.clearRect(0,0,w,h); g.drawImage
 var pv=UI.preview(cv,function(g,c){ if(cmp.enabled()) return; render(g,c.width,c.height); });
 function render(g,w,h){
   g.clearRect(0,0,w,h);
-  g.filter = rad>0 ? 'blur('+rad+'px)' : 'none';
+  var k=w/Math.min(1000,img.width);
+  var rr=rad*k;
+  g.filter = rr>0 ? 'blur('+rr.toFixed(2)+'px)' : 'none';
   g.drawImage(img,0,0,w,h);
   g.filter = 'none';
-  stats([[rad+' px','قوة التمويه'],[w+'×'+h,'المقاس']]);
+  stats([[rad+' px','قوة التمويه'],[UI.exportDims(img).w+'×'+UI.exportDims(img).h,'مقاس التنزيل']]);
 }
 function draw(){
   if(!img) return;
@@ -79,8 +81,8 @@ function draw(){
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
-  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
-  stats([[rad+' px','قوة التمويه'],[w+'×'+h,'المقاس']]);
+  $('dl').hidden=false;
+  stats([[rad+' px','قوة التمويه'],[UI.exportDims(img).w+'×'+UI.exportDims(img).h,'مقاس التنزيل']]);
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -91,7 +93,7 @@ UI.slider($('r'),{format:function(v){return v+' px';}, onInput:function(v){ rad=
 var P=UI.persist('blur-image');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
 $('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'blur-image.png',this); });
+$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,render),'blur-image.png',this); });
 
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
@@ -107,6 +109,12 @@ function resetForNewFile(){
   if(typeof box!=='undefined' && box && box.reset) box.reset();
 }
 $('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
+
+$('dl').addEventListener('click',function(e){
+  e.preventDefault(); if(!img) return;
+  var c=UI.exportFull(img,render);
+  UI.save(c,'blurred.png');
+});
 </script>
 </body>
 </html>

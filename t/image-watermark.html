@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
+<link rel="stylesheet" href="/assets/site.css?v=4f5651bb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "علامة مائية للصور", "url": "https://adwaty.github.io/t/image-watermark.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
-<script src="/assets/controls.js?v=ee06c1e7"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
@@ -75,7 +75,7 @@ function redraw(){
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
-  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
+  $('dl').hidden=false;
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -93,7 +93,7 @@ UI.swatches($('c'),['#ffffff','#000000','#f4c542','#e8503a','#3aa0e8'],function(
 var P=UI.persist('image-watermark');
 $('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
 $('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-watermark.png',this); });
+$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,draw),'image-watermark.png',this); });
 
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
@@ -109,6 +109,12 @@ function resetForNewFile(){
   if(typeof box!=='undefined' && box && box.reset) box.reset();
 }
 $('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
+
+$('dl').addEventListener('click',function(e){
+  e.preventDefault(); if(!img) return;
+  var c=UI.exportFull(img,draw);
+  UI.save(c,'watermark.png');
+});
 </script>
 </body>
 </html>
