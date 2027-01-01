@@ -63,7 +63,7 @@ function calc(){
   var out;
   try{ out=RUN(v); }
   catch(err){ res([['الحالة','تعذر الحساب'],['السبب',String((err&&err.message)||err)]]); return; }
-  if(out==null||out===''){ res([['الحالة','أدخل القيم أولًا'],['ملاحظة','تحتاج الأداة كل الحقول المطلوبة']]); return; }
+  if(out==null||out===''){ res([['الحالة','اكتب القدرة والوزن، مثال: 100 و80']]); return; }
   var rows=String(out).split('\n').filter(function(l){return l.trim();}).map(function(line){
     var i=line.indexOf(': ');
     if(i>0) return [line.slice(0,i),line.slice(i+2)];
