@@ -96,9 +96,10 @@ kdf(pw,salt).then(function(key){
   return encText(pw,'اختبار 123',salt).then(function(made){
     return decText(pw,made).then(function(back){
       var ok=back==='اختبار 123'?'مطابق':'فشل';
-      if(!pack){res([['بصمة المفتاح',myfp],['النص المفكوك','اختبار 123'],['تحقق ذاتي',ok]]);}
-      else decText(pw,pack).then(function(txt2){res([['بصمة المفتاح',myfp],['النص المفكوك',txt2],['تحقق ذاتي',ok]]);})
-        .catch(function(e){res([['بصمة المفتاح',myfp],['النص المفكوك','فشل الفك'],['تحقق ذاتي','غير متاح'],['السبب',String(e.message||e)]]);});
+      if(!pack){res([['بصمة المفتاح',myfp],['الحالة','ألصق النص المشفر لفكّه'],['تحقق ذاتي',ok]]);return;}
+      return decText(pw,pack).then(function(txt2){res([['بصمة المفتاح',myfp],['النص المفكوك',txt2],['تحقق ذاتي',ok]]);})
+        .catch(function(e){var why=(e&&e.name==='OperationError')?'كلمة السر غير صحيحة أو النص تالف':String((e&&e.message)||e);
+          res([['بصمة المفتاح',myfp],['النص المفكوك','فشل الفك'],['تحقق ذاتي','فشل'],['السبب',why]]);});
     });
   });
 }).catch(function(e){res([['الحالة','فشل'],['السبب',String(e.message||e)]]);});
