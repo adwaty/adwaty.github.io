@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8f01395f">
+<link rel="stylesheet" href="/assets/site.css?v=47eacffc">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مولد ضوضاء CSS", "url": "https://adwaty.github.io/t/css-noise-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -61,6 +61,21 @@ var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
 go();
 
+</script>
+
+<script>
+/* autorun-input */
+(function(){
+  var panel=document.querySelector('.panel');
+  if(!panel) return;
+  var run=document.getElementById('run');
+  function fire(){ if(run) run.click(); }
+  [].forEach.call(panel.querySelectorAll('input,select,textarea'),function(el){
+    el.addEventListener('input',fire);
+    el.addEventListener('change',fire);
+  });
+  setTimeout(fire,60);
+})();
 </script>
 </body>
 </html>
