@@ -461,3 +461,5 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 .sh-grand{border-top:2px solid #111;font-weight:700;font-size:14px;padding-top:6px}
 .sh-note{margin-top:12px;font-size:11px;color:#555;border-top:1px dashed #ccc;padding-top:8px}
 @media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;inset:0;border-radius:0;padding:24px}}
+
+.panel > canvas{display:block;max-width:100%;height:auto;margin:12px auto}
