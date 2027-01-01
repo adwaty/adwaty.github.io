@@ -102,6 +102,7 @@ host.addEventListener('click', function(e){
 });
 $('dl').addEventListener('click',function(){
   if(!bytes||!state) return;
+  var s=state;
   var order=s.order;
   if(!order.length){ fail('لا توجد صفحات متبقية للتصدير.'); return; }
   var self=this; self.disabled=true; self.textContent='جاري التحضير…';

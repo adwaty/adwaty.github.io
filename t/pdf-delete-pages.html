@@ -92,6 +92,7 @@ $('un').addEventListener('click',function(){
 
 $('dl').addEventListener('click',function(){
   if(!bytes||!state) return;
+  var s=state;
   var order=s.order.filter(function(p){ return s.selected.indexOf(p)===-1; });
   if(!order.length){ fail('لا توجد صفحات متبقية للتصدير.'); return; }
   var self=this; self.disabled=true; self.textContent='جاري التحضير…';
