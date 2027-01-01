@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=ec2d2305">
+<link rel="stylesheet" href="/assets/site.css?v=59c39c37">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ضغط الصور", "url": "https://adwaty.github.io/t/image-compress.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -41,6 +41,7 @@
 <div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
 <div class="row"><a class="btn fit" id="dl" hidden download="compressed.jpg">تنزيل</a><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
+<label class="chg" for="f">تغيير الصورة</label>
 </section>
 
 <ul class="rel"><li><a href="/t/image-convert.html">تحويل صيغ الصور</a></li><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/image-rotate.html">تدوير الصور</a></li><li><a href="/t/image-metadata.html">بيانات الصورة الوصفية</a></li></ul>
@@ -97,6 +98,8 @@ $('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-c
 
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
+
+$('f').addEventListener('change',function(){ if(this.files&&this.files.length){ document.querySelector('.panel').classList.add('has-file'); } });
 </script>
 </body>
 </html>
