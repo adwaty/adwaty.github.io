@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محرر الصور</h1><p>قص وتعديل وفلاتر وتعليقات وطبقات</p></div>
 <section class="panel">
 <label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><label for="x">قص من اليسار</label><input id="x" type="number" inputmode="decimal" value="0"><label for="y">قص من الأعلى</label><input id="y" type="number" inputmode="decimal" value="0"><label for="w">عرض القص</label><input id="w" type="number" inputmode="decimal" value="0"><label for="h">ارتفاع القص</label><input id="h" type="number" inputmode="decimal" value="0"><label for="flt">فلتر</label><select id="flt"><option value="none">بدون</option><option value="noir">Noir</option><option value="warm">Warm</option><option value="gray">رمادي</option></select><label for="tx">نص اختياري</label><input id="tx" type="text" value="" placeholder=""><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 <div class="acts" id="acts">
 <label class="btn ghost fit" for="f">تغيير الملف</label>
 <a class="btn ghost fit" id="dl" download>تنزيل PNG</a>

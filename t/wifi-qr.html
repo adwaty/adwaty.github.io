@@ -34,7 +34,7 @@
 <section class="panel">
 <script src="/assets/vendor/qrcode.min.js?v=4c79be16"></script><script src="/assets/vendor/jsqr.min.js?v=ae81b7cf"></script><label for="ss">اسم الشبكة (SSID)</label><input id="ss" type="text" value="MyWiFi" placeholder=""><label for="pw">كلمة المرور</label><input id="pw" type="text" value="" placeholder=""><label for="enc">نوع الحماية</label><select id="enc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">بدون كلمة مرور</option></select><label for="hid">الشبكة مخفية؟</label><select id="hid"><option value="no">لا</option><option value="yes">نعم</option></select><div class="row"><button class="btn fit" type="button" id="run">توليد الكود</button></div><canvas id="cv"></canvas><a class="btn ghost fit" id="dl" hidden download="qr.png">تنزيل صورة PNG</a><div class="out" id="out">املأ البيانات ثم اضغط توليد.</div>
 <div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

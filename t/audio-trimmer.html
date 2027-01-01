@@ -64,7 +64,7 @@ function update(){
   var blob=UI.audio.wav(buf,a,b,1,1);
   var link=$('dl'); if(link._u) URL.revokeObjectURL(link._u);
   link._u=URL.createObjectURL(blob); link.href=link._u; link.hidden=false;
-  $('stats').dataset.bytes=blob.size;
+  $('meta').dataset.bytes=blob.size;
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;

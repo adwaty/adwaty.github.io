@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>تعليقات PDF</h1><p>تظليل وخط تحت ورسم وملاحظات</p></div>
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="row" id="links"></div><div class="out" id="out">لم يتم اختيار ملف بعد.</div><label for="tx">النص</label><input id="tx" type="text" value="ملاحظة" placeholder="اكتب النص هنا"><label for="pg">رقم الصفحة</label><input id="pg" type="number" inputmode="decimal" value="1"><label for="x">المسافة من اليسار</label><input id="x" type="number" inputmode="decimal" value="40"><label for="y">المسافة من الأسفل</label><input id="y" type="number" inputmode="decimal" value="60"><label for="sz">حجم الخط</label><input id="sz" type="number" inputmode="decimal" value="24"><label for="col">اللون</label><select id="col"><option value="0,0,0">أسود</option><option value="200,0,0">أحمر</option><option value="0,90,200">أزرق</option></select>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 <div class="acts" id="acts">
 <label class="btn ghost fit" for="f">تغيير الملف</label>
 <a class="btn ghost fit" id="dl" download>تنزيل PDF</a>

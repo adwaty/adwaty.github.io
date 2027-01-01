@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>محرر PDF</h1><p>نص وصور وتوقيعات ونماذج وترتيب وحجب</p></div>
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><label for="tx">نص للإضافة</label><input id="tx" type="text" value="" placeholder="اختياري"><label for="im">صورة أو شعار (اختياري)</label><input id="im" type="file" accept="image/*"><div class="row" id="links"></div><div class="out" id="out">لم يتم اختيار ملف بعد.</div><label for="pg">رقم الصفحة</label><input id="pg" type="number" inputmode="decimal" value="1"><label for="pos">الموضع</label><select id="pos"><option value="br">أسفل يمين</option><option value="bl">أسفل يسار</option><option value="tr">أعلى يمين</option><option value="tl">أعلى يسار</option><option value="c">الوسط</option></select><label for="sz">حجم النص</label><input id="sz" type="number" inputmode="decimal" value="22"><label for="iw">عرض الصورة (نسبة من الصفحة)</label><input id="iw" type="number" inputmode="decimal" value="0.25">
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 <div class="acts" id="acts">
 <label class="btn ghost fit" for="f">تغيير الملف</label>
 <a class="btn ghost fit" id="dl" download>تنزيل PDF</a>

@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>مرفقات PDF</h1><p>عرض وحفظ الملفات المدمجة داخل الملف</p></div>
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="row" id="links"></div><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="acts" id="acts"><label class="btn ghost fit" for="f">ملف آخر</label><a class="btn fit" id="dl" download hidden>تنزيل</a></div>
 <span id="run" hidden></span>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>

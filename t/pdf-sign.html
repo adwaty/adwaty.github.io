@@ -33,7 +33,7 @@
 <div class="tool-head"><h1>توقيع PDF</h1><p>رسم أو كتابة توقيع ووضعه على الصفحة</p></div>
 <section class="panel">
 <script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><script src="/assets/vendor/pdf.min.js?v=a4641a26"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><div class="row" id="links"></div><div class="out" id="out">لم يتم اختيار ملف بعد.</div><label for="nm">الاسم للتوقيع</label><input id="nm" type="text" value="أحمد حرفوش" placeholder=""><label for="pg">رقم الصفحة (0 = الأخيرة)</label><input id="pg" type="number" inputmode="decimal" value="0"><label for="pos">الموضع</label><select id="pos"><option value="br">أسفل يمين</option><option value="bl">أسفل يسار</option><option value="tr">أعلى يمين</option><option value="tl">أعلى يسار</option></select><label for="sz">حجم التوقيع</label><input id="sz" type="number" inputmode="decimal" value="28">
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 <div class="acts" id="acts">
 <label class="btn ghost fit" for="f">تغيير الملف</label>
 <a class="btn ghost fit" id="dl" download>تنزيل PDF</a>
