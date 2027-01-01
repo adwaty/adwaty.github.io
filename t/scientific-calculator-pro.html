@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=47eacffc">
+<link rel="stylesheet" href="/assets/site.css?v=7d4e803c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "آلة حاسبة علمية برو", "url": "https://adwaty.github.io/t/scientific-calculator-pro.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -30,32 +30,21 @@
 </div></header>
 <div class="wrap">
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
-<div class="tool-head"><h1>آلة حاسبة علمية برو</h1><p>دوال مثلثية ولوغاريتمات وقوى وجذور ومضروب وذاكرة</p></div>
+<h1 class="solo">آلة حاسبة علمية برو</h1>
 <section class="panel">
-<label for="e">التعبير</label><input id="e" type="text" value="(2+3)^2/5" placeholder=""><p class="hint">يدعم + − × ÷ ^ ( ) وsqrt sin cos tan log ln abs</p>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="e">التعبير</label><input id="e" type="text" value="sin(30)" inputmode="text" autocomplete="off" spellcheck="false">
+<div class="tchips" id="mode"></div>
+<div class="out" id="out"></div>
+<div id="history" class="histbox"></div>
 </section>
-<ul class="rel"><li><a href="/t/unix-timestamp.html">طابع وقت Unix</a></li><li><a href="/t/aspect-ratio.html">حاسبة نسبة الأبعاد</a></li><li><a href="/t/unit-converter.html">محول الوحدات</a></li><li><a href="/t/length-converter.html">محول الأطوال</a></li><li><a href="/t/weight-converter.html">محول الأوزان</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يحلل التعبير بقواعد الأولوية الرياضية: الأقواس ثم الأس ثم الضرب والقسمة ثم الجمع والطرح.</p></div></details>
-<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=9fe6d2f3"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+var $=function(id){return document.getElementById(id);};
 
-function go(){
-
+var DEG=true;
+function factorial(n){ if(n<0||Math.floor(n)!==n||n>170) return NaN; var r=1; for(var i=2;i<=n;i++) r*=i; return r; }
 function ev(s){
   s=String(s).replace(/\s+/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
   var i=0;
@@ -63,37 +52,33 @@ function ev(s){
   function E(){var v=Tt();while(p()==='+'||p()==='-'){var o=s[i++];var r=Tt();v=o==='+'?v+r:v-r;}return v;}
   function Tt(){var v=F();while(p()==='*'||p()==='/'){var o=s[i++];var r=F();v=o==='*'?v*r:v/r;}return v;}
   function F(){if(p()==='-'){i++;return -F();}if(p()==='+'){i++;return F();}var v=At();if(p()==='^'){i++;var r=F();v=Math.pow(v,r);}return v;}
+  function post(v){ while(p()==='!'){ i++; v=factorial(v); } return v; }
   function At(){
-    if(p()==='('){i++;var v=E();if(p()===')')i++;return v;}
+    if(p()==='('){i++;var v=E();if(p()===')')i++;return post(v);}
     var m=/^[a-z]+/.exec(s.slice(i));
     if(m){var nm=m[0];i+=nm.length;
-      if(p()==='('){i++;var a=E();if(p()===')')i++;var fs={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10,ln:Math.log,abs:Math.abs};return fs[nm]?fs[nm](a):NaN;}
-      return nm==='pi'?Math.PI:(nm==='e'?Math.E:NaN);}
-    var n=/^\d+(\.\d+)?/.exec(s.slice(i));if(!n)return NaN;i+=n[0].length;return parseFloat(n[0]);
+      if(p()==='('){i++;var a=E();if(p()===')')i++;
+        var d2r=function(x){return DEG?x*Math.PI/180:x;}, r2d=function(x){return DEG?x*180/Math.PI:x;};
+        var fs={sqrt:Math.sqrt,cbrt:Math.cbrt,sin:function(x){return Math.sin(d2r(x));},cos:function(x){return Math.cos(d2r(x));},tan:function(x){return Math.tan(d2r(x));},asin:r2d,acos:r2d,atan:r2d,log:Math.log10,ln:Math.log,exp:Math.exp,abs:Math.abs,round:Math.round,floor:Math.floor,ceil:Math.ceil};
+        var r=fs[nm]?fs[nm](a):NaN; return post(r);}
+      var c={pi:Math.PI,e:Math.E}; return post(c[nm]!==undefined?c[nm]:NaN);}
+    var n=/^\d+(\.\d+)?/.exec(s.slice(i));if(!n)return NaN;i+=n[0].length;return post(parseFloat(n[0]));
   }
   return E();
 }
-var x=ev(txt('e'));res([['النتيجة',isFinite(x)?x:'خطأ']]);
+function show(v){
+  var o=document.getElementById('out');
+  if(!isFinite(v)){ o.className='out err'; o.textContent='تعبير غير صالح'; return; }
+  o.className='out';
+  var s=(Math.round(v*1e10)/1e10).toString();
+  o.innerHTML='<b class="res">'+s+'</b>';
 }
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
+
+var hist=[];
+function go(){ var v=ev($('e').value); show(v); if(isFinite(v)){ hist.unshift($('e').value+' = '+(Math.round(v*1e10)/1e10)); hist=hist.slice(0,6); $('history').innerHTML=hist.map(function(h){return '<div class=\'hist\'>'+h+'</div>';}).join(''); } }
+$('e').addEventListener('input',go);
+UI.chips($('mode'),[{label:'درجات',value:'d'},{label:'راديان',value:'r'}],function(v){ DEG=(v==='d'); go(); });
 go();
-
-</script>
-
-<script>
-/* autorun-input */
-(function(){
-  var panel=document.querySelector('.panel');
-  if(!panel) return;
-  var run=document.getElementById('run');
-  function fire(){ if(run) run.click(); }
-  [].forEach.call(panel.querySelectorAll('input,select,textarea'),function(el){
-    el.addEventListener('input',fire);
-    el.addEventListener('change',fire);
-  });
-  setTimeout(fire,60);
-})();
 </script>
 </body>
 </html>
