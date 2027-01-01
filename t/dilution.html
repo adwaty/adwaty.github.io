@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>التخفيف C₁V₁ = C₂V₂ — أداة مجانية في متصفحك | أدواتي</title>
-<meta name="description" content="اترك حقلاً واحداً فارغاً — التخفيف C₁V₁ = C₂V₂ تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta name="description" content="اكتب ثلاث قيم واترك القيمة المجهولة فارغة — التخفيف C₁V₁ = C₂V₂ تعمل مباشرة في المتصفح بدون تسجيل.">
 <link rel="canonical" href="https://adwaty.github.io/t/dilution.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#131022">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="أدواتي">
 <meta property="og:title" content="التخفيف C₁V₁ = C₂V₂ — أداة مجانية في متصفحك | أدواتي">
-<meta property="og:description" content="اترك حقلاً واحداً فارغاً — التخفيف C₁V₁ = C₂V₂ تعمل مباشرة في المتصفح بدون تسجيل.">
+<meta property="og:description" content="اكتب ثلاث قيم واترك القيمة المجهولة فارغة — التخفيف C₁V₁ = C₂V₂ تعمل مباشرة في المتصفح بدون تسجيل.">
 <meta property="og:url" content="https://adwaty.github.io/t/dilution.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,9 +30,9 @@
 </div></header>
 <div class="wrap">
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
-<div class="tool-head"><h1>التخفيف C₁V₁ = C₂V₂</h1><p>اترك حقلاً واحداً فارغاً</p></div>
+<div class="tool-head"><h1>التخفيف C₁V₁ = C₂V₂</h1><p>اكتب ثلاث قيم واترك القيمة المجهولة فارغة</p></div>
 <section class="panel">
-<label for="a">C₁</label><input id="a" type="number" inputmode="decimal"><label for="b">V₁</label><input id="b" type="number" inputmode="decimal"><label for="c">C₂</label><input id="c" type="number" inputmode="decimal"><label for="d">V₂</label><input id="d" type="number" inputmode="decimal">
+<label for="a">C₁</label><input id="a" type="number" inputmode="decimal" placeholder="مثال: 10"><label for="b">V₁</label><input id="b" type="number" inputmode="decimal" placeholder="مثال: 100"><label for="c">C₂</label><input id="c" type="number" inputmode="decimal" placeholder="مثال: 2"><label for="d">V₂</label><input id="d" type="number" inputmode="decimal" placeholder="مثال: 500">
 <div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
@@ -55,7 +55,7 @@ const ok=(...a)=>a.every(x=>x!==''&&x!=null&&!isNaN(+x));
 const hm=(sec)=>{sec=Math.round(+sec||0);const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');};
 
 function go(){
-var RUN=v=>{const k=['a','b','c','d'].filter(x=>v[x]==='');if(k.length!==1)return 'اترك حقلاً واحداً فارغاً';const[a,b,c,d]=['a','b','c','d'].map(x=>+v[x]);const r={a:c*d/b,b:c*d/a,c:a*b/d,d:a*b/c}[k[0]];return `القيمة المجهولة = ${fmt(r,6)}`;};
+var RUN=v=>{const k=['a','b','c','d'].filter(x=>v[x]==='');if(k.length!==1)return 'اكتب ثلاث قيم واترك القيمة المجهولة فارغة';const[a,b,c,d]=['a','b','c','d'].map(x=>+v[x]);const r={a:c*d/b,b:c*d/a,c:a*b/d,d:a*b/c}[k[0]];return `القيمة المجهولة = ${fmt(r,6)}`;};
 
 function calc(){
   var v={};
@@ -63,7 +63,7 @@ function calc(){
   var out;
   try{ out=RUN(v); }
   catch(err){ res([['الحالة','تعذر الحساب'],['السبب',String((err&&err.message)||err)]]); return; }
-  if(out==null||out===''){ res([['الحالة','أدخل القيم أولًا'],['ملاحظة','تحتاج الأداة كل الحقول المطلوبة']]); return; }
+  if(out==null||out===''){ res([['الحالة','اكتب ثلاث قيم واترك القيمة المجهولة فارغة، مثال: 10 و100 و2']]); return; }
   var rows=String(out).split('\n').filter(function(l){return l.trim();}).map(function(line){
     var i=line.indexOf(': ');
     if(i>0) return [line.slice(0,i),line.slice(i+2)];
