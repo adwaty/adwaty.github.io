@@ -106,27 +106,7 @@ async function run(){
     }
     var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>PDF</title>'+
       '<style>body{margin:0;background:#111;text-align:center}img{display:block;max-width:100%;margin:8px auto}</style>'+
-      '</head><body>'+body+'
-<script>
-/* autorun */
-(function(){
-  var panel=document.querySelector('.panel'), f=document.getElementById('f');
-  if(!panel||!f) return;
-  function fire(){
-    var b=document.getElementById('run');
-    if(b) b.click();
-  }
-  f.addEventListener('change',function(){
-    if(f.files&&f.files.length) panel.classList.add('has-file');
-    setTimeout(fire,30);
-  });
-  [].forEach.call(panel.querySelectorAll('input:not([type=file]),select,textarea'),function(el){
-    el.addEventListener('input',fire);
-    el.addEventListener('change',fire);
-  });
-})();
-</script>
-</body></html>';
+      '</head><body>'+body+'</body></html>';
     var blob=new Blob([html],{type:'text/html'});
     var a=document.createElement('a');
     a.className='btn ghost fit'; a.href=URL.createObjectURL(blob);
