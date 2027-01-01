@@ -59,7 +59,7 @@ var $=function(id){return document.getElementById(id);};
 function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
-var bytes=null, doc=null, host=$('pages'), history=[], state=null;
+var bytes=null, doc=null, host=$('pages'), undoStack=[], state=null;
 function refresh(s){
   state=s;
   var sel=s.selected.length ? s.selected : s.order;
@@ -75,7 +75,7 @@ function loadFile(f){
     return UI.pdf.open(new File([b],f.name,{type:'application/pdf'}));
   }).then(function(d){
     doc=d;
-    return UI.pdf.thumbs(d,host,function(s){ history.push(state); refresh(s); });
+    return UI.pdf.thumbs(d,host,function(s){ undoStack.push(state); refresh(s); });
   }).then(function(s){ refresh(s); })
   .catch(function(e){ fail('تعذّر قراءة هذا الملف: '+(e&&e.message?e.message:'خطأ')); });
 }
@@ -92,8 +92,8 @@ $('nosel').addEventListener('click',function(){
   refresh(UI.pdf.state(host));
 });
 $('un').addEventListener('click',function(){
-  if(!history.length){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); return; }
-  var prev=history.pop();
+  if(!undoStack.length){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); return; }
+  var prev=undoStack.pop();
   var cards=[].slice.call(host.children);
   var byPage={};
   cards.forEach(function(c){ byPage[c.dataset.page]=c; });
