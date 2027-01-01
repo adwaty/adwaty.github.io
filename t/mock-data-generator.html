@@ -34,7 +34,7 @@
 <section class="panel">
 <label for="n">عدد الصفوف</label><input id="n" type="number" inputmode="decimal" value="3"><label for="s">البذرة</label><input id="s" type="number" inputmode="decimal" value="7"><label for="f">الصيغة</label><select id="f"><option value="json">JSON</option><option value="csv">CSV</option><option value="sql">SQL INSERT</option></select>
 <div class="row"><span id="run" hidden></span></div>
-<div class="out" id="out"></div>
+<div class="out ltr" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
@@ -43,8 +43,8 @@
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
 const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const out=(html,cls)=>{const o=$('out');o.className='out ltr'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out ltr';o.textContent=t;};
 const fmtN=n=>n.toLocaleString('en-US');
 const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
 const txt=id=>{const e=$(id);return e?String(e.value):'';};
