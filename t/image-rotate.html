@@ -32,65 +32,53 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>تدوير الصور</h1><p>تدوير وقلب وتعديل الميل</p></div>
 <section class="panel">
-<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*"><label for="d">الزاوية</label><select id="d"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PNG</a><canvas id="cv" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"></canvas><div class="out" id="out">لم يتم اختيار صورة بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*">
+<label for="d">الزاوية</label>
+<input id="d" type="range" min="-180" max="180" step="1" value="0">
+<label for="flip">الانعكاس</label>
+<div id="flip"></div>
+<div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="out"></div>
+<div class="row"><a class="btn fit" id="dl" hidden download="rotated.png">تنزيل PNG</a></div>
 </section>
+
 <ul class="rel"><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/grayscale-image.html">أبيض وأسود</a></li><li><a href="/t/sepia-filter.html">فلتر سيبيا</a></li><li><a href="/t/invert-image.html">عكس الألوان</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يدور الصورة بالزاوية المختارة ويبدّل العرض والارتفاع تلقائيًا عند 90 و270 درجة. كل العمل يحدث داخل متصفحك ولا تُرفع الصورة.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js"></script>
+<script src="/assets/controls.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-
-var cv=$('cv'),g=cv.getContext('2d');
-function pick(id){
-  return new Promise(function(res,rej){
-    var f=$(id||'f').files[0];
-    if(!f){rej(new Error('لم يتم اختيار صورة'));return;}
-    var img=new Image();
-    img.onload=function(){res(img);};
-    img.onerror=function(){rej(new Error('تعذر فك ترميز الصورة'));};
-    img.src=URL.createObjectURL(f);
-  });
+var $=function(id){return document.getElementById(id);};
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){return '<div class="stat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
+function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
+var img=null, deg=0, fx=1, fy=1, cv=$('cv');
+var pv=UI.preview(cv,function(g,c){
+  g.clearRect(0,0,c.width,c.height);
+  g.save(); g.translate(c.width/2,c.height/2); g.rotate(deg*Math.PI/180); g.scale(fx,fy);
+  g.drawImage(img,-c.width/2,-c.height/2,c.width,c.height); g.restore();
+});
+function draw(){
+  if(!img) return;
+  var rad=Math.abs(deg*Math.PI/180), s=Math.abs(Math.sin(rad)), c0=Math.abs(Math.cos(rad));
+  var W=Math.ceil(img.width*c0+img.height*s), H=Math.ceil(img.width*s+img.height*c0);
+  cv.width=W; cv.height=H;
+  var g=cv.getContext('2d');
+  g.clearRect(0,0,W,H); g.save(); g.translate(W/2,H/2); g.rotate(deg*Math.PI/180); g.scale(fx,fy);
+  g.drawImage(img,-img.width/2,-img.height/2); g.restore();
+  pv.schedule();
+  $('empty').style.display='none';
+  var a=$('dl'); a.href=cv.toDataURL('image/png'); a.hidden=false;
+  stats([[deg+'°','الزاوية'],[W+'×'+H,'المقاس']]);
 }
-function ready(){
-  var a=$('dl'); if(a){a.href=cv.toDataURL('image/png');a.hidden=false;}
-  res([['العرض',cv.width],['الارتفاع',cv.height],['الحالة','تم التنفيذ']]);
-}
-
-function run(){
-  pick('f').then(function(img){
-    var d=parseInt(txt('d'),10)||90;
-    var sw=(d===90||d===270);
-    cv.width=sw?img.height:img.width; cv.height=sw?img.width:img.height;
-    g.save();
-    g.translate(cv.width/2,cv.height/2);
-    g.rotate(d*Math.PI/180);
-    g.drawImage(img,-img.width/2,-img.height/2);
-    g.restore();
-    ready();
-  }).catch(function(e){out(e.message);});
-}
-if(!window._r3){window._r3=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
-
-}
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
-go();
+$('f').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  UI.readImage(f).then(function(im){ img=im; ok(); draw(); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
+});
+UI.slider($('d'),{format:function(v){return v+'°';}, onInput:function(v){ deg=v; draw(); }});
+UI.chips($('flip'),[{label:'بدون',value:'n'},{label:'أفقي',value:'h'},{label:'رأسي',value:'v'}],function(v){ fx=(v==='h')?-1:1; fy=(v==='v')?-1:1; draw(); });
 
 </script>
 </body>
