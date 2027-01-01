@@ -403,7 +403,7 @@ footer a{color:var(--muted);text-decoration:underline}
 .panel .row #dl{width:auto}
 .panel .fld{order:7}
 .panel.has-file .fld{display:none}
-.panel:not(.has-file) .pv{display:none}
+.panel.has-upload:not(.has-file) .pv{display:none}
 .panel .chg,.chg{display:none;order:9;margin-top:14px;text-align:center;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
 .panel.has-file .chg{display:block}
 .ah{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);cursor:ew-resize;touch-action:none}
@@ -424,15 +424,15 @@ h1.solo{font-size:20px;margin:16px 0 10px;font-weight:700}
 .tiny{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;direction:ltr;letter-spacing:.02em}
 .tiny:empty{display:none}
 .panel .tchips{margin-top:10px;justify-content:center}
-.panel:not(.has-file) .tchips{display:none}
-.panel:not(.has-file) .pv{display:none}
+.panel.has-upload:not(.has-file) .tchips{display:none}
+.panel.has-upload:not(.has-file) .pv{display:none}
 .acts{display:flex;gap:8px;align-items:stretch;margin-top:14px}
 .acts .btn{order:0;width:auto;margin:0}
 .acts label.btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .acts #dl{flex:1 1 auto;width:auto}
-.panel:not(.has-file) .acts{display:none}
-.panel:not(.has-file) > *:not(.fld):not(.acts){display:none}
-.panel:not(.has-file) > .acts{display:none}
+.panel.has-upload:not(.has-file) .acts{display:none}
+.panel.has-upload:not(.has-file) > *:not(.fld):not(.acts){display:none}
+.panel.has-upload:not(.has-file) > .acts{display:none}
 .tool-head p{display:none}
 .tool-head h1{font-size:20px;margin:16px 0 10px}
 .tchips{gap:6px;margin-top:8px}

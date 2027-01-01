@@ -148,8 +148,15 @@
     var ins=(root||document).querySelectorAll('input[type=file]');
     for(var i=0;i<ins.length;i++)enhance(ins[i]);
   }
+  function mark(){
+    var ps=document.querySelectorAll('.panel');
+    for(var i=0;i<ps.length;i++){
+      if(ps[i].querySelector('input[type=file]')) ps[i].classList.add('has-upload');
+    }
+  }
   function start(){
     scan(document);
+    mark();
     if(window.MutationObserver){
       var mo=new MutationObserver(function(muts){
         muts.forEach(function(m){m.addedNodes&&m.addedNodes.forEach&&m.addedNodes.forEach(function(n){

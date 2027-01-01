@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=266efd4c">
+<link rel="stylesheet" href="/assets/site.css?v=0439c9bf">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كشف العبارات المتكررة", "url": "https://adwaty.github.io/t/repeated-phrase-finder.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}</script>
 </head>
 <body>
@@ -37,11 +37,9 @@
 <div class="row"><div><label for="n">عدد كلمات العبارة</label><select id="n"><option value="2">كلمتان</option><option value="3" selected>3 كلمات</option><option value="4">4 كلمات</option></select></div><div><label for="min">أقل تكرار</label><input type="number" id="min" value="2" min="2" max="20" inputmode="numeric"></div></div>
 <div class="out" id="out"></div><div class="row"><button class="btn ghost fit" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button><button class="btn ghost fit" type="button" id="dl" hidden>تنزيل ملف</button></div>
 </section>
-<ul class="rel"><li><a href="/t/markdown-editor.html">محرر Markdown</a></li><li><a href="/t/markdown-preview.html">معاينة Markdown</a></li><li><a href="/t/latex-editor.html">محرر LaTeX</a></li><li><a href="/t/text-cleaner.html">منظف النصوص</a></li><li><a href="/t/text-analyzer.html">محلل النصوص</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يبحث عن عبارات من كلمتين إلى أربع تكررت أكثر من مرة، ويحسب عدد مرات ظهور كل عبارة. يساعد في كشف التكرار في المقالات والترجمات، وفي قياس الإيقاع في الشعر والنصوص الإعلانية.</p><p>البحث يتجاهل علامات الترقيم وحالة الأحرف، فتُعدّ العبارة نفسها متكررة ولو اختلفت الهمزات في الشكل.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
-<script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/ui.js?v=f18f6379"></script>
 <script>
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
