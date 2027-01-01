@@ -65,7 +65,7 @@ function apply(){
   var g=out.getContext('2d'); g.clearRect(0,0,p.w,p.h);
   g.drawImage(img,p.x,p.y,p.w,p.h,0,0,p.w,p.h);
   var a=$('dl'); a.href=out.toDataURL('image/png'); a.hidden=false;
-  stats([[p.w+'×'+p.h,'مقاس القصاصة'],[p.x+', '+p.y,'البداية'],[Math.round(p.w*p.h/(img.width*img.height)*100)+'%','من الصورة']]);
+  stats([[p.w+'×'+p.h,'مقاس القصاصة'],[p.x,'من اليسار'],[p.y,'من الأعلى'],[Math.round(p.w*p.h/(img.width*img.height)*100)+'%','من الصورة']]);
 }
 function fit(){
   if(!img||!aspect) return;
