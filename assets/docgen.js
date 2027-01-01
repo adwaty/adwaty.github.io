@@ -4,7 +4,7 @@
   var D = UI.doc = {};
 
   D.sheetHTML = function(cfg, d){
-    var money = function(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); };
+    var money = function(n){ return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
     var sub = d.items.reduce(function(s,it){ return s + (it.qty||0)*(it.price||0); }, 0);
     var disc = sub * (d.discount||0)/100;
     var tax = (sub - disc) * (d.tax||0)/100;
