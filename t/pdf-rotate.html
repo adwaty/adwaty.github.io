@@ -32,90 +32,84 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>تدوير الصفحات</h1><p>تدوير صفحة بعينها أو كل الصفحات</p></div>
 <section class="panel">
-<script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script><label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf"><label for="d">الزاوية</label><select id="d"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select><label for="r">الصفحات (فارغ = الكل)</label><input id="r" type="text" value="" placeholder=""><div class="row"><button class="btn fit" type="button" id="run">تنفيذ</button></div><a class="btn ghost fit" id="dl" hidden download>تنزيل PDF</a><div class="out" id="out">لم يتم اختيار ملف بعد.</div>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<label for="f">اختر ملف PDF</label><input id="f" type="file" accept="application/pdf">
+<label for="deg">الزاوية</label>
+<div id="deg"></div>
+<div class="pthumbs" id="pages"></div>
+<div class="aud"><button class="btn ghost fit" type="button" id="allsel">تحديد الكل</button>
+<button class="btn ghost fit" type="button" id="nosel">إلغاء التحديد</button></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="out"></div>
+<button class="btn fit" id="dl" hidden type="button">تنزيل PDF المدوّر</button>
+<div class="row"><button class="btn ghost fit" type="button" id="ex">مثال</button>
+<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
+<label class="chg" for="f">تغيير الملف</label>
 </section>
+
 <ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-merge.html">دمج PDF</a></li><li><a href="/t/pdf-split.html">تقسيم PDF</a></li><li><a href="/t/pdf-extract.html">استخراج صفحات</a></li><li><a href="/t/pdf-delete-pages.html">حذف صفحات</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يدوّر الصفحات التي تحددها أو كل الصفحات بالزاوية المطلوبة. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
+<script src="/assets/vendor/pdf-lib.min.js?v=0fe9d555"></script>
+<script src="/assets/vendor/pdf.min.js?v=a4641a26"></script>
+<script src="/assets/controls.js?v=5607fb51"></script>
+<script src="/assets/pdfpages.js?v=4668b40c"></script>
 <script>
-const $=id=>document.getElementById(id);
-const V=id=>{const e=$(id);return e?e.value:'';};
-const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
-const fmtN=n=>n.toLocaleString('en-US');
-const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
-const txt=id=>{const e=$(id);return e?String(e.value):'';};
-const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return String(n);const d=Math.abs(n-Math.round(n))>1e-9?2:0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
-const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-function go(){
-
-var PDFLibRef=(typeof PDFLib!=='undefined')?PDFLib:null;
-function bytesOf(f){
-  return new Promise(function(res,rej){
-    if(!f){rej(new Error('اختر ملف PDF أولًا.'));return;}
-    var fr=new FileReader();
-    fr.onload=function(){res(new Uint8Array(fr.result));};
-    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
-    fr.readAsArrayBuffer(f);
-  });
+var $=function(id){return document.getElementById(id);};
+function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
+function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
+var bytes=null, doc=null, host=$('pages'), undoStack=[], state=null, rot=90;
+function refresh(s){
+  state=s;
+  var sel=s.selected.length, total=s.total;
+  var keep=total;
+  stats([[total,'عدد الصفحات'],[sel,sel?'محددة':'لا شيء'],[keep,'صفحات الملف']]);
+  $('dl').hidden=false;
+  $('dl').dataset.order=s.order.join(',');
 }
-function savePdf(bytes,name){
-  var blob=new Blob([bytes],{type:'application/pdf'});
-  var a=$('dl');
-  if(a){a.href=URL.createObjectURL(blob);a.download=name||'output.pdf';a.hidden=false;}
-  return blob.size;
+function loadFile(f){
+  document.querySelector('.panel').classList.add('has-file');
+  ok(); undoStack=[]; host.innerHTML='';
+  f.arrayBuffer().then(function(b){ bytes=b.slice(0); return UI.pdf.open(new File([b],f.name,{type:'application/pdf'})); })
+  .then(function(d){ doc=d; return UI.pdf.thumbs(d,host,function(s){ undoStack.push(state); refresh(s); }); })
+  .then(function(s){ refresh(s); })
+  .catch(function(e){ fail('تعذّر قراءة هذا الملف: '+(e&&e.message?e.message:'خطأ')); });
 }
-function parseRanges(text,max){
-  var out=[];
-  String(text).split(',').forEach(function(part){
-    part=part.trim();
-    if(!part) return;
-    var m=part.match(/^(\d+)\s*-\s*(\d+)$/);
-    if(m){
-      var a=parseInt(m[1],10), b=parseInt(m[2],10);
-      if(a>b){var t=a;a=b;b=t;}
-      for(var i=a;i<=b;i++) if(i>=1&&i<=max) out.push(i);
-    }else if(/^\d+$/.test(part)){
-      var v=parseInt(part,10);
-      if(v>=1&&v<=max) out.push(v);
-    }
-  });
-  return out;
-}
-function fail(e){
-  var msg=String((e&&e.message)||e);
-  if(msg.indexOf('encrypted')>=0||msg.indexOf('Encrypted')>=0) msg='الملف محمي بكلمة مرور. استخدم أداة فك القفل أولًا.';
-  res([['الحالة','تعذر التنفيذ'],['السبب',msg]]);
-}
-
-async function run(){
-  try{
-    if(!PDFLibRef) throw new Error('تعذر تحميل مكتبة PDF.');
-    var doc=await PDFLibRef.PDFDocument.load(await bytesOf($('f').files[0]));
-    var total=doc.getPageCount(), deg=parseInt(txt('d'),10)||90;
-    var sel=parseRanges(txt('r'),total);
-    var idx=sel.length?sel.map(function(n){return n-1;}):doc.getPageIndices();
-    idx.forEach(function(i){
-      var p=doc.getPage(i);
-      p.setRotation(PDFLibRef.degrees((p.getRotation().angle+deg)%360));
-    });
-    var size=savePdf(await doc.save(),'rotated.pdf');
-    res([['عدد الصفحات',idx.length],['الزاوية',deg]]);
-  }catch(e){fail(e);}
-}
-if(!window._pr){window._pr=1;var _b=$('run');if(_b)_b.addEventListener('click',run);}
-
-}
-var _b=$('run');if(_b)_b.addEventListener('click',go);
-[].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
-go();
+$('f').addEventListener('change',function(e){ var f=e.target.files&&e.target.files[0]; if(f) loadFile(f); });
+$('allsel').addEventListener('click',function(){ [].forEach.call(host.children,function(c){ c.classList.add('sel'); }); refresh(UI.pdf.state(host)); });
+$('nosel').addEventListener('click',function(){ [].forEach.call(host.children,function(c){ c.classList.remove('sel'); }); refresh(UI.pdf.state(host)); });
+$('un').addEventListener('click',function(){
+  if(!undoStack.length){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); return; }
+  var prev=undoStack.pop();
+  var cards=[].slice.call(host.children), byPage={};
+  cards.forEach(function(c){ byPage[c.dataset.page]=c; });
+  prev.order.forEach(function(p){ if(byPage[p]) host.appendChild(byPage[p]); });
+  cards.forEach(function(c){ c.classList.toggle('sel', prev.selected.indexOf(parseInt(c.dataset.page,10))>-1); });
+  refresh(UI.pdf.state(host));
+});
+UI.chips($('deg'),[{label:'90°',value:'90'},{label:'180°',value:'180'},{label:'270°',value:'270'}],function(v){ rot=parseInt(v,10); });
+$('dl').addEventListener('click',function(){
+  if(!bytes||!state) return;
+  var order=s.order;
+  if(!order.length){ fail('لا توجد صفحات متبقية للتصدير.'); return; }
+  var self=this; self.disabled=true; self.textContent='جاري التحضير…';
+  var extra=(function(){ var r={}; var pages=(state.selected.length?state.selected:state.order); pages.forEach(function(p){ r[p]=rot; }); return r; })();
+  UI.pdf.export(bytes, order, 'rotated.pdf', extra).then(function(size){
+    self.disabled=false; self.textContent='تنزيل PDF المدوّر';
+    stats([[state.total,'عدد الصفحات'],[order.length,'صفحات الملف'],[UI.bytes(size),'الحجم']]);
+  }).catch(function(e){ self.disabled=false; self.textContent='تنزيل PDF المدوّر'; fail('تعذّر إنشاء الملف: '+(e&&e.message?e.message:'خطأ')); });
+});
+$('ex').addEventListener('click',function(){
+  fetch('/assets/sample.pdf?v=af4deddb').then(function(r){ return r.blob(); }).then(function(b){
+    var f=new File([b],'sample.pdf',{type:'application/pdf'});
+    var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }).catch(function(){ fail('تعذّر تحميل المثال.'); });
+});
+if(!$('f').files.length){ $('ex').click(); }
 
 </script>
 </body>

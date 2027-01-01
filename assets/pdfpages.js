@@ -87,12 +87,15 @@
     };
   };
 
-  P.export = function(bytes, order, name){
+  P.export = function(bytes, order, name, rotMap){
     if(!window.PDFLib) return Promise.reject(new Error('no pdf-lib'));
     return PDFLib.PDFDocument.load(bytes).then(function(src){
       return PDFLib.PDFDocument.create().then(function(out){
         return out.copyPages(src, order).then(function(pages){
-          pages.forEach(function(p){ out.addPage(p); });
+          pages.forEach(function(p, i){
+            if(rotMap && rotMap[order[i]] != null) p.setRotation(PDFLib.degrees(rotMap[order[i]]));
+            out.addPage(p);
+          });
           return out.save();
         });
       });
