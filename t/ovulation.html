@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حاسبة الإباضة وأيام الخصوبة</h1><p>تقدير موعد الإباضة وأيام الخصوبة من آخر دورة</p></div>
 <section class="panel">
-<label for="lmp">أول يوم في آخر دورة</label><input id="lmp" type="date" value="2026-01-01"><label for="cyc">طول الدورة (يوم)</label><input id="cyc" type="number" inputmode="decimal" value="28"><label for="n">عدد الدورات</label><input id="n" type="number" inputmode="decimal" value="3"><div class="row"><span id="run" hidden></span></div><div class="out" id="out">أدخل القيم ثم اضغط احسب.</div>
+<label for="lmp">أول يوم في آخر دورة</label><input id="lmp" type="date" ><label for="cyc">طول الدورة (يوم)</label><input id="cyc" type="number" inputmode="decimal" value="28"><label for="n">عدد الدورات</label><input id="n" type="number" inputmode="decimal" value="3"><div class="row"><span id="run" hidden></span></div><div class="out" id="out">أدخل القيم ثم اضغط احسب.</div>
 <div class="row"><span id="run" hidden></span></div>
 
 </section>
@@ -59,6 +59,7 @@ function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);retur
 function parseDate(s){return new Date(s+'T00:00:00');}
 function fail(msg){res([['الحالة',msg]]);}
 
+(function(){var el=$('lmp');if(el&&!el.value){var d=new Date();el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}})();
 function calc(){
   var l=$('lmp').value, c=parseInt($('cyc').value,10), n=parseInt($('n').value,10);
   if(!l){ fail('أدخل تاريخ أول يوم في آخر دورة.'); return; }

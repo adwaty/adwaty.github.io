@@ -52,8 +52,9 @@ const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return Str
 const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
+function fmtR(x){if(typeof x!=='number'||!isFinite(x))return String(x);var a=Math.abs(x);if(a!==0&&a<0.01)return String(parseFloat(x.toPrecision(3)));return x.toLocaleString('en-US',{maximumFractionDigits:6});}
 function go(){
-var F={m:1,km:1000,cm:0.01,mm:0.001,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344};var v=num('v'),f=txt('f'),t=txt('t');var r=(F[f]&&F[t])?v*F[f]/F[t]:0;var L={m:"متر",km:"كيلومتر",cm:"سنتيمتر",mm:"مليمتر",in:"بوصة",ft:"قدم",yd:"ياردة",mi:"ميل"};res([['الناتج',r],['الوحدة',L[t]||t]]);
+var F={m:1,km:1000,cm:0.01,mm:0.001,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344};var v=num('v'),f=txt('f'),t=txt('t');var r=(F[f]&&F[t])?v*F[f]/F[t]:0;var L={m:"متر",km:"كيلومتر",cm:"سنتيمتر",mm:"مليمتر",in:"بوصة",ft:"قدم",yd:"ياردة",mi:"ميل"};res([['الناتج',fmtR(r)],['الوحدة',L[t]||t]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});

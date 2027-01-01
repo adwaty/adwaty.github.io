@@ -53,7 +53,12 @@ const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function go(){
-var d=txt('d'),t=txt('t')||'00:00:00';var p=t.split(':');while(p.length<3)p.push('00');function z(x){return ('0'+x).slice(-2);}var iso=d+'T'+z(p[0])+':'+z(p[1])+':'+z(p[2]);res([['ISO 8601',iso],['UTC',iso+'Z']]);
+var d=txt('d'),t=txt('t')||'00:00:00';var p=t.split(':');while(p.length<3)p.push('00');function z(x){return ('0'+x).slice(-2);}
+var iso=d+'T'+z(p[0])+':'+z(p[1])+':'+z(p[2]);var dt=new Date(iso);
+if(!d||isNaN(dt.getTime())){res([['الحالة','اختر التاريخ والوقت']]);return;}
+var utc=dt.toISOString().replace(/\.\d{3}Z$/,'Z');
+var off=-dt.getTimezoneOffset(),ao=Math.abs(off);
+res([['ISO 8601',iso],['UTC',utc],['فرق التوقيت','UTC'+(off>=0?'+':'-')+z(Math.floor(ao/60))+':'+z(ao%60)]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});

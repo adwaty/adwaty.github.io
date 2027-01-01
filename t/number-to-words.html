@@ -58,8 +58,8 @@ var T=['','','عشرون','ثلاثون','أربعون','خمسون','ستون',
 var H=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
 function w3(n){var h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(H[h]);if(r){if(r<20)p.push(S[r]);else if(r%10===0)p.push(T[Math.floor(r/10)]);else p.push(S[r%10]+' و'+T[Math.floor(r/10)]);}return p.join(' و');}
 function sc(k,a,b,c,d){if(k===1)return a;if(k===2)return b;if(k>=3&&k<=10)return w3(k)+' '+c;return w3(k)+' '+d;}
-function words(n){n=Math.floor(n);if(n===0)return 'صفر';var m=Math.floor(n/1000000),rest=n%1000000,th=Math.floor(rest/1000),u=rest%1000,p=[];if(m)p.push(sc(m,'مليون','مليونان','ملايين','مليون'));if(th)p.push(sc(th,'ألف','ألفان','آلاف','ألف'));if(u)p.push(w3(u));return p.join(' و');}
-var n=Math.floor(num('n'));res([['بالعربية',words(n)],['عدد الخانات',String(Math.abs(n)).length]]);
+function words(n){n=Math.round(n);if(n===0)return 'صفر';var neg=n<0;n=Math.abs(n);var tr=Math.floor(n/1e12),bn=Math.floor(n/1e9)%1000,m=Math.floor(n/1e6)%1000,th=Math.floor(n/1000)%1000,u=n%1000,p=[];if(tr)p.push(sc(tr,'تريليون','تريليونان','تريليونات','تريليون'));if(bn)p.push(sc(bn,'مليار','ملياران','مليارات','مليار'));if(m)p.push(sc(m,'مليون','مليونان','ملايين','مليون'));if(th)p.push(sc(th,'ألف','ألفان','آلاف','ألف'));if(u)p.push(w3(u));return (neg?'سالب ':'')+p.join(' و');}
+var n=Math.round(num('n'));res([['بالعربية',words(n)],['عدد الخانات',String(Math.abs(Math.trunc(n))).length]]);
 }
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});

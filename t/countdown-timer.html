@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>عدّاد تنازلي</h1><p>عدّاد حي حتى تاريخ أو منذ تاريخ</p></div>
 <section class="panel">
-<label for="n">الآن (YYYY-MM-DDTHH:MM)</label><input id="n" type="text" value="2026-12-29T10:00" placeholder=""><label for="t">الهدف (YYYY-MM-DDTHH:MM)</label><input id="t" type="text" value="2027-01-01T00:00" placeholder="">
+<label for="t">الهدف (تاريخ ووقت)</label><input id="t" type="datetime-local">
 <div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
@@ -52,9 +52,16 @@ const fmt=n=>{if(typeof n!=='number')return String(n);if(!isFinite(n))return Str
 const res=rows=>{const o=$('out');o.innerHTML=rows.map(r=>'<div><span class="lbl">'+r[0]+'</span><b class="big" data-val="'+String(r[1]).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+(typeof r[1]==='number'?fmt(r[1]):esc(String(r[1])))+'</b></div>').join('');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
+function z2(x){return ('0'+x).slice(-2);}
+function localISO(d){return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())+'T'+z2(d.getHours())+':'+z2(d.getMinutes());}
+(function(){var el=$('t');if(el&&!el.value){var d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+24);el.value=localISO(d);}})();
 function go(){
-var a=new Date(txt('n')),b=new Date(txt('t'));var s=Math.round((b-a)/1000);var neg=s<0;s=Math.abs(s);var d=Math.floor(s/86400),r=s%86400,h=Math.floor(r/3600),m=Math.floor((r%3600)/60),sec=r%60;res([['الأيام',d],['الساعات',h],['الدقائق',m],['الثواني',sec],['الحالة',neg?'مضى':'متبقي']]);
+  var el=$('t'),b=el?new Date(el.value):new Date(NaN);
+  if(isNaN(b.getTime())){res([['الحالة','اختر تاريخ ووقت الهدف']]);return;}
+  var s=Math.round((b-new Date())/1000);var neg=s<0;s=Math.abs(s);var d=Math.floor(s/86400),r=s%86400,h=Math.floor(r/3600),m=Math.floor((r%3600)/60),sec=r%60;
+  res([['الأيام',d],['الساعات',h],['الدقائق',m],['الثواني',sec],['الحالة',neg?'مضى':'متبقي']]);
 }
+setInterval(go,1000);
 var _b=$('run');if(_b)_b.addEventListener('click',go);
 [].forEach.call(document.querySelectorAll('input,select,textarea'),function(e){e.addEventListener('input',go);e.addEventListener('change',go);});
 go();

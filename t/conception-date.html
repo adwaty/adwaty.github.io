@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>موعد الولادة المتوقع</h1><p>حساب موعد الولادة من آخر دورة أو من تاريخ التلقيح</p></div>
 <section class="panel">
-<label for="kind">حسب</label><select id="kind"><option value="lmp">أول يوم في آخر دورة</option><option value="conception">تاريخ التلقيح</option><option value="iui">تاريخ التلقيح الصناعي</option></select><label for="d">التاريخ</label><input id="d" type="date" value="2026-01-01"><label for="today">تاريخ اليوم (اتركه فارغًا لليوم الحالي)</label><input id="today" type="date" value=""><div class="row"><span id="run" hidden></span></div><div class="out" id="out">أدخل القيم ثم اضغط احسب.</div>
+<label for="kind">حسب</label><select id="kind"><option value="lmp">أول يوم في آخر دورة</option><option value="conception">تاريخ التلقيح</option><option value="iui">تاريخ التلقيح الصناعي</option></select><label for="d">التاريخ</label><input id="d" type="date" ><label for="today">تاريخ اليوم (اتركه فارغًا لليوم الحالي)</label><input id="today" type="date" value=""><div class="row"><span id="run" hidden></span></div><div class="out" id="out">أدخل القيم ثم اضغط احسب.</div>
 <div class="row"><span id="run" hidden></span></div>
 
 </section>
@@ -59,14 +59,16 @@ function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);retur
 function parseDate(s){return new Date(s+'T00:00:00');}
 function fail(msg){res([['الحالة',msg]]);}
 
+(function(){var el=$('d');if(el&&!el.value){var d=new Date();el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}})();
 function calc(){
   var k=$('kind').value, v=$('d').value, t=$('today').value;
   if(!v){ fail('أدخل التاريخ.'); return; }
   var d=parseDate(v), add;
   if(k==='conception') add=266; else if(k==='iui') add=261; else add=280;
   var edd=addDays(d,add);
-  var now=t?parseDate(t):new Date();
+  var now=t?parseDate(t):parseDate(iso(new Date()));
   var days=Math.round((now-d)/864e5);
+  if(days>308){ fail('التاريخ قديم جدًا (أكثر من 44 أسبوعًا) — تأكد من التاريخ.'); return; }
   var rows=[['الموعد المتوقع للولادة',iso(edd)]];
   if(days>=0) rows.push(['عمر الحمل اليوم',Math.floor(days/7)+' أسبوع و'+(days%7)+' يوم']);
   rows.push(['ملاحظة','تقدير فقط، والطبيب هو المرجع']);
