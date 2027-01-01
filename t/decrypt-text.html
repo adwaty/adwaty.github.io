@@ -98,7 +98,7 @@ kdf(pw,salt).then(function(key){
       var ok=back==='اختبار 123'?'مطابق':'فشل';
       if(!pack){res([['بصمة المفتاح',myfp],['النص المفكوك','اختبار 123'],['تحقق ذاتي',ok]]);}
       else decText(pw,pack).then(function(txt2){res([['بصمة المفتاح',myfp],['النص المفكوك',txt2],['تحقق ذاتي',ok]]);})
-        .catch(function(e){res([['بصمة المفتاح',myfp],['النص المفكوك','فشل الفك'],['تحقق ذاتي',ok],['السبب',String(e.message||e)]]);});
+        .catch(function(e){res([['بصمة المفتاح',myfp],['النص المفكوك','فشل الفك'],['تحقق ذاتي','غير متاح'],['السبب',String(e.message||e)]]);});
     });
   });
 }).catch(function(e){res([['الحالة','فشل'],['السبب',String(e.message||e)]]);});
