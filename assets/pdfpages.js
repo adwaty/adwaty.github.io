@@ -69,8 +69,11 @@
       if(!dragEl) return;
       dragEl.classList.remove('drag');
       var moved = dragEl._moved;
-      setTimeout(function(){ dragEl && (dragEl._moved = false); dragEl = null; }, 0);
-      if(moved && onChange) onChange(P.state(host));
+      dragEl._moved = false;
+      dragEl = null;
+      setTimeout(function(){
+        if(moved && onChange) onChange(P.state(host));
+      }, 30);
     });
     return chain.then(function(){ return P.state(host); });
   };
