@@ -37,16 +37,14 @@
 <div class="pthumbs" id="pages"></div>
 <div class="aud"><button class="btn ghost fit" type="button" id="allsel">تحديد الكل للحذف</button>
 <button class="btn ghost fit" type="button" id="nosel">إلغاء التحديد</button></div>
-<div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<button class="btn fit" id="dl" hidden type="button">تنزيل PDF بدون المحدد</button>
-<div class="row"><button class="btn ghost fit" type="button" id="ex">مثال</button>
-<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
-<label class="chg" for="f">تغيير الملف</label>
+<div class="acts" id="acts" hidden>
+<label class="btn ghost fit" for="f">ملف آخر</label>
+<button class="btn fit" id="dl" type="button">تنزيل PDF بدون المحدد</button>
+</div>
+<div class="tiny" id="meta"></div>
 </section>
 
-<ul class="rel"><li><a href="/t/images-to-pdf.html">صور إلى PDF</a></li><li><a href="/t/pdf-merge.html">دمج PDF</a></li><li><a href="/t/pdf-split.html">تقسيم PDF</a></li><li><a href="/t/pdf-extract.html">استخراج صفحات</a></li><li><a href="/t/pdf-reorder.html">ترتيب الصفحات</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يحذف الصفحات التي تحددها ويحفظ الملف بالصفحات الباقية فقط. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
@@ -57,7 +55,7 @@
 <script src="/assets/pdfpages.js?v=6b075178"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var bytes=null, doc=null, host=$('pages'), undoStack=[], state=null, rot=90;
@@ -70,7 +68,7 @@ function refresh(s){
   $('dl').dataset.order=s.order.filter(function(p){ return s.selected.indexOf(p)===-1; }).join(',');
 }
 function loadFile(f){
-  document.querySelector('.panel').classList.add('has-file');
+  document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;
   ok(); undoStack=[]; host.innerHTML='';
   f.arrayBuffer().then(function(b){ bytes=b.slice(0); return UI.pdf.open(new File([b],f.name,{type:'application/pdf'})); })
   .then(function(d){ doc=d; return UI.pdf.thumbs(d,host,function(s){ undoStack.push(state); refresh(s); }); })
@@ -80,15 +78,7 @@ function loadFile(f){
 $('f').addEventListener('change',function(e){ var f=e.target.files&&e.target.files[0]; if(f) loadFile(f); });
 $('allsel').addEventListener('click',function(){ [].forEach.call(host.children,function(c){ c.classList.add('sel'); }); refresh(UI.pdf.state(host)); });
 $('nosel').addEventListener('click',function(){ [].forEach.call(host.children,function(c){ c.classList.remove('sel'); }); refresh(UI.pdf.state(host)); });
-$('un').addEventListener('click',function(){
-  if(!undoStack.length){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); return; }
-  var prev=undoStack.pop();
-  var cards=[].slice.call(host.children), byPage={};
-  cards.forEach(function(c){ byPage[c.dataset.page]=c; });
-  prev.order.forEach(function(p){ if(byPage[p]) host.appendChild(byPage[p]); });
-  cards.forEach(function(c){ c.classList.toggle('sel', prev.selected.indexOf(parseInt(c.dataset.page,10))>-1); });
-  refresh(UI.pdf.state(host));
-});
+
 
 $('dl').addEventListener('click',function(){
   if(!bytes||!state) return;
@@ -102,14 +92,7 @@ $('dl').addEventListener('click',function(){
     stats([[state.total,'عدد الصفحات'],[order.length,'صفحات الملف'],[UI.bytes(size),'الحجم']]);
   }).catch(function(e){ self.disabled=false; self.textContent='تنزيل PDF بدون المحدد'; fail('تعذّر إنشاء الملف: '+(e&&e.message?e.message:'خطأ')); });
 });
-$('ex').addEventListener('click',function(){
-  fetch('/assets/sample.pdf?v=af4deddb').then(function(r){ return r.blob(); }).then(function(b){
-    var f=new File([b],'sample.pdf',{type:'application/pdf'});
-    var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
-    inp.dispatchEvent(new Event('change',{bubbles:true}));
-  }).catch(function(){ fail('تعذّر تحميل المثال.'); });
-});
-if(!$('f').files.length){ $('ex').click(); }
+
 
 </script>
 </body>

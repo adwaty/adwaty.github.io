@@ -37,16 +37,14 @@
 <label for="p">مدة التلاشي</label>
 <input id="p" type="range" min="0" max="10" step="1" value="2">
 <div class="aud"><button class="btn ghost fit" type="button" id="play">تشغيل</button><span class="t" id="tc">0:00</span></div>
-<div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<a class="btn fit" id="dl" hidden download="audio-fade.wav">تنزيل WAV</a>
-<div class="row"><button class="btn ghost fit" type="button" id="ex">مثال</button>
-<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
-<label class="chg" for="f">تغيير الملف</label>
+<div class="acts" id="acts" hidden>
+<label class="btn ghost fit" for="f">ملف آخر</label>
+<a class="btn fit" id="dl" download="audio-fade.wav">تنزيل WAV</a>
+</div>
+<div class="tiny" id="meta"></div>
 </section>
 
-<ul class="rel"><li><a href="/t/audio-inspector.html">فاحص الصوت</a></li><li><a href="/t/audio-waveform.html">عارض الموجة الصوتية</a></li><li><a href="/t/audio-trimmer.html">قص الصوت</a></li><li><a href="/t/audio-volume.html">تغيير مستوى الصوت</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>تضيف الأداة تلاشيًا ناعمًا في بداية الصوت ونهايته. الملف يُعالج داخل متصفحك ولا يُرفع إلى أي خادم.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
@@ -54,7 +52,7 @@
 <script src="/assets/audio.js?v=507252c8"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var cv=$('cv'), buf=null, playing=false, p=2;
@@ -72,7 +70,7 @@ function paint(){
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
-  document.querySelector('.panel').classList.add('has-file');
+  document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;
   UI.audio.stop(); playing=false; $('play').textContent='تشغيل';
   UI.audio.load(f).then(function(b){ buf=b; ok(); $('empty').style.display='none'; paint(); })
   .catch(function(){ fail('تعذّر قراءة الملف الصوتي. جرّب WAV أو MP3.'); });
@@ -83,16 +81,9 @@ $('play').addEventListener('click',function(){
   var o=out(); playing=true; this.textContent='إيقاف';
   UI.audio.play(o,0,o.duration,function(){ playing=false; $('play').textContent='تشغيل'; });
 });
-$('ex').addEventListener('click',function(){
-  fetch('/assets/sample.mp3?v=36f55495').then(function(r){ return r.blob(); }).then(function(b){
-    var f=new File([b],'sample.mp3',{type:'audio/mpeg'});
-    var inp=$('f'), dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
-    inp.dispatchEvent(new Event('change',{bubbles:true}));
-  }).catch(function(){ fail('تعذّر تحميل المثال.'); });
-});
+
 UI.slider($('p'),{format:function(v){return v+' ث';}, onInput:function(v){ p=v; paint(); }});
-$('un').addEventListener('click',function(){ var r=$('p'); r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true})); });
-if(!$('f').files.length){ $('ex').click(); }
+
 
 </script>
 </body>
