@@ -95,7 +95,6 @@ UI.chips($('pos'),[{label:'أسفل',value:'b'},{label:'أعلى',value:'t'}],fu
 
 function resetForNewFile(){
   document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;
-  P.clear();
   var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
   [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){
     r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true}));
