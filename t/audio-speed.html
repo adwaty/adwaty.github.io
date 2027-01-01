@@ -68,7 +68,7 @@ function paint(){
   if(!buf) return;
   var o=out();
   UI.audio.drawWave(cv,o,null);
-  stats([[(v/100).toFixed(2)+'×','السرعة'],[UI.audio.time(o.duration),'المدة'],[Math.round(o.sampleRate/1000)+' kHz','معدل العينة']]);
+  stats([[(function(v){return (v/100).toFixed(2)+'×';})(p),'السرعة'],[UI.audio.time(o.duration),'المدة'],[Math.round(o.sampleRate/1000)+' kHz','معدل العينة']]);
   var blob=UI.audio.wav(o,0,o.duration,1,1);
   var a=$('dl'); if(a._u) URL.revokeObjectURL(a._u);
   a._u=URL.createObjectURL(blob); a.href=a._u; a.hidden=false;
