@@ -78,7 +78,8 @@ function encText(pw,text,salt){
 }
 function decText(pw,pack){
   if(pack.indexOf('v1.')!==0) return Promise.reject(new Error('صيغة غير معروفة'));
-  var s=atob(pack.slice(3)),all=new Uint8Array(s.length);
+  var s; try{ s=atob(pack.slice(3)); }catch(e){ return Promise.reject(new Error('النص المشفر تالف أو منقوص')); }
+  var all=new Uint8Array(s.length);
   for(var i=0;i<s.length;i++)all[i]=s.charCodeAt(i);
   if(all.length<29) return Promise.reject(new Error('البيانات قصيرة'));
   var salt=all.slice(0,16),iv=all.slice(16,28),ct=all.slice(28);

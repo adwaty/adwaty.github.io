@@ -61,7 +61,7 @@ function draw(){
   var max=900, w=img.width, h=img.height;
   if(w>max){ h=Math.round(h*max/w); w=max; }
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
-  $('meta').textContent = boxes.length ? boxes.length+' منطقة محجوبة' : '';
+  $('meta').textContent = boxes.length ? boxes.length+' منطقة محجوبة' : 'اسحب مستطيلًا على الجزء الذي تريد حجبه';
 }
 function pt(e){
   var r=cv.getBoundingClientRect();

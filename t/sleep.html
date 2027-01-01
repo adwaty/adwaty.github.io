@@ -32,7 +32,7 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>حاسبة النوم</h1><p>أوقات النوم المناسبة حسب دورات 90 دقيقة</p></div>
 <section class="panel">
-<label for="w">وقت الاستيقاظ</label><input id="w" type="text">
+<label for="w">وقت الاستيقاظ</label><input id="w" type="text" placeholder="مثال: 07:30">
 <div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 </section>
@@ -64,7 +64,7 @@ function calc(){
   var out;
   try{ out=RUN(v); }
   catch(err){ res([['الحالة','تعذر الحساب'],['السبب',String((err&&err.message)||err)]]); return; }
-  if(out==null||out===''){ res([['الحالة','أدخل القيم أولًا'],['ملاحظة','تحتاج الأداة كل الحقول المطلوبة']]); return; }
+  if(out==null||out===''){ res([['الحالة','اكتب وقت الاستيقاظ، مثل 07:30']]); return; }
   var rows=String(out).split('\n').filter(function(l){return l.trim();}).map(function(line){
     var i=line.indexOf(': ');
     if(i>0) return [line.slice(0,i),line.slice(i+2)];

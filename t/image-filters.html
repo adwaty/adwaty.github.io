@@ -52,7 +52,7 @@
 <script src="/assets/controls.js?v=9fe6d2f3"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
+function hint(){ var m=$('meta'); if(!m) return; m.textContent=(cur==='none'&&str===1)?'لم تختر فلترًا بعد — التنزيل سيكون نسخة من الصورة':''; }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, cur='noir', str=1, cv=$('cv');
@@ -81,13 +81,14 @@ function draw(){
   if(cmp.enabled()) cmp.paint();
   $('empty').style.display='none';
   $('dl').hidden=false;
+  hint();
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
   UI.readImage(f).then(function(im){ img=im; ok(); draw();  }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
 });
-UI.chips($('p'),[{label:'بدون',value:'none'},{label:'نوار',value:'noir'},{label:'دافئ',value:'warm'},{label:'بارد',value:'cool'},{label:'مطفي',value:'matte'},{label:'باهت',value:'fade'}],function(v){ cur=v; pv.schedule(); if(cmp.enabled()) cmp.paint(); });
-UI.slider($('s'),{format:function(v){return v+'%';}, onInput:function(v){ str=v/100; pv.schedule(); if(cmp.enabled()) cmp.paint(); }});
+UI.chips($('p'),[{label:'بدون',value:'none'},{label:'نوار',value:'noir'},{label:'دافئ',value:'warm'},{label:'بارد',value:'cool'},{label:'مطفي',value:'matte'},{label:'باهت',value:'fade'}],function(v){ cur=v; hint(); pv.schedule(); if(cmp.enabled()) cmp.paint(); });
+UI.slider($('s'),{format:function(v){return v+'%';}, onInput:function(v){ str=v/100; hint(); pv.schedule(); if(cmp.enabled()) cmp.paint(); }});
 
 
 

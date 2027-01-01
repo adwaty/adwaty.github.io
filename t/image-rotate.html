@@ -52,7 +52,7 @@
 <script src="/assets/controls.js?v=9fe6d2f3"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
+function stats(rows){ var same=(deg===0&&fx===1&&fy===1); $('meta').textContent=(same?'لم تختر زاوية أو انعكاسًا بعد — التنزيل سيكون نسخة من الصورة · ':'')+rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, deg=0, fx=1, fy=1, cv=$('cv');
