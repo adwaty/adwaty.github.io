@@ -44,8 +44,8 @@ console.log([1,2,3].map(x => x * 2));</textarea><div class="row"><span id="run" 
 const $=id=>document.getElementById(id);
 const V=id=>{const e=$(id);return e?e.value:'';};
 const on=(ids,fn)=>{ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',fn);e.addEventListener('change',fn);}});};
-const out=(html,cls)=>{const o=$('out');o.className='out'+(cls?' '+cls:'');o.innerHTML=html;};
-const outTxt=t=>{const o=$('out');o.className='out';o.textContent=t;};
+const out=(html,cls)=>{const o=$('out');o.className='out ltr'+(cls?' '+cls:'');o.innerHTML=html;};
+const outTxt=t=>{const o=$('out');o.className='out ltr';o.textContent=t;};
 const fmtN=n=>n.toLocaleString('en-US');
 const num=id=>{const e=$(id);if(!e)return 0;let s=String(e.value).replace(/,/g,'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));const n=parseFloat(s);return isFinite(n)?n:0;};
 const txt=id=>{const e=$(id);return e?String(e.value):'';};
