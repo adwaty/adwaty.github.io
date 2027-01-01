@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>توقيع JWT</h1><p>توقيع رموز بـHS256 وRS256 وPS256 وES256 وEdDSA</p></div>
 <section class="panel">
 <label for="p">الحمولة JSON</label><textarea id="p" spellcheck="false">{"sub":"1234567890","name":"Ali","iat":1516239022}</textarea><label for="k">المفتاح السري</label><input id="k" type="text" value="secret-key" placeholder="">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

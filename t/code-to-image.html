@@ -35,9 +35,9 @@
 <label for="code">الكود</label><textarea id="code" spellcheck="false" rows="8">const x = 42;
 function hi(name) {
   return `hello ${name}`;
-}</textarea><label for="ttl">العنوان</label><input id="ttl" type="text" value="snippet.js"><div class="row"><button class="btn fit" type="button" id="run">رسم الصورة</button><button class="btn ghost fit" type="button" id="dl">تنزيل PNG</button></div><canvas id="cv" width="720" height="360" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#141222"></canvas>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+}</textarea><label for="ttl">العنوان</label><input id="ttl" type="text" value="snippet.js"><div class="row"><span id="run" hidden></span><button class="btn ghost fit" type="button" id="dl">تنزيل PNG</button></div><canvas id="cv" width="720" height="360" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#141222"></canvas>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

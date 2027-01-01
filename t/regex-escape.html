@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>تهريب Regex</h1><p>تهريب الحروف الخاصة ليطابق النص حرفياً</p></div>
 <section class="panel">
 <label for="s">النص</label><input id="s" type="text" value="file.name+1 (copy)" placeholder="">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <ul class="rel"><li><a href="/t/regex-tester.html">اختبار التعبيرات النمطية</a></li><li><a href="/t/diff-checker.html">مقارنة الفروق</a></li><li><a href="/t/jwt-decoder.html">فك JWT</a></li><li><a href="/t/base64.html">ترميز Base64</a></li><li><a href="/t/base64-decode.html">فك Base64</a></li></ul>
 <details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يضع شرطة قبل كل رمز له معنى خاص في التعبيرات النمطية حتى يُقرأ النص كما هو حرفيًا.</p></div></details>

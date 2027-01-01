@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>رقم رينولدز</h1><p>نوع الجريان: صفائحي أو مضطرب</p></div>
 <section class="panel">
 <label for="r">الكثافة (كجم/م³)</label><input id="r" type="number" inputmode="decimal"><label for="v">السرعة (م/ث)</label><input id="v" type="number" inputmode="decimal"><label for="d">القطر (م)</label><input id="d" type="number" inputmode="decimal"><label for="m">اللزوجة (باسكال·ث)</label><input id="m" type="number" inputmode="decimal">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

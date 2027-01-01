@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>محاكي عمى الألوان</h1><p>رؤية الصور واللوحات كما يراها من لديهم نقص ألوان</p></div>
 <section class="panel">
 <label for="c">اللون</label><input id="c" type="text" value="#8b5cf6" placeholder=""><label for="t">نوع العمى اللوني</label><select id="t"><option value="protan">بروتان</option><option value="deutan">ديوتان</option><option value="tritan">تريتان</option></select>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

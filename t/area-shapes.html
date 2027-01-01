@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>مساحة الأشكال</h1><p>مستطيل، مثلث، دائرة</p></div>
 <section class="panel">
 <label for="s">الشكل</label><select id="s"><option value="r">مستطيل (الطول × العرض)</option><option value="t">مثلث (القاعدة × الارتفاع)</option><option value="c">دائرة (نصف القطر)</option></select><label for="a">القيمة الأولى</label><input id="a" type="number" inputmode="decimal"><label for="b">القيمة الثانية (ليست للدائرة)</label><input id="b" type="number" inputmode="decimal">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

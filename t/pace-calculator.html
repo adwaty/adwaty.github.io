@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>حاسبة سرعة الجري</h1><p>السرعة والإيقاع وتوقعات زمن السباق</p></div>
 <section class="panel">
 <label for="d">المسافة بالكيلومتر</label><input id="d" type="number" inputmode="decimal" value="10"><label for="m">الزمن بالدقائق</label><input id="m" type="number" inputmode="decimal" value="52">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

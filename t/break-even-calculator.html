@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>حاسبة نقطة التعادل</h1><p>الوحدات والإيراد المطلوب لتغطية التكاليف</p></div>
 <section class="panel">
 <label for="f">التكاليف الثابتة</label><input id="f" type="number" inputmode="decimal" value="20000"><label for="p">سعر الوحدة</label><input id="p" type="number" inputmode="decimal" value="150"><label for="v">التكلفة المتغيرة للوحدة</label><input id="v" type="number" inputmode="decimal" value="90">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

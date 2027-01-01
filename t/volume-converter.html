@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>محول الأحجام</h1><p>تحويل وحدات الحجم فوراً</p></div>
 <section class="panel">
 <label for="v">القيمة</label><input id="v" type="number" inputmode="decimal" value="1"><label for="f">من</label><select id="f"><option value="l" selected>لتر</option><option value="ml">مليلتر</option><option value="m3">متر مكعب</option><option value="gal">جالون أمريكي</option><option value="cup">كوب</option><option value="floz">أونصة سائلة</option></select><label for="t">إلى</label><select id="t"><option value="l">لتر</option><option value="ml">مليلتر</option><option value="m3">متر مكعب</option><option value="gal" selected>جالون أمريكي</option><option value="cup">كوب</option><option value="floz">أونصة سائلة</option></select>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

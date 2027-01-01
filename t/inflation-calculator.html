@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>حاسبة التضخم</h1><p>التكلفة المستقبلية والقوة الشرائية</p></div>
 <section class="panel">
 <label for="a">المبلغ اليوم</label><input id="a" type="number" inputmode="decimal" value="10000"><label for="r">التضخم السنوي %</label><input id="r" type="number" inputmode="decimal" value="15"><label for="y">عدد السنوات</label><input id="y" type="number" inputmode="decimal" value="5">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

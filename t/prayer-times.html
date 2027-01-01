@@ -86,9 +86,9 @@
 <label for="date">التاريخ</label><input id="date" type="date">
 <label for="method">طريقة الحساب</label><select id="method"><option value="egypt">الهيئة المصرية العامة للمساحة</option><option value="makkah">أم القرى</option><option value="mwl">رابطة العالم الإسلامي</option><option value="isna">الجمعية الإسلامية لأمريكا الشمالية</option></select>
 <label for="asr">مذهب العصر</label><select id="asr"><option value="1">الجمهور (شافعي ومالكي وحنبلي)</option><option value="2">الحنفي</option></select>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
-<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

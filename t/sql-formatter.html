@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>تنسيق SQL</h1><p>تنسيق وتلوين SQL لعدة قواعد بيانات</p></div>
 <section class="panel">
 <label for="q">استعلام SQL</label><textarea id="q" spellcheck="false">select id,name from users where id=5 order by name</textarea>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

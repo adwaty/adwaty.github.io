@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>JSON إلى أوامر SQL</h1><p>أوامر INSERT من مصفوفة كائنات JSON</p></div>
 <section class="panel">
 <label for="d">JSON</label><textarea id="d" spellcheck="false">[{"id":1,"name":"أحمد"}]</textarea><label for="t">اسم الجدول</label><input id="t" type="text" value="users" placeholder="">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

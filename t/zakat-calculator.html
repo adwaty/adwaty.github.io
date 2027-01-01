@@ -46,9 +46,9 @@
 <label for="basis">أساس النصاب</label><select id="basis"><option value="gold">الذهب (85 جرامًا)</option><option value="silver">الفضة (595 جرامًا)</option></select>
 <label for="fitrPeople">زكاة الفطر: عدد الأفراد</label><input id="fitrPeople" type="number" inputmode="numeric">
 <label for="fitrPrice">قيمة الصاع للفرد</label><input id="fitrPrice" type="number" inputmode="decimal" value="15">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
-<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

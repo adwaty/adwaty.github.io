@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>بناء رابط حملة UTM</h1><p>روابط حملات بـutm_source وmedium وcampaign</p></div>
 <section class="panel">
 <label for="u">الرابط الأساسي</label><input id="u" type="text" value="https://adwaty.github.io/" placeholder=""><label for="s">المصدر</label><input id="s" type="text" value="telegram" placeholder=""><label for="m">الوسيط</label><input id="m" type="text" value="social" placeholder=""><label for="c">الحملة</label><input id="c" type="text" value="launch" placeholder="">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

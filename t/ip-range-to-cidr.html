@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>نطاق IP إلى CIDR</h1><p>أصغر مجموعة كتل CIDR تغطي نطاقاً</p></div>
 <section class="panel">
 <label for="a">من</label><input id="a" type="text" value="192.168.1.0" placeholder=""><label for="b">إلى</label><input id="b" type="text" value="192.168.1.255" placeholder="">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>حاسبة وحدات الشاشة</h1><p>تحويل vw وvh وvmin وvmax إلى بكسل</p></div>
 <section class="panel">
 <label for="px">القيمة بالبكسل</label><input id="px" type="number" inputmode="decimal" value="320"><label for="w">عرض الشاشة px</label><input id="w" type="number" inputmode="decimal" value="1440">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

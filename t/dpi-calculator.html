@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>DPI ومقاس الطباعة</h1><p>البكسل والبوصة والـDPI للطباعة</p></div>
 <section class="panel">
 <label for="w">العرض بالبكسل</label><input id="w" type="number" inputmode="decimal" value="3000"><label for="h">الارتفاع بالبكسل</label><input id="h" type="number" inputmode="decimal" value="2000"><label for="d">الدقة DPI</label><input id="d" type="number" inputmode="decimal" value="300">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

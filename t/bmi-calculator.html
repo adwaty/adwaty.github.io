@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>حاسبة BMI</h1><p>مؤشر كتلة الجسم ونطاق الوزن الصحي لطولك</p></div>
 <section class="panel">
 <label for="w">الوزن بالكيلو</label><input id="w" type="number" inputmode="decimal" value="78"><label for="h">الطول بالسنتيمتر</label><input id="h" type="number" inputmode="decimal" value="175">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

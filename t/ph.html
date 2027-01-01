@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>الرقم الهيدروجيني pH</h1><p>من التركيز إلى pH أو العكس</p></div>
 <section class="panel">
 <label for="m">التحويل</label><select id="m"><option value="c">تركيز H⁺ ← pH</option><option value="p">pH ← تركيز H⁺</option></select><label for="x">القيمة</label><input id="x" type="number" inputmode="decimal">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

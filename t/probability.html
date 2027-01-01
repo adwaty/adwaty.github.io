@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>الاحتمالات (ذات الحدين)</h1><p>احتمال عدد نجاحات في محاولات متكررة</p></div>
 <section class="panel">
 <label for="p">احتمال النجاح في المحاولة (0 إلى 1)</label><input id="p" type="number" inputmode="decimal"><label for="n">عدد المحاولات</label><input id="n" type="number" inputmode="decimal"><label for="k">عدد النجاحات المطلوبة</label><input id="k" type="number" inputmode="decimal">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

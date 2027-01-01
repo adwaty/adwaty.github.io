@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>محول cURL</h1><p>تحويل أمر cURL إلى fetch أو Axios أو Python أو Go أو PHP</p></div>
 <section class="panel">
 <label for="c">أمر cURL</label><textarea id="c" spellcheck="false">curl -X POST 'https://api.example.com/users' -H 'Content-Type: application/json' -d '{"name":"Ali"}'</textarea>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

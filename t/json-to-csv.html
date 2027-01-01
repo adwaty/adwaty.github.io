@@ -33,8 +33,8 @@
 <div class="tool-head"><h1>JSON إلى CSV</h1><p>تسطيح مصفوفات JSON إلى جدول</p></div>
 <section class="panel">
 <label for="t">مصفوفة JSON</label><textarea id="t" spellcheck="false">[{"name":"أحمد","age":28},{"name":"سارة","age":34}]</textarea>
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
-<div class="out" id="out"></div><div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+<div class="row"><span id="run" hidden></span></div>
+<div class="out" id="out"></div>
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>

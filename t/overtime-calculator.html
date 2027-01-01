@@ -36,9 +36,9 @@
 <label for="dayHours">ساعات إضافية نهارًا</label><input id="dayHours" type="number" inputmode="decimal" value="0">
 <label for="nightHours">ساعات إضافية ليلًا</label><input id="nightHours" type="number" inputmode="decimal" value="0">
 <label for="restDays">أيام راحة عملت فيها</label><input id="restDays" type="number" inputmode="decimal" value="0">
-<div class="row"><button class="btn" id="run" type="button">احسب</button></div>
+<div class="row"><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
-<div class="row"><button class="btn ghost" type="button" onclick="copyText($('out').innerText,this)">نسخ النتيجة</button></div>
+
 </section>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
