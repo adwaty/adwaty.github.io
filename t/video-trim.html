@@ -34,7 +34,7 @@
 <section class="panel">
 <label for="f">اختر ملف فيديو</label><input id="f" type="file" accept="video/*">
 <div class="pv" id="pv"><video id="v" playsinline muted></video><div class="pv-empty" id="empty">لا ملف بعد</div></div>
-<div class="pv tl" id="tl"><canvas id="cv"></canvas></div>
+<div class="pv tl" id="tl"><canvas id="cv"></canvas></div><label for="t1">البداية (ثانية)</label><input id="t1" type="number" inputmode="decimal" step="0.1" min="0"><label for="t2">النهاية (ثانية)</label><input id="t2" type="number" inputmode="decimal" step="0.1" min="0">
 <div class="aud"><button class="btn ghost fit" type="button" id="play">تشغيل المقطع</button><span class="t" id="tc">0:00 / 0:00</span></div>
 <div class="out" id="out"></div>
 <div class="acts" id="acts" hidden>
@@ -70,6 +70,9 @@ function draw(){
 }
 function update(){
   var r=sel.get(), d=vdur(), a=r.a*d, b=r.b*d;
+  var n1=$('t1'), n2=$('t2');
+  if(n1&&document.activeElement!==n1) n1.value=a.toFixed(1);
+  if(n2&&document.activeElement!==n2) n2.value=b.toFixed(1);
   $('tc').textContent=UI.audio.time(a)+' — '+UI.audio.time(b)+' / '+UI.audio.time(d);
   stats([[UI.audio.time(b-a),'طول المقطع'],[Math.round((r.b-r.a)*100)+'%','من الفيديو'],[v.videoWidth+'×'+v.videoHeight,'الدقة']]);
   $('dl').hidden=false;
@@ -80,12 +83,29 @@ $('f').addEventListener('change',function(e){
   if(srcUrl) URL.revokeObjectURL(srcUrl);
   srcUrl=URL.createObjectURL(f);
   v.src=srcUrl; v.load();
+  function applyNums(){
+    var d=vdur(); if(!d||!sel) return;
+    var a=parseFloat($('t1').value), b=parseFloat($('t2').value);
+    if(!isFinite(a)||!isFinite(b)||b<=a) return;
+    a=Math.max(0,Math.min(d,a)); b=Math.max(0,Math.min(d,b));
+    if(b<=a) return;
+    sel.set(a/d,b/d); draw();
+  }
   function startTrim(){
     ok(); $('empty').style.display='none';
     var box=v.parentNode;
     box.style.maxWidth='100%';
     if(!sel) sel=UI.audio.select($('tl'),cv,function(){ draw(); });
     else sel.reset();
+    if(!window._vtNums){
+      window._vtNums=1;
+      ['t1','t2'].forEach(function(id){
+        var el=$(id);
+        if(!el) return;
+        el.addEventListener('input',applyNums);
+        el.addEventListener('change',applyNums);
+      });
+    }
     draw();
   }
   v.onloadedmetadata=function(){
