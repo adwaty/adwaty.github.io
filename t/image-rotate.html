@@ -38,22 +38,21 @@
 <label for="flip">الانعكاس</label>
 <div id="flip"></div>
 <div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
-<div class="stats" id="stats"></div>
 <div class="out" id="out"></div>
-<a class="btn fit" id="dl" hidden download="rotated.png">تنزيل</a>
-<div class="row"><button class="btn ghost fit" type="button" id="sh">مشاركة</button><button class="btn ghost fit" type="button" id="ex">مثال</button><button class="btn ghost fit" type="button" id="un">تراجع</button></div>
-<label class="chg" for="f">تغيير الصورة</label>
+<div class="acts" id="acts" hidden>
+<label class="btn ghost fit" for="f">تغيير الصورة</label>
+<a class="btn fit" id="dl" download="rotated.png">تنزيل</a>
+</div>
+<div class="tiny" id="meta"></div>
 </section>
 
-<ul class="rel"><li><a href="/t/image-resize.html">تغيير مقاس الصور</a></li><li><a href="/t/image-crop.html">قص الصور</a></li><li><a href="/t/grayscale-image.html">أبيض وأسود</a></li><li><a href="/t/sepia-filter.html">فلتر سيبيا</a></li><li><a href="/t/invert-image.html">عكس الألوان</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يدور الصورة بالزاوية المختارة ويبدّل العرض والارتفاع تلقائيًا عند 90 و270 درجة. كل العمل يحدث داخل متصفحك ولا تُرفع الصورة.</p></div></details>
 <footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
 </div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
 <script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
+function stats(rows){ $('meta').textContent = rows.slice(0,2).map(function(r){return r[0];}).join(' · '); }
 function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
 function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, deg=0, fx=1, fy=1, cv=$('cv');
@@ -82,16 +81,12 @@ $('f').addEventListener('change',function(e){
 UI.slider($('d'),{format:function(v){return v+'°';}, onInput:function(v){ deg=v; draw(); }});
 UI.chips($('flip'),[{label:'بدون',value:'n'},{label:'أفقي',value:'h'},{label:'رأسي',value:'v'}],function(v){ fx=(v==='h')?-1:1; fy=(v==='v')?-1:1; draw(); });
 
-var P=UI.persist('image-rotate');
-$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
-$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(cv.width>1) UI.share(cv,'image-rotate.png',this); });
 
 
 if(!$('f').files.length){ UI.example('#f').catch(function(){ var o=$('out'); if(o){ o.className='out'; o.textContent='اختر صورة من جهازك للبدء.'; } }); }
 
 function resetForNewFile(){
-  document.querySelector('.panel').classList.add('has-file');
+  document.querySelector('.panel').classList.add('has-file'); $('acts').hidden=false;
   P.clear();
   var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
   [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){

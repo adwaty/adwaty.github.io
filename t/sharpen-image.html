@@ -32,33 +32,25 @@
 <a class="back-btn" href="/index.html"><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg> الرئيسية</a>
 <div class="tool-head"><h1>زيادة الحدة</h1><p>تفاصيل أوضح</p></div>
 <section class="panel">
-<label for="f">اختر صورة</label><input id="f" type="file" accept="image/*">
+<label for="f">ارفع صورة</label><input id="f" type="file" accept="image/*">
+<div class="pv" id="pv"><canvas id="cv"></canvas></div>
+<div class="ctl">
 <label for="p">قوة الحدّة</label>
 <input id="p" type="range" min="0" max="100" step="1" value="50">
-<div class="pv" id="pv"><canvas id="cv"></canvas><div class="pv-empty" id="empty">لا صورة بعد</div></div>
-<div class="stats" id="stats"></div>
-<div class="out" id="out"></div>
-<a class="btn fit" id="dl" hidden download="sharpen-image.png">تنزيل PNG</a>
-<div class="row"><button class="btn ghost fit" type="button" id="sh">مشاركة</button>
-<button class="btn ghost fit" type="button" id="ex">مثال</button>
-<button class="btn ghost fit" type="button" id="un">تراجع</button></div>
-<label class="chg" for="f">تغيير الصورة</label>
+</div>
+<div class="acts" id="acts" hidden>
+<label class="btn ghost fit" for="f">تغيير الصورة</label>
+<a class="btn fit" id="dl" download="sharpen-image.png">تنزيل</a>
+</div>
+<div class="tiny" id="meta"></div>
 </section>
 
-<ul class="rel"><li><a href="/t/grayscale-image.html">أبيض وأسود</a></li><li><a href="/t/sepia-filter.html">فلتر سيبيا</a></li><li><a href="/t/invert-image.html">عكس الألوان</a></li><li><a href="/t/duotone-generator.html">تأثير دوتون</a></li><li><a href="/t/posterize-image.html">تقليل الألوان</a></li></ul>
-<details class="more"><summary>شرح الأداة</summary><div class="prose"><h2>كيف تعمل</h2><p>يزيد الحدة بإضافة الفرق بين البكسل ومتوسط جيرانه. تتم المعالجة بكسل بكسل داخل متصفحك، والصورة لا تُرفع إلى أي خادم.</p></div></details>
-<footer class="site"><a href="/index.html">كل الأدوات</a> · <a href="/calculators.html">الحاسبات</a></footer>
-</div>
 <script src="/assets/ui.js?v=8cabd62c"></script>
 <script src="/assets/controls.js?v=5607fb51"></script>
 <script>
 var $=function(id){return document.getElementById(id);};
-function stats(rows){ $('stats').innerHTML = rows.map(function(r){var v=String(r[0]);var d=/[\u0621-\u064A]/.test(v)?'':' dir="ltr"';return '<div class="stat"><b'+d+'>'+v+'</b><span>'+r[1]+'</span></div>';}).join(''); }
-function fail(t){ var o=$('out'); o.className='out err'; o.textContent=t; }
-function ok(){ var o=$('out'); o.className='out'; o.textContent=''; }
 var img=null, cv=$('cv'), p=50;
-var cmp=UI.compare($('pv'),cv,function(g,w,h){ g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h); },function(g,w,h){ fx(g,w,h); });
-var pv=UI.preview(cv,function(g,c){ if(cmp.enabled()) return; fx(g,c.width,c.height); });
+var pv=UI.preview(cv,function(g,c){ fx(g,c.width,c.height); });
 function pixels(g,w,h,fn){ var d=g.getImageData(0,0,w,h), a=d.data, i; for(i=0;i<a.length;i+=4) fn(a,i); g.putImageData(d,0,0); }
 
 function convolve(g,w,h,k,div,bias){
@@ -81,46 +73,27 @@ function fx(g,w,h){
   g.clearRect(0,0,w,h);
   g.drawImage(img,0,0,w,h);
   var t=p/100;
-  var src=g.getImageData(0,0,w,h);
-  if(t>0){
-    convolve(g,w,h,[0,-t,0,-t,1+4*t,-t,0,-t,0],1,0);
-    var after=g.getImageData(0,0,w,h);
-    g.putImageData(after,0,0);
-  }
+  if(t>0) convolve(g,w,h,[0,-t,0,-t,1+4*t,-t,0,-t,0],1,0);
 }
 function draw(){
   if(!img) return;
   var max=900, w=img.width, h=img.height;
   if(w>max){ h=Math.round(h*max/w); w=max; }
   cv.width=w; cv.height=h; UI.fitPreview($('pv'),w,h); pv.schedule();
-  if(cmp.enabled()) cmp.paint();
-  $('empty').style.display='none';
-  $('dl').hidden=false;
   var ex=UI.exportDims(img);
-  stats([[(function(v){return v+'%';})(p),'قوة الحدّة'],[ex.w+'×'+ex.h,'مقاس التنزيل']]);
+  $('meta').textContent=ex.w+' × '+ex.h;
 }
 $('f').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0]; if(!f) return;
-  UI.readImage(f).then(function(im){ img=im; ok(); draw(); cmp.show(true); }).catch(function(){ fail('تعذّر قراءة الصورة.'); });
+  document.querySelector('.panel').classList.add('has-file');
+  UI.readImage(f).then(function(im){ img=im; draw(); })
+  .catch(function(){ $('meta').textContent='تعذّر قراءة الصورة'; });
 });
 UI.slider($('p'),{format:function(v){return v+'%';}, onInput:function(v){ p=v; draw(); }});
 $('dl').addEventListener('click',function(e){
   e.preventDefault(); if(!img) return;
-  var c=UI.exportFull(img,fx);
-  UI.save(c,'sharpen-image.png',function(size){ stats([[(function(v){return v+'%';})(p),'قوة الحدّة'],[c.width+'×'+c.height,'مقاس التنزيل'],[UI.bytes(size),'الحجم']]); });
+  UI.save(UI.exportFull(img,fx),'sharpen-image.png');
 });
-var P=UI.persist('sharpen-image');
-$('ex').addEventListener('click',function(){ UI.example('#f').catch(function(){ fail('تعذّر تحميل المثال.'); }); });
-$('un').addEventListener('click',function(){ if(!P.undo()){ var b=this; b.textContent='لا شيء'; setTimeout(function(){ b.textContent='تراجع'; },1200); } });
-$('sh').addEventListener('click',function(){ if(!img) return; UI.share(UI.exportFull(img,fx),'sharpen-image.png',this); });
-function resetForNewFile(){
-  document.querySelector('.panel').classList.add('has-file');
-  P.clear();
-  var o=$('out'); if(o){ o.className='out'; o.textContent=''; }
-  [].forEach.call(document.querySelectorAll('input[type=range]'),function(r){ r.value=r.defaultValue; r.dispatchEvent(new Event('input',{bubbles:true})); });
-}
-$('f').addEventListener('change',function(){ if(this.files&&this.files.length) resetForNewFile(); });
-if(!$('f').files.length){ UI.example('#f').catch(function(){}); }
 
 </script>
 </body>
