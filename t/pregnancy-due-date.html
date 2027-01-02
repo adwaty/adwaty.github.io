@@ -34,8 +34,8 @@
 <section class="panel">
 <label for="method">طريقة الحساب</label><select id="method"><option value="lmp">أول يوم في آخر دورة</option><option value="conception">تاريخ التلقيح</option><option value="us">سونار (عمر الحمل اليوم)</option><option value="ivf3">تلقيح مجهري: يوم السحب</option><option value="ivf5">تلقيح مجهري: يوم الإرجاع (بلستوسيست)</option></select>
 <label for="date">التاريخ</label><input id="date" type="date">
-<label for="weeks">أسابيع السونار</label><input id="weeks" type="number" inputmode="numeric" value="0">
-<label for="days">أيام السونار</label><input id="days" type="number" inputmode="numeric" value="0">
+<details class="more"><summary>تفاصيل إضافية</summary><label for="weeks">أسابيع السونار</label><input id="weeks" type="number" inputmode="numeric" value="0">
+<label for="days">أيام السونار</label><input id="days" type="number" inputmode="numeric" value="0"></details>
 <div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 

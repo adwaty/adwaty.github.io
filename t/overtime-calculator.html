@@ -34,8 +34,8 @@
 <section class="panel">
 <label for="salary">الراتب الشهري</label><input id="salary" type="number" inputmode="decimal" value="12000">
 <label for="dayHours">ساعات إضافية نهارًا</label><input id="dayHours" type="number" inputmode="decimal" value="0">
-<label for="nightHours">ساعات إضافية ليلًا</label><input id="nightHours" type="number" inputmode="decimal" value="0">
-<label for="restDays">أيام راحة عملت فيها</label><input id="restDays" type="number" inputmode="decimal" value="0">
+<details class="more"><summary>تفاصيل إضافية</summary><label for="nightHours">ساعات إضافية ليلًا</label><input id="nightHours" type="number" inputmode="decimal" value="0">
+<label for="restDays">أيام راحة عملت فيها</label><input id="restDays" type="number" inputmode="decimal" value="0"></details>
 <div class="acts"><button class="btn ghost fit" type="button" onclick="copyText(document.getElementById('out').innerText,this)">نسخ النتيجة</button><span id="run" hidden></span></div>
 <div class="out" id="out"></div>
 
